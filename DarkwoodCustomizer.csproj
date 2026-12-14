@@ -5,7 +5,7 @@
         <AssemblyName>amione.DarkwoodCustomizer</AssemblyName>
         <Product>DarkwoodCustomizer</Product>
         <ProductDescription>A mod for darkwood that lets you customize: Any Player or Enemy (HP,Stamina,Speed,etc.), Item stats (dmg,stacks,etc.), Inventory Sizes, Generator Drain Speed, Time Speed, and more!</ProductDescription>
-        <Version>1.7.4</Version>
+        <Version>1.7.5</Version>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <LangVersion>latest</LangVersion>
         <RestoreAdditionalProjectSources>
@@ -109,8 +109,26 @@
     </Target>
 
     <Target Name="ZipProjectDirectory" AfterTargets="Build">
-        <Exec Command="cd $(RootNamespace)/plugins &amp;&amp; zip -r ../../$(RootNamespace).zip amione.DarkwoodCustomizer.dll localization" Condition="'$(OS)' == 'Unix'"/>
-        <Exec Command="powershell -Command &quot;Compress-Archive -Path '$(ProjectDir)$(RootNamespace)\plugins\amione.DarkwoodCustomizer.dll', '$(ProjectDir)$(RootNamespace)\plugins\localization' -DestinationPath '$(ProjectDir)$(RootNamespace).zip' -Force&quot;" Condition="'$(OS)' == 'Windows_NT'"/>
+        <PropertyGroup>
+            <PackageRoot>$(ProjectDir)obj/package</PackageRoot>
+            <PackagePluginDir>$(PackageRoot)/BepInEx/plugins/$(RootNamespace)</PackagePluginDir>
+        </PropertyGroup>
+
+        <!-- Stage the release layout: BepInEx/plugins/$(RootNamespace)/$(AssemblyName).dll and localization -->
+        <RemoveDir Directories="$(PackageRoot)"/>
+        <MakeDir Directories="$(PackagePluginDir)"/>
+        <Copy SourceFiles="$(ProjectDir)$(RootNamespace)/plugins/$(AssemblyName).dll" DestinationFolder="$(PackagePluginDir)"/>
+        <ItemGroup>
+            <LocalizationPackageFiles Include="$(ProjectDir)$(RootNamespace)\plugins\localization\**\*.json"/>
+        </ItemGroup>
+        <Copy SourceFiles="@(LocalizationPackageFiles)" DestinationFolder="$(PackagePluginDir)\localization"/>
+
+        <Exec Command="cd &quot;$(PackageRoot)&quot; &amp;&amp; rm -f &quot;$(ProjectDir)$(RootNamespace).zip&quot; &amp;&amp; zip -qr &quot;$(ProjectDir)$(RootNamespace).zip&quot; BepInEx"
+              Condition="'$(OS)' == 'Unix'"/>
+        <Exec Command="powershell -Command &quot;Remove-Item -Force '$(ProjectDir)$(RootNamespace).zip' -ErrorAction SilentlyContinue; Compress-Archive -Path '$(PackageRoot)\BepInEx' -DestinationPath '$(ProjectDir)$(RootNamespace).zip' -Force&quot;"
+              Condition="'$(OS)' == 'Windows_NT'"/>
+
+        <RemoveDir Directories="$(PackageRoot)"/>
     </Target>
 
 
