@@ -94,6 +94,14 @@ internal class LanguagePatch
         __result ??= "Unset Name Property";
     }
 
+    [HarmonyPatch(typeof(Language), nameof(Language.SwitchLanguage), typeof(LanguageCode))]
+    [HarmonyPostfix]
+    // ReSharper disable once InconsistentNaming
+    public static void LanguageSwitch(LanguageCode code, bool __result)
+    {
+        if (__result) Localization.Reload();
+    }
+
     [HarmonyPatch(typeof(Language), nameof(Language.HasKey), typeof(string), typeof(string))]
     [HarmonyPostfix]
     // ReSharper disable once InconsistentNaming

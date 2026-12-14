@@ -1,0 +1,1185 @@
+{
+    "language": "Suomi",
+    "sections": {
+        "!Mod": "!Mod",
+        "Items": "Esineet",
+        "CustomItems": "Mukautetut esineet",
+        "Inventories": "Varastot",
+        "Crafting": "Valmistus",
+        "Characters": "Hahmot",
+        "Effects": "Tehosteet",
+        "Player": "Pelaaja",
+        "Skills": "Taidot",
+        "Skills - Tier 1 - Positive": "Taidot - Taso 1 - Positiivinen",
+        "Skills - Tier 2 - Positive": "Taidot - Taso 2 - Positiivinen",
+        "Skills - Tier 3 - Positive": "Taidot - Taso 3 - Positiivinen",
+        "Skills - Tier 4 - Positive": "Taidot - Taso 4 - Positiivinen",
+        "Skills - Tier 1 - Negative": "Taidot - Taso 1 - Negatiivinen",
+        "Skills - Tier 2 - Negative": "Taidot - Taso 2 - Negatiivinen",
+        "Skills - Tier 3 - Negative": "Taidot - Taso 3 - Negatiivinen",
+        "Time": "Aika",
+        "Generator": "Generaattori",
+        "Camera": "Kamera",
+        "Cheats": "Huijaukset",
+        "UI": "Käyttöliittymä",
+        "Enemies": "Viholliset",
+        "Hotkeys": "Pikanäppäimet",
+        "RandomInventories": "Satunnaiset varastot",
+        "Loot": "Saalis",
+        "Defenses": "Puolustukset"
+    },
+    "config": {
+        "!Mod": {
+            "Thank you": {
+                "name": "Kiitos",
+                "description": "Kiitos modin lataamisesta, jokainen konfiguraatio on selitetty sen yläpuolella olevassa kuvauksessa.\nJos konfiguraatiossa ei ole kommentteja yläpuolella, se on todennäköisesti vanha konfiguraatio, joka oli aiemmassa versiossa.\nLisäksi wiki löytyy githubista, josta saat apua mukautettujen x (json) -ominaisuuksien käyttöön."
+            },
+            "Version": {
+                "name": "Versio",
+                "description": "Modit-versio, vain luku -arvo sinulle"
+            },
+            "Language": {
+                "name": "Kieli",
+                "description": "Kieli, jota modin käyttöliittymä ja asetusten kuvaukset käyttävät. Ensimmäinen vaihtoehto tunnistaa kielen pelistä."
+            },
+            "Enable Debug Logs": {
+                "name": "Ota virheenkorjauslokit käyttöön",
+                "description": "Kirjataanko virheenkorjausviestit, sisältää pelaajatiedot latauksesta/muutoksista toistaiseksi."
+            },
+            "Enable Json Reload Messages": {
+                "name": "Ota Json Reload Messages käyttöön",
+                "description": "Kirjataanko virheenkorjausviestit, kun json-tiedosto ladataan uudelleen"
+            },
+            "Enable Debug Logs for Items": {
+                "name": "Ota kohteiden virheenkorjauslokit käyttöön",
+                "description": "Kirjataanko jokainen kohde, kutsutaan vain, kun peli lataa tiettyä kohdetta\nPelin lataamat kohteet tallennetaan ItemLog.log ja kaikki modin muutokset kirjataan myös bepinex-lokiin"
+            },
+            "Enable Debug Logs for Characters": {
+                "name": "Ota käyttöön merkkien virheenkorjauslokit",
+                "description": "Kirjataanko jokainen hahmo, kutsutaan, kun peli ladataan tietyn merkin\nRS=Ajonopeus, WS=Kävelynopeus\nLue laajennettu dokumentaatio kohdasta Merkit"
+            },
+            "Enable Debug Logs for Workbench": {
+                "name": "Ota Workbenchin virheenkorjauslokit käyttöön",
+                "description": "Kirjataanko aina, kun mukautettu resepti lisätään työpenkkiin"
+            },
+            "Always Show Key Pickers": {
+                "name": "Näytä aina avaimenvalitsijat",
+                "description": "Debug, pitää mukautetun dataeditorin käytettävissä olevat avaimet näkyvissä, vaikka valittuun merkintään ei olisi lisättävää"
+            }
+        },
+        "Items": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota tämä modin osio käyttöön. Tämä osio vaatii tallennuksen uudelleenlatauksia"
+            },
+            "Enable Global Stack Size": {
+                "name": "Ota käyttöön yleinen pinokoko",
+                "description": "Käytetäänkö kaikille nimikkeille yleistä pinokokoa."
+            },
+            "Global Stack Resize": {
+                "name": "Globaali pinon koon muuttaminen",
+                "description": "Numero kaikille asetettaville nimikkeiden pinokokoille."
+            },
+            "Enable Global Max Durability": {
+                "name": "Ota Global Max Durability käyttöön",
+                "description": "Käytetäänkö kaikille tuotteille maailmanlaajuista maksimikestävyyttä."
+            },
+            "Global Max Durability": {
+                "name": "Maailmanlaajuinen maksimikestävyys",
+                "description": "Numero kaikille nimikkeille maksimikestävyydelle asetettavalle."
+            },
+            "Load Mod Defaults First": {
+                "name": "Lataa ensin mod-oletukset",
+                "description": "Ladataanko ensin mod-oletusasetukset ja sitten käytössäsi olevat tullit\nÄlä huoli kaksoiskappaleista, ne korvataan"
+            }
+        },
+        "CustomItems": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Sovelletaanko Customs/CustomItems.json mukautettuja kohteita peliin\nPoista tämä käytöstä, jos haluat säilyttää pelin omat esinearvot. Muu kohteet-osio toimii edelleen"
+            },
+            "Note": {
+                "name": "Huom",
+                "description": "Kohteet kirjoitetaan Customs/CustomItems.json -kenttään pelin lataaessa ne, pelin sisäinen editori on Custom Items -ikkuna\nLataa modin oletukset Ensin päättää, käytetäänkö modin omia oletuksia ModDefaults/CustomItems.json ennen tiedostoasi"
+            }
+        },
+        "Inventories": {
+            "Remove Excess Slots": {
+                "name": "Poista ylimääräiset paikat",
+                "description": "Poistetaanko paikat, jotka ovat määrittämäsi mainosjakauman ulkopuolella. Olet esimerkiksi määrittänyt mainosjakaumasi 9x9:ksi (81 paikkaa), mutta olet tehnyt edellisessä modissa jotain suurempaa ja sinulla on jotain 128 paikkaa lisää. Tämän vaihtoehdon ottaminen käyttöön poistaa ylimääräiset paikat ja laskee sen 9x9:ään (81)."
+            },
+            "Enable Workbench Modification": {
+                "name": "Ota Workbench-muokkaus käyttöön",
+                "description": "Ottaa käyttöön Workbench-muokkauksen. Ota käyttöön Crafting-muokkauksella tehdäksesi tilaa uudelle työpöydälle"
+            },
+            "Storage X Offset": {
+                "name": "Varastointi X Offset",
+                "description": "Pikselien siirtymä X-akselilla (vasen negatiivinen/oikea positiivinen) työpöydän tallennusta varten"
+            },
+            "Storage Z Offset": {
+                "name": "Varastointi Z Offset",
+                "description": "Pikselien siirtymä Z-akselilla (ylös positiivinen/alas negatiivinen) työpöydän tallennusta varten"
+            },
+            "Workbench Right Slots": {
+                "name": "Työpöydän oikeat paikat",
+                "description": "Numero, joka määrittää oikealla olevan työpöydän paikat"
+            },
+            "Workbench Down Slots": {
+                "name": "Työpöydän alas paikat",
+                "description": "Numero, joka määrittää työpöydän paikat alaspäin"
+            },
+            "Enable Inventory Modification": {
+                "name": "Ota varaston muokkaus käyttöön",
+                "description": "Ota varaston muokkaus käyttöön"
+            },
+            "Inventory Right Slots": {
+                "name": "Varaston oikeat paikat",
+                "description": "Numero, joka määrittää oikealla olevan varaston paikat"
+            },
+            "Inventory Down Slots": {
+                "name": "Varaston alas-kolikkopelit",
+                "description": "Numero, joka määrittää varaston paikat alaspäin"
+            },
+            "Enable Hotbar Modification": {
+                "name": "Ota Hotbar-muokkaus käyttöön",
+                "description": "Ota Hotbar-muokkaus käyttöön\nVaatii tallennuksen uudelleenlatauksen, jotta se tulee voimaan (Palaa valikkoon > Lataa tallennus)"
+            },
+            "Hotbar Right Slots": {
+                "name": "Hotbar Oikeat Slots",
+                "description": "Numero, joka määrittää paikat Hotbarissa oikealla.\nVaatii tallennuksen uudelleenlatauksen, jotta se tulee voimaan (Palaa valikkoon > Lataa tallennus)"
+            },
+            "Hotbar Down Slots": {
+                "name": "Hotbar Down -kolikkopelit",
+                "description": "Numero, joka määrittää paikat Hotbarissa alaspäin.\nVaatii tallennuksen uudelleenlatauksen, jotta se tulee voimaan (Palaa valikkoon > Lataa tallennus)"
+            },
+            "Enable Trader Modification": {
+                "name": "Ota Trader Modification käyttöön",
+                "description": "Ota Traders Modification käyttöön"
+            },
+            "Trader Right Slots": {
+                "name": "Kauppiaan oikeat paikat",
+                "description": "Numero, joka määrittää oikealla puolella olevat Traders-kolikkopelit."
+            },
+            "Trader Down Slots": {
+                "name": "Trader Down -kolikkopelit",
+                "description": "Numero, joka määrittää paikat Tradersissa alaspäin."
+            },
+            "TraderInventory Window X Offset": {
+                "name": "TraderInventory-ikkunan X-siirtymä",
+                "description": "Pikselien siirtymä X-akselilla (vasen negatiivinen / oikea positiivinen) kauppiaan varastoikkunassa"
+            },
+            "TraderInventory Window Z Offset": {
+                "name": "TraderInventory-ikkunan Z-siirtymä",
+                "description": "Pikselien siirtymä Z-akselilla (ylöspositiivinen/alas negatiivinen) kauppiaan varastoikkunassa"
+            },
+            "TraderSell Window X Offset": {
+                "name": "TraderSell-ikkunan X-siirtymä",
+                "description": "Pikselien siirtymä X-akselilla (vasen negatiivinen/oikea positiivinen) myyntiikkunassa"
+            },
+            "TraderSell Window Z Offset": {
+                "name": "TraderSell-ikkunan Z-siirtymä",
+                "description": "Pikselien siirtymä Z-akselilla (ylöspositiivinen/alas negatiivinen) myyntiikkunassa"
+            },
+            "TraderBuy Window X Offset": {
+                "name": "TraderBuy-ikkunan X-siirtymä",
+                "description": "Pikselien siirtymä X-akselilla (vasen negatiivinen/oikea positiivinen) ostoikkunassa"
+            },
+            "TraderBuy Window Z Offset": {
+                "name": "TraderBuy-ikkuna Z Offset",
+                "description": "Pikselien siirtymä Z-akselilla (ylöspositiivinen/alas negatiivinen) ostoikkunassa"
+            },
+            "TraderClose Button X Offset": {
+                "name": "TraderClose-painike X Offset",
+                "description": "Pikselien siirtymä X-akselilla (vasen negatiivinen/oikea positiivinen) sulkemispainikkeelle"
+            },
+            "TraderClose Button Z Offset": {
+                "name": "TraderClose-painike Z Offset",
+                "description": "Pikselien siirtymä Z-akselilla (ylös positiivinen/alas negatiivinen) sulkemispainikkeelle"
+            },
+            "Enable Crafting Modification": {
+                "name": "Ota käyttöön muokkaus",
+                "description": "Ota käyttöön muokkaus"
+            },
+            "Crafting Window X Offset": {
+                "name": "Ikkunan X offsetin muotoilu",
+                "description": "Pikselien siirtymä X-akselilla (vasen negatiivinen/oikea positiivinen) työpöydän muokkausikkunassa"
+            },
+            "Crafting Window Z Offset": {
+                "name": "Ikkunan Z-poikkeama",
+                "description": "Pikselien siirtymä Z-akselilla (ylös positiivinen/alas negatiivinen) työpöydän muokkausikkunassa"
+            },
+            "Crafting Window Right Slots": {
+                "name": "Ikkunan oikeanpuoleisten paikkojen luominen",
+                "description": "Numero, joka määrittää paikat Crafting-ikkunassa oikealla."
+            },
+            "Crafting Window Down Slots": {
+                "name": "Ikkunoiden alaspaikkojen luominen",
+                "description": "Numero, joka määrittää paikat Crafting-ikkunassa alaspäin."
+            }
+        },
+        "Crafting": {
+            "Enable Free Crafting": {
+                "name": "Ota ilmainen askartelu käyttöön",
+                "description": "Kaikki askartelureseptit eivät maksa mitään, kun ne ovat käytössä."
+            },
+            "Enable Crafting Recipes Modification": {
+                "name": "Ota käyttöön käsityöreseptien muokkaus",
+                "description": "Ota käyttöön muokkaus"
+            },
+            "Load Mod Defaults First": {
+                "name": "Lataa ensin mod-oletukset",
+                "description": "Ladataanko ensin mod-oletusasetukset ja sitten käytössäsi olevat tullit\nÄlä huoli kaksoiskappaleista, ne korvataan"
+            },
+            "Try to load unused items": {
+                "name": "Yritä ladata käyttämättömät tavarat",
+                "description": "Yritä ladata käyttämättömät tavarat joka tapauksessa\nVAROITUS: Tämä johtaa todennäköisesti työpöytäsi rikkoutumiseen, käytä omalla vastuullasi"
+            },
+            "Note1": {
+                "name": "Huomautus1",
+                "description": "Tämä osio vastaa mukautetuista resepteistä. Jos olet luvussa 2, muista, että jotkut reseptit saattavat latautua 2. avauksen yhteydessä, se johtuu siitä, miten peli lataa kohteita"
+            },
+            "Note2": {
+                "name": "Huomautus2",
+                "description": "givesamount toimii vain joissakin kohteissa, en ole varma, mikä sen määrää."
+            }
+        },
+        "Characters": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota tämä modin osio käyttöön, voit muokata merkkejä Customs/CustomCharacters.json"
+            },
+            "Note": {
+                "name": "Huom",
+                "description": "Käynnistä tallennus kerran luodaksesi asetukset\nÄlä lisää hyökkäyksiä enempää kuin oletuksena lisätty, se peruuttaa vaurion muutoksen, koska se aiheuttaa indeksointivirheen\nBarricadeDamage on rajoitettu latautumasta, kun arvo on 0\njos hahmolla on barrikadivaurioita, mutta liitännäiseni ei pysty lukemaan sitä, se antaa arvon 0\njoten jos jokin menee pieleen barrikadivaurioissa, tämä varmistaa, että koiran kaltainen ihminen pystyy edelleen vahingoittamaan barrikadeja"
+            }
+        },
+        "Effects": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota osio käyttöön"
+            },
+            "Note": {
+                "name": "Huom",
+                "description": "Tehosteet tallennetaan mukautettuun kokoonpanoosi, kun saat ne"
+            },
+            "Effect Type": {
+                "name": "Tehosteen tyyppi",
+                "description": "Tehostetyyppi, joka otetaan käyttöön tai poistetaan alla olevilla painikkeilla. Mikä tahansa CharacterEffectType enum-nimi toimii, esim. speed, strength, nightVision, poison, bleeding, invulnerability"
+            },
+            "Effect Duration": {
+                "name": "Vaikutuksen kesto",
+                "description": "Vaikutuksen kesto sekunneissa, 0 tarkoittaa pysyvää"
+            },
+            "Effect Modifier": {
+                "name": "Tehosteen muokkaaja",
+                "description": "Vaikutuksen modifioija, mitä se tekee riippuu tehostetyypistä, esim. nopeus 2 tarkoittaa kaksinkertaista nopeutta"
+            },
+            "Effect Interval": {
+                "name": "Tehosteväli",
+                "description": "Vaikutuksen aikaväli sekunneissa, jota käyttävät efektit, kuten myrkky ja verenvuoto"
+            },
+            "Apply Effect": {
+                "name": "Käytä tehostetta",
+                "description": "Aseta true käyttääksesi yllä määritettyä tehostetta soittimeen, palautuu false käyttöönoton jälkeen"
+            },
+            "Remove Effect": {
+                "name": "Poista tehoste",
+                "description": "Aseta true poistaaksesi yllä määritellyn tehostetyypin soittimesta, palautuu takaisin false poistamisen jälkeen"
+            },
+            "Remove All Effects": {
+                "name": "Poista kaikki tehosteet",
+                "description": "Aseta true poistaaksesi kaikki tehosteet soittimesta, palautuu false poistamisen jälkeen"
+            }
+        },
+        "Player": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota tämä modin osa käyttöön. Tämä osio ei vaadi uudelleenkäynnistystä"
+            },
+            "Player FoV": {
+                "name": "Pelaajan näkökenttä",
+                "description": "Aseta pelaajien FoV (suositus 370, aseta 720, jos haluat aina nähdä kaiken)"
+            },
+            "Player FoV at Night Only": {
+                "name": "Player FoV vain yöllä",
+                "description": "Kun tämä on käytössä, yllä oleva Player FoV on käytössä vain yöllä\nPelin oletusfoV on käytössä päivällä, joten saat normaalin näön päivänvalossa ja laajan FoV:n vain pimeässä"
+            },
+            "Player Sight Distance": {
+                "name": "Pelaajan näköetäisyys",
+                "description": "Aseta pelaajien näkö, vaikuttaa vain normaaliin näkökykyyn"
+            },
+            "Player Eagle Eye Distance": {
+                "name": "Pelaajan kotkanäön etäisyys",
+                "description": "Aseta pelaajien näkö, vaikuttaa vain kaukonäköön"
+            },
+            "Cant Get Interrupted": {
+                "name": "Ei saa keskeytyä",
+                "description": "Jos asetukseksi on asetettu true, et voi hämmästyä, osoitin palauttaa värin, mutta muista, että olet edelleen veloitettu, se ei vain näytä sitä"
+            },
+            "Max Stamina": {
+                "name": "Max kestävyys",
+                "description": "Aseta maksimikestävyys"
+            },
+            "Stamina Drain Value": {
+                "name": "Kestävyyden kulutusarvo",
+                "description": "Kestävyyden määrä, joka kuluu punkkia kohden juosten aikana. Kestävyyden määrä, jonka menetät juoksessasi. Kun tätä arvoa nostetaan, kestävyyttäsi kuluu enemmän punkkia kohden, kun taas sen laskeminen vähentää kestävyyttäsi punkkia kohden."
+            },
+            "Stamina Regen Value": {
+                "name": "Kestävyyden palautumisarvo",
+                "description": "Regeneroituneen kestävyyden määrä punkkia kohti. Kestävyyden määrä, jonka saat joka kerta kun kestävyys palautuu. Tämän arvon nostaminen saa kestävyyden uusiutumaan enemmän punkkia kohden, sen alentaminen taas vähentää kestävyyttäsi punkkia kohden."
+            },
+            "Infinite Stamina": {
+                "name": "Ääretön kestävyys",
+                "description": "Jokainen päivitys maksimoi kestävyyden"
+            },
+            "Infinite Stamina Effect": {
+                "name": "Rajattoman kestävyyden tehoste",
+                "description": "Piirretäänkö ääretön kestävyysvaikutus"
+            },
+            "Max Health": {
+                "name": "Max terveys",
+                "description": "Aseta maksimiterveytesi"
+            },
+            "Health Regen Interval": {
+                "name": "Terveys Regen Interval",
+                "description": "Terveyden elvytyspisteiden välinen aika sekunneissa"
+            },
+            "Health Regen Value": {
+                "name": "Terveys Regen Value",
+                "description": "Regeneroituneen terveyden määrä punkkia kohti"
+            },
+            "Health Regen Modifier": {
+                "name": "Terveys Regen Modifier",
+                "description": "Terveyden regeeniarvon kerroin"
+            },
+            "Enable Godmode": {
+                "name": "Ota Godmode käyttöön",
+                "description": "Tekee sinusta haavoittumattoman ja jokaisella päivityksellä maksimoi terveytesi"
+            },
+            "Enable Noclip": {
+                "name": "Ota Noclip käyttöön",
+                "description": "Antaa kulkea seinien läpi"
+            },
+            "Invisible": {
+                "name": "Näkymätön",
+                "description": "Tekee sinusta näkymätön olennoille, he lakkaavat hyökkäämästä sinua vastaan ja jättävät sinut huomiotta. Voidaan vaihtaa pikanäppäimellä Pikanäppäimet-osiossa"
+            },
+            "Can see behind walls": {
+                "name": "Näkee seinien taakse",
+                "description": "Seinät eivät enää estä näköäsi, voit nähdä olentoja ja esineitä niiden takana"
+            },
+            "Walk Speed": {
+                "name": "Kävelynopeus",
+                "description": "Aseta kävelynopeus"
+            },
+            "Run Speed": {
+                "name": "Juoksunopeus",
+                "description": "Aseta juoksunopeus"
+            },
+            "Run Speed Modifier": {
+                "name": "Suorita nopeudenmuuttaja",
+                "description": "Kertoo juoksunopeudesi tällä arvolla"
+            }
+        },
+        "Skills": {
+            "Enable modification of skills": {
+                "name": "Salli taitojen muuttaminen",
+                "description": "Ottaa käyttöön tämän modin osan"
+            },
+            "README": {
+                "name": "README",
+                "description": "Tämä osio vastaa taidoista, ottamalla ylläolevat käyttöön poistat myös kaikki pelin taidot, sinun on otettava käyttöön haluamasi"
+            }
+        },
+        "Skills - Tier 1 - Positive": {
+            "Enable Eagle Eye": {
+                "name": "Ota Eagle Eye käyttöön",
+                "description": "Ottaa käyttöön taidon, jonka avulla voit nähdä kauemmas"
+            },
+            "Enable Moth": {
+                "name": "Ota Moth käyttöön",
+                "description": "Mahdollistaa taidon, jonka avulla voit parantua seisomalla sähkövalon vieressä"
+            },
+            "Enable Navigator": {
+                "name": "Ota Navigator käyttöön",
+                "description": "Ottaa käyttöön taidon, jonka avulla voit oppia nykyisen sijaintisi kartalla"
+            },
+            "Enable Mushroom Healing": {
+                "name": "Ota sienien parantaminen käyttöön",
+                "description": "Mahdollistaa taidon, jonka avulla voit parantua syömällä sieniä"
+            }
+        },
+        "Skills - Tier 2 - Positive": {
+            "Enable Acid Blood": {
+                "name": "Ota Acid Blood käyttöön",
+                "description": "Ottaa käyttöön taidon, joka saa veresi vahingoittamaan vihollisia"
+            },
+            "Enable Third Eye": {
+                "name": "Ota kolmas silmä käyttöön",
+                "description": "Ottaa käyttöön taidon, jonka avulla voit nähdä ympärilläsi noin minuutin ajan"
+            },
+            "Enable Runner": {
+                "name": "Ota Runner käyttöön",
+                "description": "Mahdollistaa taidon, jonka avulla voit juosta menettämättä kestävyyttäsi lyhyeksi ajaksi"
+            }
+        },
+        "Skills - Tier 3 - Positive": {
+            "Enable Careful Step": {
+                "name": "Ota Varovainen vaihe käyttöön",
+                "description": "Ottaa käyttöön taidon, joka estää sinua laukaisemasta ansoja kerran päivässä"
+            },
+            "Enable Appetite": {
+                "name": "Ota ruokahalu käyttöön",
+                "description": "Mahdollistaa taidon, jonka avulla voit palauttaa terveyden syömällä puuta"
+            },
+            "Enable Scream": {
+                "name": "Ota Scream käyttöön",
+                "description": "Ottaa käyttöön taidon, jonka avulla voit pelotella lähellä olevat viholliset kerran päivässä"
+            }
+        },
+        "Skills - Tier 4 - Positive": {
+            "Enable Adrenaline": {
+                "name": "Ota Adrenaliini käyttöön",
+                "description": "Ottaa käyttöön taidon, joka saa sinut tekemään kaksinkertaista lähitaisteluvauriota lähellä kuolemaa"
+            },
+            "Enable Vitality": {
+                "name": "Ota Vitality käyttöön",
+                "description": "Mahdollistaa taidon, joka lisää elinvoimaasi"
+            },
+            "Enable Chameleon": {
+                "name": "Ota Chameleon käyttöön",
+                "description": "Mahdollistaa taidon, jonka avulla sinusta tulee näkymätön vihollisille, kun pysyt paikallaan"
+            }
+        },
+        "Skills - Tier 1 - Negative": {
+            "Enable Shadows": {
+                "name": "Ota Shadows käyttöön",
+                "description": "Ottaa käyttöön negatiivisen ominaisuuden: yöpyminen pimeillä alueilla voi olla vaarallista"
+            }
+        },
+        "Skills - Tier 2 - Negative": {
+            "Enable Poison Vulnerability": {
+                "name": "Ota myrkkyhaavoittuvuus käyttöön",
+                "description": "Ottaa käyttöön negatiivisen ominaisuuden: Lisääntynyt myrkkyalttius"
+            },
+            "Enable Fearful": {
+                "name": "Ota Fearful käyttöön",
+                "description": "Mahdollistaa negatiivisen ominaisuuden: Näkö heikkenee vaurioitumisen yhteydessä"
+            },
+            "Enable Weak Lungs": {
+                "name": "Ota heikot keuhkot käyttöön",
+                "description": "Mahdollistaa negatiivisen piirteen: Pidempi palautuminen itsensä uuvuttamisen jälkeen"
+            },
+            "Enable Weakness": {
+                "name": "Ota Heikkous käyttöön",
+                "description": "Ottaa käyttöön negatiivisen ominaisuuden: Tee vähemmän vahinkoa, kun kestävyys on alhainen"
+            }
+        },
+        "Skills - Tier 3 - Negative": {
+            "Enable Weak Regeneration": {
+                "name": "Ota käyttöön heikko regenerointi",
+                "description": "Ottaa käyttöön negatiivisen ominaisuuden: parantavat kohteet ovat vähemmän tehokkaita"
+            },
+            "Enable Shaky Hands": {
+                "name": "Ota Shaky Hands käyttöön",
+                "description": "Ottaa käyttöön negatiivisen ominaisuuden: Pienempi tarkkuus"
+            }
+        },
+        "Time": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota tämä modin osa käyttöön. Tämä osio ei vaadi uudelleenkäynnistystä"
+            },
+            "Daytime Flow": {
+                "name": "Päivän virtaus",
+                "description": "Aseta päivän aikaväli sekunteina, eli kuinka monta sekuntia on odotettava ennen ajan päivittämistä.\nPienemmät arvot saavat ajan kulumaan nopeammin, korkeammat arvot hidastavat aikaa.\nOle varovainen: erittäin korkeat arvot tekevät tämän vaihtoehdon päivityksen erittäin hitaasti, korkeammat arvot hidastavat ajan päivitystä."
+            },
+            "Nighttime Flow": {
+                "name": "Yön kulku",
+                "description": "Aseta yöaika sekunteina, eli kuinka monta sekuntia on odotettava ennen ajan päivittämistä.\nPienemmät arvot saavat ajan kulumaan nopeammin, korkeammat arvot hidastavat aikaa.\nOle varovainen: erittäin korkeat arvot tekevät tämän vaihtoehdon päivityksen erittäin hitaasti, korkeammat arvot hidastavat ajan päivitystä, johon sisältyy yön alkamisajan laskeminen."
+            },
+            "Set Time": {
+                "name": "Aseta aika",
+                "description": "Ota tämä käyttöön, jos haluat käyttää alla olevaa kellonaikaa"
+            },
+            "Set Current Time": {
+                "name": "Aseta nykyinen aika",
+                "description": "(1) on päivä (8:01), (900) on (18:00), (1440) on yön loppu (aseta se arvoon 1439 ja poista sitten asetettu aika käytöstä)"
+            },
+            "Stop Time": {
+                "name": "Pysäytä aika",
+                "description": "Ei anna ajan nousta korkeammalle"
+            },
+            "Reset Well": {
+                "name": "Nollaa hyvin",
+                "description": "Nollataanko jatkuvasti hyvin vai ei"
+            }
+        },
+        "Generator": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota tämä modin osa käyttöön. Tämä osio ei vaadi uudelleenkäynnistystä"
+            },
+            "Generator Modifier": {
+                "name": "Generaattorin muuntaja",
+                "description": "2x on kaksi kertaa nopeampi tyhjennys, 1x on normaalia nopeampi, 0,5x on puolet nopeampi"
+            },
+            "Generator Infinite Fuel": {
+                "name": "Generaattori Infinite Fuel",
+                "description": "Ota tämä käyttöön, jotta generaattorissa on loputtomasti polttoainetta"
+            }
+        },
+        "Camera": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota tämä modin osa käyttöön. Tämä osio ei vaadi uudelleenkäynnistystä"
+            },
+            "Camera Zoom Factor": {
+                "name": "Kameran zoomauskerroin",
+                "description": "Muuttaa kameran zoomauskerrointa, pienemmät arvot loitonnetaan, korkeammat arvot lähentyvät"
+            },
+            "Disable Post FX": {
+                "name": "Poista Post FX käytöstä",
+                "description": "Poistaa kameran Postprocess FX:n käytöstä"
+            },
+            "Disable Vignette": {
+                "name": "Poista vinjetti käytöstä",
+                "description": "Poistaa vinjetin käytöstä näkösi ympäriltä"
+            }
+        },
+        "Cheats": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota tämä modin osa käyttöön. Tämä osio ei vaadi uudelleenkäynnistystä"
+            },
+            "Give Item with Name": {
+                "name": "Anna nimike",
+                "description": "Antaa tämän tuotetunnuksen, kun alla oleva kytkin otetaan käyttöön"
+            },
+            "Give Item Amount": {
+                "name": "Anna tuotteen määrä",
+                "description": "Antaa yllä olevan tuotteen tällä määritetyllä summalla"
+            },
+            "Give Item Button": {
+                "name": "Anna tuote -painike",
+                "description": ""
+            },
+            "Spawn Character with Name": {
+                "name": "Spawn-hahmo nimellä",
+                "description": "Syntyy tämän hahmon (vihollisen) tyypin pelaajan ympärille, kun alla oleva vaihtokytkin otetaan käyttöön"
+            },
+            "Spawn Character": {
+                "name": "Spawn-hahmo",
+                "description": "Aseta true synnyttääksesi yllä määritellyn merkin, palautuu false syntymisen jälkeen"
+            }
+        },
+        "UI": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota tämä modin osa käyttöön. Tämä osio ei vaadi uudelleenkäynnistystä"
+            },
+            "Disable UI/HUD": {
+                "name": "Poista UI/HUD käytöstä",
+                "description": "Poistaa käytöstä kaikki HUD/UI"
+            },
+            "Disable Healthbar": {
+                "name": "Poista Healthbar käytöstä",
+                "description": "Poistaa terveyspalkin käytöstä upotusta varten"
+            },
+            "Disable Lives": {
+                "name": "Poista Lives käytöstä",
+                "description": "Poistaa elämät upotusta varten"
+            },
+            "Disable Staminabar": {
+                "name": "Poista Staminabar käytöstä",
+                "description": "Poistaa kestävyystangon käytöstä upottamista varten"
+            },
+            "Disable Skillbar (current effects)": {
+                "name": "Poista Skillbar käytöstä (nykyiset tehosteet)",
+                "description": "Poistaa käytöstä taitopalkin (nykyiset tehosteet) upotusta varten"
+            }
+        },
+        "Enemies": {
+            "Disable Night Floor Gore (Requires Save Reload)": {
+                "name": "Poista Night Floor Gore käytöstä (vaatii tallennuksen uudelleenlatauksen)",
+                "description": "Poistaa käytöstä lattiaveren, joka kutee ja tappaa sinut yöllä, jos ei ole suojassa. Vaatii Tallennuksen uudelleenlatauksen"
+            },
+            "Creature Spawn Chance During Nighttime": {
+                "name": "Olentojen kutemismahdollisuus yöaikaan",
+                "description": "Kerroin, kuinka usein yöolento kuteutuu. 2 punkkia kaksi kertaa useammin, 0,5 puolet niin usein. 1 on oletusarvo"
+            },
+            "Creature Spawn Chance During Daytime": {
+                "name": "Olentojen kutemismahdollisuus päiväsaikaan",
+                "description": "Kerroin päiväolennon kutemaan sattumalle. 2 saa jokaisen päivän kutupisteen kaksi kertaa todennäköisemmin kutemaan, 0,5 puolet todennäköisemmin. 1 on oletusarvo"
+            },
+            "Creature Enemy Multiplier During Nighttime": {
+                "name": "Creature Enemy -kerroin yöaikaan",
+                "description": "Moninkertaistaa vihollisten määrän jokaisessa yöskenaariossa. 2 tuplaa viholliset, jotka voivat kutea yön aikana, 0,5 puolittaa sen. 1 on oletusarvo"
+            },
+            "Creature Enemy Multiplier During Daytime": {
+                "name": "Creature Enemy -kerroin päivällä",
+                "description": "Moninkertaistaa olentojen määrän joka päivä biomin kutee. 2 tuplaa päiväolentoja, 0,5 puolittaa sen. 1 on oletusarvo"
+            },
+            "Creatures always know where player is": {
+                "name": "Olennot tietävät aina missä pelaaja on",
+                "description": "Kun tämä on käytössä, jokainen olento tietää aina tarkalleen missä pelaaja on ja etsii heitä hellittämättä jopa seinien läpi."
+            }
+        },
+        "Hotkeys": {
+            "Toggle Godmode": {
+                "name": "Vaihda Godmode",
+                "description": ""
+            },
+            "Toggle Noclip": {
+                "name": "Vaihda Noclip",
+                "description": ""
+            },
+            "Toggle Infinite Stamina": {
+                "name": "Vaihda Infinite Stamina",
+                "description": ""
+            },
+            "Toggle Time Stop": {
+                "name": "Vaihda Time Stop",
+                "description": ""
+            },
+            "Toggle HUD/UI": {
+                "name": "Vaihda HUD/UI",
+                "description": ""
+            },
+            "Toggle Free Crafting": {
+                "name": "Vaihda ilmainen askartelu",
+                "description": ""
+            },
+            "Open Customizer UI": {
+                "name": "Avaa Customizer-käyttöliittymä",
+                "description": ""
+            },
+            "Open Item Spawner": {
+                "name": "Avaa Item Spawner",
+                "description": ""
+            },
+            "Open Enemy Spawner": {
+                "name": "Avaa Enemy Spawner",
+                "description": ""
+            },
+            "Open Effect Manager": {
+                "name": "Avaa Effect Manager",
+                "description": ""
+            },
+            "Open Custom Data": {
+                "name": "Avaa mukautetut tiedot",
+                "description": ""
+            },
+            "Open UI Manager": {
+                "name": "Avaa UI Manager",
+                "description": ""
+            },
+            "Save Cursor Position": {
+                "name": "Tallenna kohdistimen sijainti",
+                "description": ""
+            },
+            "Open Inventory Editor": {
+                "name": "Avaa Varastoeditori",
+                "description": ""
+            },
+            "Toggle Invisible": {
+                "name": "Vaihda Näkymätön",
+                "description": ""
+            }
+        },
+        "RandomInventories": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota tämä modin osio käyttöön, voit muokata RandomInventories Customs/CustomRandomInventories.json"
+            },
+            "Note": {
+                "name": "Huom",
+                "description": "Käynnistä tallennus kerran luodaksesi asetukset\nTämä osio määrää myös kauppiaiden tavarat\nUusia objekteja lisätään, kun ne latautuvat, esim. wolfmania ei lisätä, ennen kuin peli lataa heidän satunnaisen luettelonsa\nLisähuomautus: Muutoksia ei näy ennen tämän tyyppisen varaston seuraavaa ilmestymistä. Suosittelen uuden tallennuksen aloittamista 0,01-aikaisella skaalauksella NightTrader- ja WolfMan-kauppojen luomiseksi."
+            }
+        },
+        "Loot": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Ota tämä modin osio käyttöön, voit muokata Lootia Customs/CustomLoot.json"
+            },
+            "Note": {
+                "name": "Huom",
+                "description": "Käynnistä tallennus kerran luodaksesi asetukset\nTämä osio määrää, mitkä esineet lisätään varastojen ryöstötaulukoihin. Aseta korvaaminen true poistaaksesi peruspelin esineet."
+            },
+            "Enable Mushroom Respawn": {
+                "name": "Ota Mushroom Respawn käyttöön",
+                "description": "Kun tämä on käytössä, sienet synnyttävät uudelleen kulutuksen tai sadonkorjuun jälkeen\nAjastin on pelinsisäisissä minuuteissa ja pysyy tallessa"
+            },
+            "Mushroom Respawn Time": {
+                "name": "Sienen uudelleensyntymisaika",
+                "description": "Pelin sisällä minuuttia ennen kuin syöty sieni syntyy uudelleen alkuperäiseen paikkaansa\n1440 = yksi täysi pelipäivä\nKäytetään vain, kun Per Day on poistettu käytöstä"
+            },
+            "Mushroom Respawn Per Day": {
+                "name": "Sienen uudelleensyntyminen päivässä",
+                "description": "Kun tämä on käytössä, sienet synnyttävät uudelleen kerran päivässä (uuden päivän alussa) ajastimen sijaan\nOhittaa Respawn Time -asetuksen"
+            },
+            "Enable Loot Respawn": {
+                "name": "Ota Loot Respawn käyttöön",
+                "description": "Kun tämä on käytössä, tyhjennetyt säiliöt (laatikot, kaapit jne.) synnyttävät uudelleen tuoretta saalista\nAjastin on pelinsisäisissä minuuteissa ja pysyy tallessa"
+            },
+            "Loot Respawn Time": {
+                "name": "Saaliin uusiutumisaika",
+                "description": "Pelin sisällä minuutteja ennen kuin tyhjennetty kontti ilmestyy uudelleen tuoreella saalis\n1440 = yksi täysi pelipäivä\nKäytetään vain, kun Per Day on poistettu käytöstä"
+            },
+            "Loot Respawn Per Day": {
+                "name": "Loot Respawn päivässä",
+                "description": "Kun tämä on käytössä, tyhjennetyt säiliöt ilmestyvät uudelleen kerran päivässä (uuden päivän alussa) ajastimen sijaan\nOhittaa Respawn Time -asetuksen"
+            }
+        },
+        "Defenses": {
+            "Enable Section": {
+                "name": "Ota osio käyttöön",
+                "description": "Enable this section of the mod, affects barricades (windows and doors) and traps\nUseimmat vaihtoehdot eivät vaadi tallennusta uudelleen, poikkeukset on merkitty niiden kuvauksiin"
+            },
+            "Enable Debug Logs": {
+                "name": "Ota virheenkorjauslokit käyttöön",
+                "description": "Lokit alkuperäiset ja muokatut arvot barrikadeille ja ansoille, hyödyllisiä osion toimivuuden varmistamiseksi"
+            },
+            "BearTrap Recovery": {
+                "name": "Karhunraudan palautus",
+                "description": "Ottaa käyttöön alla olevan vaihtoehdon"
+            },
+            "BearTrap Recover Items": {
+                "name": "BearTrap -palautuskohteet",
+                "description": "false = karhunloukun poiskytkentä antaa karhunloukun\ntrue = karhunloukun poiskytkentä antaa 3 metalliromua"
+            },
+            "ChainTrap Recovery": {
+                "name": "ChainTrap-palautus",
+                "description": "Ottaa käyttöön alla olevan vaihtoehdon"
+            },
+            "ChainTrap Recover Items": {
+                "name": "ChainTrap -palautuskohteet",
+                "description": "false = ketjuloukun poiskytkentä antaa ketjuloukun\ntrue = ketjuloukun poiskytkentä antaa 2 metalliromua"
+            },
+            "Barricade Health Modification": {
+                "name": "Barrikadin terveysmuutos",
+                "description": "Ottaa käyttöön alla olevan barrikadin terveyskertoimen\nKoskee uusia ja olemassa olevia barrikadeja seuraavan tallennuslatauksen yhteydessä"
+            },
+            "Barricade Health Multiplier": {
+                "name": "Barrikadin terveyskerroin",
+                "description": "Kertoo barrikadien (ikkunoiden ja ovien) maksimikuormituksen, kun ne on barrikadoitu\n1 = oletusarvo, 2 = kaksoisterveys, 0,5 = puoli terveyttä\nKoskee vain uusia tai olemassa olevia barrikadeja seuraavan tallennuslatauksen yhteydessä"
+            },
+            "Enable Barricade Healing": {
+                "name": "Ota Barricade Healing käyttöön",
+                "description": "Parantaa vaurioituneet barrikadit (ikkunat ja ovet) ajan myötä, koskee kaikkia barrikadoituja ikkunoita ja ovia"
+            },
+            "Barricade Heal Interval": {
+                "name": "Barrikadin paranemisväli",
+                "description": "Sekunnit jokaisen barrikadin paranemispisteen välillä"
+            },
+            "Barricade Heal Percent": {
+                "name": "Barrikadin paranemisprosentti",
+                "description": "Kuinka monta prosenttia enimmäisbarrikadin terveydestä on parantunut punkkia kohden"
+            },
+            "Only Player Can Damage Barricades": {
+                "name": "Vain pelaaja voi vahingoittaa barrikadeja",
+                "description": "Kun tämä on käytössä, viholliset eivät voi vahingoittaa barrikadeja (ikkunoita ja ovia)\nVain pelaaja voi vahingoittaa niitä, myös räjähdykset estetään"
+            },
+            "Enable BearTrap Damage Modification": {
+                "name": "Ota BearTrap Damage Modification käyttöön",
+                "description": "Ottaa käyttöön beartrap-vaurion ohituksen alla\nKun tämä on käytössä, vaurioarvoa sovelletaan beartrapeihin (ja mutatoituihin ansoihin), 0 = 0 vahinkoa"
+            },
+            "BearTrap Damage": {
+                "name": "BearTrap-vaurio",
+                "description": "Vahingot, joita beartraps (ja mutatoituneet ansat) aiheuttavat laukaisunsa aikana\nPätee vain, kun vaurion muokkaus on otettu käyttöön yllä"
+            },
+            "BearTrap Auto Recharge": {
+                "name": "BearTrap automaattinen lataus",
+                "description": "Kun tämä on käytössä, laukaistu beartrap (tai mutatoitunut trap) nollautuu määritetyn ajan jälkeen, jotta se voi jäädä uudelleen.\nLoukku pysyy maailmassa laukaisutilassa, kunnes se latautuu"
+            },
+            "BearTrap Recharge Time": {
+                "name": "BearTrapin latausaika",
+                "description": "Sekuntia ennen kuin lauennut beartrap nollautuu ja voi jäädä uudelleen"
+            },
+            "Enable ChainTrap Damage Modification": {
+                "name": "Ota ChainTrap Damage Modification käyttöön",
+                "description": "Ottaa käyttöön ketjulukon vaurioiden ohituksen alla\nKun tämä on käytössä, vaurioarvoa sovelletaan ketjulukiin, 0 = 0 vahinkoa"
+            },
+            "ChainTrap Damage": {
+                "name": "Ketjuloukun vaurio",
+                "description": "Ketjuloukkujen aiheuttamat vahingot niiden laukaisussa\nPätee vain, kun vaurion muokkaus on otettu käyttöön yllä"
+            },
+            "ChainTrap Auto Recharge": {
+                "name": "ChainTrap automaattinen lataus",
+                "description": "Kun tämä on käytössä, lauennut ketjuloukku asetetaan takaisin samaan kohtaan määritetyn ajan jälkeen, jotta se voi jäädä uudelleen.\nThe trap disappears like vanilla when it triggers, leaving only the chain on its victim, and the respawn works across saving and loading"
+            },
+            "ChainTrap Recharge Time": {
+                "name": "ChainTrapin latausaika",
+                "description": "Sekuntia ennen kuin lauennut ketjuloukku nollaa itsensä ja voi tarttua uudelleen"
+            }
+        }
+    },
+    "strings": {
+        " Disable": " Poista käytöstä",
+        " Re-apply on loss": " Hae uudelleen tappion sattuessa",
+        "!Mod": "!Mod",
+        "(empty)": "(tyhjä)",
+        "+ Slot": "+ Paikka",
+        "- Slot": "- Paikka",
+        "Active": "Aktiivinen",
+        "Add": "Lisää",
+        "Add Attack": "Lisää hyökkäys",
+        "Add Item": "Lisää kohde",
+        "Add Key": "Lisää avain",
+        "Add List": "Lisää lista",
+        "Add Object": "Lisää objekti",
+        "Add Preset": "Lisää esiasetus",
+        "Add Requirement": "Lisää vaatimus",
+        "Added key": "Lisätty avain",
+        "Added key {0}": "Lisätty avain {0}",
+        "Added key, edit its value on the new row": "Lisätty avain, muokkaa sen arvoa uudella rivillä",
+        "Added preset {0}, add items to it": "Lisätty esiasetus {0}, lisää siihen kohteita",
+        "All windows reset to default": "Kaikki ikkunat palautetaan oletusasetuksiin",
+        "Amount": "Määrä",
+        "Amount must be a number": "Summan on oltava numero",
+        "Amount must be a positive number": "Summan on oltava positiivinen luku",
+        "Amount must be at least 1": "Summan on oltava vähintään 1",
+        "Applied {0}": "Sovellettu {0}",
+        "Apply": "Käytä",
+        "Attack {0}": "Hyökkäys {0}",
+        "Attacks is not an array": "Hyökkäykset ei ole joukko",
+        "Available keys ({0}):": "Käytettävissä olevat avaimet ({0}):",
+        "Available keys: nothing left to add": "Käytettävissä olevat avaimet: ei enää lisättävää",
+        "Back": "Takaisin",
+        "Barricade": "Barrikadi",
+        "Barricades": "Barrikadit",
+        "Beartraps": "Karhunloukut",
+        "Camera": "Kamera",
+        "Camera & UI": "Kamera ja käyttöliittymä",
+        "Chaintraps": "Ketjuloukut",
+        "Chance": "Todennäköisyys",
+        "Change": "Muuta",
+        "Change Time": "Muuta aikaa",
+        "Changes apply with the Save button in the editor": "Muutokset koskevat editorin Tallenna-painiketta",
+        "Character ID": "Hahmon tunnus",
+        "Character spawner not available": "Character spawner ei ole saatavilla",
+        "Cheats": "Huijauksia",
+        "Clear": "Tyhjennä",
+        "Cleared slot": "Tyhjennetty paikka",
+        "Click an item to pick it": "Valitse kohde napsauttamalla sitä",
+        "Click the ? button next to any setting to see its description here.": "Napsauta ? -painiketta minkä tahansa asetuksen vieressä nähdäksesi sen kuvauksen tästä.",
+        "Close": "Sulje",
+        "Could not find a free spot for {0}": "Ei löytynyt vapaata paikkaa {0}",
+        "Could not spawn {0} at the saved position": "{0} ei voitu synnyttää tallennettuun paikkaan",
+        "Crafting": "Käsityö",
+        "Custom Character Effects": "Mukautetut hahmotehosteet",
+        "Custom Characters": "Mukautetut merkit",
+        "Custom Crafting Recipes": "Mukautetut askartelureseptit",
+        "Custom Data": "Mukautetut tiedot",
+        "Custom Data Editor": "Mukautettu tietoeditori",
+        "Custom Data Files": "Mukautetut tiedostot",
+        "Custom Items": "Mukautetut tuotteet",
+        "Custom Loot": "Mukautettu saalis",
+        "Custom Random Inventories": "Mukautetut satunnaiset varastot",
+        "Customizer": "Muokkaaja",
+        "DarkwoodCustomizer": "DarkwoodCustomizer",
+        "Defenses": "Puolustus",
+        "Delete Selected": "Poista valitut",
+        "Deleted selected key": "Poistettu valittu avain",
+        "Disabled {0} for {1}": "Pois käytöstä {0} {1}",
+        "Down": "Alas",
+        "Dur": "Kesto",
+        "Durability": "Kestävyys",
+        "Duration": "Kesto",
+        "Edit slot {0}": "Muokkaa paikkaa {0}",
+        "Edit...": "Muokkaa...",
+        "Editing {0} / {1}{2}": "Muokkaus {0} / {1}{2}",
+        "Editing: {0}": "Editointi: {0}",
+        "Effect Manager": "Tehosteiden hallinta",
+        "Effect Manager:\nApplies and removes effects on the player. Duration 0 keeps the effect forever, what the modifier does depends on the effect type, the interval is used by effects that tick over time. The ? buttons next to each field explain them, the game ID of the effect is the type name.\nDisable keeps an effect off the player, Re-apply on loss puts it back with the values from this row whenever the game drops it, for example on death or sleep. Both are saved in your custom character effects config under the effect type.\nEffects are saved to your custom config as you get them.": "Tehosteenhallinta:\nKäyttää ja poistaa tehosteita soittimessa. Kesto 0 säilyttää tehosteen ikuisesti, modifioijan tekeminen riippuu tehostetyypistä, väliä käyttävät tehosteet, jotka tikittävät ajan myötä. ? kunkin kentän vieressä olevat painikkeet selittävät ne, tehosteen pelitunnus on tyypin nimi.\nDisable pitää tehosteen pois soittimesta, Käytä uudelleen häviämisen yhteydessä palauttaa sen tämän rivin arvoilla aina, kun peli pudottaa sen, esimerkiksi kuoleman tai nukkumisen yhteydessä. Molemmat tallennetaan mukautettuun merkkitehostekokoonpanoon tehostetyypin alle.\nTehosteet tallennetaan mukautettuun kokoonpanoosi, kun saat ne.",
+        "Effects are applied to the player. Duration 0 means permanent. Active effects are marked in green.": "Tehosteet sovelletaan soittimeen. Kesto 0 tarkoittaa pysyvää. Aktiiviset tehosteet on merkitty vihreällä.",
+        "Empty": "Tyhjä",
+        "Enabled {0} for {1}": "Käytössä {0} {1}",
+        "Enemies": "Vihollisia",
+        "Enemy Spawner": "Vihollisten luonti",
+        "Error applying effect: {0}": "Virhe tehosteen käyttöönotossa: {0}",
+        "Error removing effect: {0}": "Virhe tehosteen poistamisessa: {0}",
+        "Error removing effects: {0}": "Virhe tehosteiden poistamisessa: {0}",
+        "Error resetting {0}: {1}": "Virhe nollattaessa {0}: {1}",
+        "Error saving: {0}": "Virhe tallennettaessa: {0}",
+        "Error: {0}": "Virhe: {0}",
+        "Gave {0} of {1}x {2}, ran out of room": "Antoi {0} / {1}x {2}, huone loppui",
+        "Gave {0}x {1}": "Antoi {0}x {1}",
+        "Gave {0}x {1} (unstackable, {2} slots)": "Annettiin {0}x {1} (pinoamaton, {2} paikkaa)",
+        "General": "Kenraali",
+        "Generator": "Generaattori",
+        "Give Item": "Anna esine",
+        "Health": "Terveys",
+        "Hotbar": "Pikapalkki",
+        "Hotkeys": "Pikanäppäimet",
+        "Int": "Väli",
+        "Interval": "Intervalli",
+        "Invalid numbers for {0}": "Virheelliset numerot {0}",
+        "Inventories": "Varastot",
+        "Inventory Editor: Container": "Varaston editori: Container",
+        "Inventory Editor: Hotbar": "Varastoeditori: Hotbar",
+        "Inventory Editor: Item Quickpick": "Varastoeditori: Tuote Quickpick",
+        "Inventory Editor: Player": "Varaston editori: Player",
+        "Item": "Esine",
+        "Item ID": "Esineen ID",
+        "Item Quickpick": "Esineen pikavalinta",
+        "Item Spawner": "Esineiden luonti",
+        "Item {0}": "Tuote {0}",
+        "Items & Crafting": "Tuotteet ja askartelu",
+        "Items database not available yet": "Tuotetietokanta ei ole vielä saatavilla",
+        "Key already exists": "Avain on jo olemassa",
+        "Loot": "Ryöstää",
+        "Max": "Max",
+        "Menus": "Valikot",
+        "Min": "Min",
+        "Mod": "Muut.",
+        "Modifier": "Muokkaus",
+        "Mushrooms": "Sienet",
+        "No character ID given": "Merkkitunnusta ei ole annettu",
+        "No config sections found": "Määritysosioita ei löytynyt",
+        "No container is open. Open a drawer, cabinet, corpse or trader and press F8.": "Mikään kontti ei ole auki. Avaa laatikko, kaappi, ruumis tai kauppias ja paina F8.",
+        "No description available.": "Kuvausta ei ole saatavilla.",
+        "No item ID given": "Tuotetunnusta ei ole annettu",
+        "No item ID matches the search.": "Yksikään tuotetunnus ei vastaa hakua.",
+        "No item IDs known yet. Load a save once so the mod can read the game's item list.": "Tuotetunnuksia ei vielä tiedetä. Lataa tallennus kerran, jotta mod voi lukea pelin esineluettelon.",
+        "No room for {0}x {1} and it could not be dropped": "Ei tilaa {0}x {1}, eikä sitä voitu pudottaa",
+        "No saved position yet": "Ei vielä tallennettua sijaintia",
+        "No saved position yet, press the Save Cursor Position key (default Shift + F4) or Save now first": "Ei vielä tallennettua sijaintia, paina Tallenna kohdistimen sijainti -näppäintä (oletus Shift + F4) tai Tallenna nyt ensin",
+        "Open": "Avaa",
+        "Open Container": "Avaa säilö",
+        "Pick": "Valitse",
+        "Pick a sound for {0}": "Valitse ääni {0}",
+        "Pick an item ID for {0}": "Valitse nimikkeen tunnus {0}",
+        "Pick an item ID to add": "Valitse lisättävä tuotetunnus",
+        "Pick an item first": "Valitse ensin kohde",
+        "Picked {0}": "Valittu {0}",
+        "Player": "Pelaaja",
+        "Player Effect Manager": "Pelaajan tehosteiden hallinta",
+        "Player Inventory": "Pelaajan varasto",
+        "Player effects not available yet": "Player-tehosteet eivät ole vielä saatavilla",
+        "Player not available": "Soitin ei ole käytettävissä",
+        "Player not available yet": "Soitin ei ole vielä saatavilla",
+        "Player or items database not available yet": "Soitin- tai esinetietokanta ei ole vielä saatavilla",
+        "Plugin not loaded yet": "Plugin ei ole vielä ladattu",
+        "Position and size per window. Drag title bars to move, drag the bottom-right corner to resize.": "Sijainti ja koko ikkunaa kohti. Siirrä otsikkorivejä vetämällä ja muuta kokoa vetämällä oikeaa alakulmaa.",
+        "Positioning": "Paikannus",
+        "Preset {0}": "Esiasetus {0}",
+        "Press keys...{0} (Esc cancels)": "Paina näppäimiä...{0} (Esc peruuttaa)",
+        "Quick spawn (click a name)": "Pikaluonti (napsauta nimeä)",
+        "Reload": "Lataa uudelleen",
+        "Remove": "Poista",
+        "Remove All": "Poista kaikki",
+        "Removed all effects": "Poistettu kaikki tehosteet",
+        "Removed preset {0}": "Poistettu esiasetus {0}",
+        "Removed {0}": "Poistettu {0}",
+        "Reset": "Nollaa",
+        "Reset All": "Nollaa kaikki",
+        "Reset {0} to its default value": "Palauta {0} oletusarvoonsa",
+        "Save": "Tallenna",
+        "Save Cursor Position": "Tallenna kohdistimen sijainti",
+        "Save now": "Tallenna nyt",
+        "Saved cursor position {0}, {1}": "Tallennettu kohdistimen sijainti {0}, {1}",
+        "Saved position is outside the world": "Tallennettu sijainti on maailman ulkopuolella",
+        "Saved position: {0}, {1}": "Tallennettu paikka: {0}, {1}",
+        "Saved {0}": "Tallennettu {0}",
+        "Search": "Etsi",
+        "Select a file in the Custom Data window": "Valitse tiedosto Custom Data -ikkunassa",
+        "Select a file to edit in the editor window": "Valitse muokattava tiedosto muokkausikkunassa",
+        "Select a key on the left": "Valitse avain vasemmalta",
+        "Select a slot in one of the inventory windows first": "Valitse ensin paikka jostakin varastoikkunasta",
+        "Set": "Aseta",
+        "Set slot to {0} x{1}": "Aseta paikka {0} x{1}",
+        "Set to quickpicked item": "Aseta pikavalittu kohde",
+        "Skills": "Taidot",
+        "Slot {0}": "Paikka {0}",
+        "Slots": "Paikat",
+        "Slots: {0}": "Paikat: {0}",
+        "Sound set to {0}": "Ääni asetettu {0}",
+        "Spawn": "Luo",
+        "Spawn Chances": "Spawn mahdollisuudet",
+        "Spawn Multiplier": "Spawn Kerroin",
+        "Spawn on saved position": "Luo tallennettuun paikkaan",
+        "Spawned {0}": "Syntynyt {0}",
+        "Spawned {0} at saved position": "Syntyi {0} tallennetussa paikassa",
+        "Speed": "Nopeus",
+        "Stack Sizes": "Pinon koot",
+        "Stamina": "Kestävyys",
+        "Stats": "Tilastot",
+        "The value was removed": "Arvo poistettiin",
+        "This is a single value, edit it from the property list": "Tämä on yksittäinen arvo, muokkaa sitä ominaisuusluettelosta",
+        "Time": "Aika",
+        "Time Flow": "Aikavirta",
+        "Toggles": "Vaihtaa",
+        "UI": "Käyttöliittymä",
+        "UI Manager": "Käyttöliittymän hallinta",
+        "Unknown character: {0}": "Tuntematon merkki: {0}",
+        "Unknown item: {0}": "Tuntematon kohde: {0}",
+        "Up": "Ylös",
+        "items is not an array": "kohteet eivät ole joukko",
+        "presets is not an object": "esiasetukset ei ole objekti",
+        "requirements is not an object": "vaatimukset eivät ole esine",
+        "{0} has no Character component, cannot spawn it this way": "{0} ei sisällä hahmokomponenttia, joten sitä ei voi synnyttää tällä tavalla",
+        "{0} items": "{0} kohteita",
+        "{0} settings": "{0}-asetukset",
+        "{0}:\n{1}": "{0}:\n{1}",
+        "Detect from game": "Tunnista pelistä"
+    },
+    "descriptions": {
+        "items": {
+            "name": "Pelin kohteen näyttönimi.",
+            "description": "Lyhyt kuvaus tavarasta.",
+            "iconType": "Tuotteen kuvake vaatii tuotetunnuksen.",
+            "fireMode": "Aseen tulitila: semi, burst, fullauto/auto, or single.",
+            "hasAmmo": "Vaatiiko esine ammuksia.",
+            "canBeReloaded": "Voitko ladata kohteen uudelleen.",
+            "ammoReloadType": "Uudelleenlataustyyppi: magazine lataa koko leikkeen uudelleen, single käyttää yhtä kohdetta kohtia kohti.",
+            "ammoType": "Tuotteen käyttämä ammustyyppi vaatii tuotetunnuksen.",
+            "hasDurability": "Onko esineellä kestävyyttä.",
+            "maxDurability": "Tuotteen maksimaalinen kestävyys.",
+            "ignoreDurabilityInValue": "Jätetäänkö kestävyys huomioimatta tuotetta myytäessä.",
+            "repairable": "Voiko esine korjata.",
+            "flamethrowerdrag": "Liekinheittimen jäykän rungon vastus koskee vain liekinheittimiä.",
+            "flamethrowercontactDamage": "Liekinheittimen liekin kosketusvauriot koskevat vain liekinheittimiä.",
+            "flamethrowerBurnDamage": "Palovaurio liekinheittimen rastia kohden koskee vain liekinheittimiä.",
+            "damage": "Tuotteen vaurioituminen.",
+            "clipSize": "Aseen suurin ammuskapasiteetti.",
+            "value": "Tuotteen myyntihinta.",
+            "maxAmount": "Kohteen enimmäispinomäärä.",
+            "stackable": "Voiko tuote pinota varastoon.",
+            "isStackable": "Voiko tuote pinota varastoon.",
+            "ExpValue": "Tuotetta käytettäessä saadun kokemuksen määrä.",
+            "IsExpItem": "Voiko tuotetta käyttää ruoanlaittoon.",
+            "InfiniteAmmo": "Kun true, esineestä ei koskaan lopu ammukset.",
+            "InfiniteDurability": "Kun true, tuote ei koskaan menetä kestävyyttä.",
+            "drainDurabilityOnShot": "Polttaako poltto kestävyyttä.",
+            "drainAmmoOnShot": "Tyhjentääkö ampuminen ammuksia.",
+            "aimDontSlow": "Eikö tähtääminen hidasta pelaajaa.",
+            "aimFOV": "Näkökenttä tähtäämisen aikana.",
+            "fireRate": "Aseen laukaisunopeus.",
+            "requirements": "Tuotteen korjaamiseen tarvittavat osat, muoto: { \"itemId\": amount }. Summa on kestävyyden omaavien tuotteiden kestävyysmäärä, muuten tavaramäärä.",
+            "rottenItem": "Tuotetunnus, johon tuote mätänee, sienten käyttämä.",
+            "rottenItemMaxAmount": "Mädäntyneen tuotteen pinomäärä.",
+            "rottenItemStackable": "Voiko mätä esine pinota.",
+            "rottenItemValue": "Mätäisen esineen myyntihinta.",
+            "rottenItemExpValue": "Mätän esineen myöntämä kokemus.",
+            "rottenItemIsExpItem": "Voiko mätä esinettä käyttää ruoanlaittoon.",
+            "activateSound": "Ääni, joka kuuluu, kun kohde aktivoidaan.",
+            "addsHotbarSlot": "Lisääkö kohde hotbar-paikan.",
+            "addsInventorySlot": "Lisääkö tuote varastopaikan.",
+            "addSlotAmount": "Kohdetta noudettaessa lisättyjen paikkojen määrä.",
+            "addsPoisonImmunity": "Antaako esine myrkkyimmuniteetin.",
+            "aimFinishedFrame": "Animaatiokehys, johon tähtäys päättyy.",
+            "aimReturnSound": "Ääni, joka kuuluu, kun soitin lopettaa tähtäyksen.",
+            "aimSound": "Ääni, joka kuuluu, kun pelaaja alkaa tähtäämään.",
+            "aniLibrary": "Kohteen käyttämä animaatiokirjasto.",
+            "armorValue": "Esineen panssarin arvo.",
+            "attack2Sound": "Ääni soi toiselle hyökkäykselle.",
+            "attackDoesNotInterrupt": "Eikö hyökkäys keskeytä pelaajaa.",
+            "attackSound": "Ääni kuului hyökkääessä.",
+            "attackSoundRange": "Alue, jolla hyökkäysääni kuuluu.",
+            "barricadeDamageDurabilityDrain": "Kestävyys heikkeni, kun käsitellään barrikadivaurioita.",
+            "burstAmount": "Laukausten määrä sarjassa.",
+            "canAttackFrame": "Animaatiokehys, jossa hyökkäys voi tapahtua.",
+            "canBeAimed": "Voiko esine kohdistaa.",
+            "canBePlaced": "Voiko esine sijoittaa maailmaan.",
+            "canCutInHalf": "Voiko esine puolittaa viholliset.",
+            "canResumeAim": "Voitko jatkaa tähtäystä tavoitepainikkeen vapauttamisen jälkeen.",
+            "damageDurabilityDrain": "Kestävyys heikkeni vaurioita käsiteltäessä.",
+            "deactivateSound": "Ääni, joka kuuluu, kun kohde on poistettu käytöstä.",
+            "destroySound": "Ääni, joka kuuluu, kun esine tuhoutuu.",
+            "dontRemoveOnUse": "Onko tuote poistettu varastosta, kun sitä käytetään.",
+            "dropOnReleaseAim": "Pudotetaanko esine, kun pelaaja vapauttaa tähtäimen.",
+            "durabilityDrain": "Kestävyys kulunut käyttökertaa kohti.",
+            "durabilityRegeneration": "Kestävyys uusiutui ajan myötä.",
+            "emptyClipSound": "Ääni, joka toistetaan, kun leike on tyhjä.",
+            "examinable": "Voidaanko kohde tutkia.",
+            "getSound": "Ääni, joka kuuluu, kun tavara nostetaan.",
+            "givesLife": "Palauttaako tuotteen käyttö terveyden.",
+            "givesSkillSlot": "Antaako esine taitopaikan.",
+            "hideSound": "Ääni, joka kuuluu, kun kohde on piilotettu.",
+            "isAmmo": "Onko esine ammuksia.",
+            "isArmor": "Onko esine panssaria.",
+            "isFirearm": "Onko esine ampuma-ase.",
+            "isFlashlight": "Onko esine taskulamppu.",
+            "isImportantItem": "Eikö susi varasta esinettä.",
+            "isMap": "Onko kohde kartta.",
+            "isMelee": "Onko esine lähitaisteluase.",
+            "isNaturalLight": "Säteileekö esine luonnonvaloa.",
+            "isRepairKit": "Onko tuote korjaussarja.",
+            "isThrowable": "Voiko esine heittää.",
+            "isWorkbenchUpgrade": "Onko tuote työpöytäpäivitys.",
+            "maxAim": "Suurin tavoiteetäisyys.",
+            "minAim": "Pienin tavoiteetäisyys.",
+            "needsToBeOnHotbar": "Pitääkö kohteen olla hotbarissa, jotta sitä voidaan käyttää.",
+            "nightVision": "Antaako esine pimeänäön.",
+            "noMuzzleFlash": "Onko aseessa ilman suonen välähdystä.",
+            "notUseableWhenAiming": "Eikö esinettä voi käyttää tähtäyksen aikana.",
+            "onBrokenText": "Viesti, joka näkyy, kun tuote rikkoutuu.",
+            "placeOnUse": "Onko tuote sijoitettu maailmaan, kun sitä käytetään.",
+            "projectileAmount": "Ammuttujen ammusten määrä laukausta kohti.",
+            "protectsFromShadows": "Suojaako esine pelaajaa varjoilta.",
+            "recoilAmount": "Aseen rekyyli.",
+            "recoverableAfterThrown": "Voiko esine palauttaa heiton jälkeen.",
+            "regeneratesWhenInactive": "Uusiutuuko kestävyys, kun esine ei ole käytössä.",
+            "reloadSound": "Ääni kuului uudelleenlatauksen aikana.",
+            "specialBarricadeDamage": "Erikoishyökkäyksen barrikadivahingot.",
+            "specialBarricadeDamageDurabilityDrain": "Kestävyys heikkeni käsiteltäessä erityisiä barrikadivaurioita.",
+            "specialDamage": "Erikoishyökkäyksen vahinko.",
+            "specialDamageDurabilityDrain": "Kestävyys heikkeni erikoisvaurioita käsiteltäessä.",
+            "spillsLiquid": "Lääkeekö esine nestettä kohdistettaessa.",
+            "stacksDurability": "Riippuuko kestävyys pinon määrästä.",
+            "staminaAttackDrain": "Kestävyys loppui hyökkäystä kohden.",
+            "staminaSpecialAttackDrain": "Kestävyys loppui erityishyökkäyksen takia.",
+            "takesDamageOnPlayerHit": "Vahingoittaako esine, kun pelaajaan osuu.",
+            "zoom": "Zoomaustaso tähtäyksen aikana."
+        },
+        "characters": {
+            "Health": "Hahmon suurin terveys.",
+            "WalkSpeed": "Hahmon kävelynopeus.",
+            "RunSpeed": "Hahmon juoksunopeus.",
+            "Attacks": "Luettelo hyökkäyksistä, joita hahmo voi käyttää."
+        },
+        "attacks": {
+            "AttackName(ReadOnly)": "Hyökkäyksen sisäinen nimi, vain luku, se tulee pelin omasta hyökkäysanturista.",
+            "AttackIsRanged(ReadOnly)": "Onko hyökkäys etäisyyshyökkäys, vain luku.",
+            "Damage": "Vahinko, jonka hyökkäys aiheuttaa pelaajalle.",
+            "BarricadeDamage": "Hyökkäyksen aiheuttamat vahingot barrikadeille ja oville."
+        },
+        "effects": {
+            "duration": "Kuinka kauan vaikutus kestää, 0 tarkoittaa pysyvää.",
+            "modifier": "Tehosteen vahvuus, useimmat tehosteet käyttävät 1 oletuksena.",
+            "interval": "Kuinka usein vaikutus on voimassa, käytetty vaurioiden ajan vaikutus.",
+            "stopsBleeding": "Pysäyttääkö vaikutus verenvuodon.",
+            "stopsPoison": "Pysäyttääkö vaikutus myrkyn.",
+            "hasPoisonOverlay": "Näyttääkö vaikutus myrkkypeittokuvan.",
+            "activateSound": "Ääni, joka toistetaan, kun tehoste aktivoituu.",
+            "startDelay": "Viive ennen vaikutuksen alkamista."
+        },
+        "recipes": {
+            "enabled": "Sovelletaanko tätä merkintää ollenkaan. Puuttuva keino käytössä.",
+            "replace": "Korvataanko pelin oma resepti tälle esineelle tällä. Puuttuva tarkoittaa korvattu, aseta se false lisätäksesi tämän reseptin pelin reseptin viereen.",
+            "requiredlevel": "Askartelutaso, joka vaaditaan esineen tekemiseen.",
+            "resource": "Reseptin mukaan valmistettu tuote.",
+            "givesamount": "Tuotetun resurssin määrä.",
+            "requirements": "Resurssin luomiseen tarvittavat erät ja summat, muoto: { \"itemId\": amount }.",
+            "item": "Ainesosana käytetty tuotetunnus.",
+            "amount": "Kuinka monta tuotetta tarvitaan. Desimaaliarvot sopivat kestäville tuotteille, kuten bensiinille."
+        },
+        "randomInventories": {
+            "presets": "Satunnaisvaraston esiasetusten luettelo.",
+            "type": "Esinetyyppi, joka voi synnyttää.",
+            "amountMin": "Esineen vähimmäismäärä, joka voi syntyä.",
+            "amountMax": "Kohteen enimmäismäärä, joka voi syntyä.",
+            "chance": "Mahdollisuus, että esine syntyy, 0-1."
+        },
+        "loot": {
+            "enabled": "Onko mukautettu ryöstö aktiivinen entiteetille.",
+            "replace": "Korvataanko entiteetin oletussaalis, muuten mukautettu ryöstö täyttää tyhjät paikat.",
+            "items": "Luettelo kohteista, jotka kokonaisuus voi pudottaa.",
+            "item": "Tuotetunnus, joka voi pudota.",
+            "minAmount": "Tuotteen vähimmäismäärä, joka voi pudota.",
+            "maxAmount": "Tuotteen enimmäismäärä, joka voi pudota.",
+            "chance": "Mahdollisuus, että kohde putoaa, 0:sta 1:een."
+        }
+    }
+}

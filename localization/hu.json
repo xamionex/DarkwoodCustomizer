@@ -1,0 +1,1185 @@
+{
+    "language": "Magyar",
+    "sections": {
+        "!Mod": "!Mod",
+        "Items": "Tételek",
+        "CustomItems": "Egyéni tárgyak",
+        "Inventories": "Készletek",
+        "Crafting": "Kézművesség",
+        "Characters": "Karakterek",
+        "Effects": "Hatások",
+        "Player": "Játékos",
+        "Skills": "Készségek",
+        "Skills - Tier 1 - Positive": "Készségek - 1. szint - Pozitív",
+        "Skills - Tier 2 - Positive": "Készségek - 2. szint - Pozitív",
+        "Skills - Tier 3 - Positive": "Készségek - 3. szint - Pozitív",
+        "Skills - Tier 4 - Positive": "Készségek - 4. szint - Pozitív",
+        "Skills - Tier 1 - Negative": "Készségek - 1. szint - Negatív",
+        "Skills - Tier 2 - Negative": "Készségek - 2. szint - Negatív",
+        "Skills - Tier 3 - Negative": "Készségek - 3. szint - Negatív",
+        "Time": "Idő",
+        "Generator": "Generátor",
+        "Camera": "Kamera",
+        "Cheats": "Csalások",
+        "UI": "Felület",
+        "Enemies": "Ellenségek",
+        "Hotkeys": "Gyorsbillentyűk",
+        "RandomInventories": "Véletlen készletek",
+        "Loot": "Zsákmány",
+        "Defenses": "Védelmek"
+    },
+    "config": {
+        "!Mod": {
+            "Thank you": {
+                "name": "Köszönöm",
+                "description": "Köszönöm, hogy letöltötted a modomat, minden konfiguráció leírása a fenti leírásban található.\nHa egy konfigurációhoz nincsenek megjegyzések felette, akkor valószínűleg egy régi konfigurációról van szó, amely egy korábbi verzióban volt.\nEzenkívül a wiki a githubon is megtalálható, ha segítségre van szüksége az egyéni x (json) funkciók használatához."
+            },
+            "Version": {
+                "name": "Verzió",
+                "description": "A mod verzió, csak olvasható érték az Ön számára"
+            },
+            "Language": {
+                "name": "Nyelv",
+                "description": "A mod felülete és a beállításleírások által használt nyelv. Az első lehetőség a játékból észleli a nyelvet."
+            },
+            "Enable Debug Logs": {
+                "name": "Hibakeresési naplók engedélyezése",
+                "description": "A hibakeresési üzenetek naplózása, egyelőre tartalmazza a játékosok betöltési/módosítási adatait."
+            },
+            "Enable Json Reload Messages": {
+                "name": "Engedélyezze a Json Reload Messages funkciót",
+                "description": "Meghatározza, hogy naplózza-e a hibakeresési üzeneteket a JSON-fájl újratöltésekor"
+            },
+            "Enable Debug Logs for Items": {
+                "name": "Hibakeresési naplók engedélyezése az elemekhez",
+                "description": "Minden elemet naplóz-e, csak akkor hívja meg, ha a játék betölti az adott elemet\nA játék által betöltött elemeket a rendszer a ItemLog.log címre menti, és minden, a mod által módosított elemet a rendszer a bepinex naplóba is naplózza."
+            },
+            "Enable Debug Logs for Characters": {
+                "name": "Hibakeresési naplók engedélyezése karakterekhez",
+                "description": "Minden karakter naplózása, amelyet akkor hívnak meg, amikor a játék betölti az adott karaktert\nRS=Futási sebesség, WS=Séta sebessége\nOlvassa el a kiterjesztett dokumentációt a Karakterek konfigurációjában"
+            },
+            "Enable Debug Logs for Workbench": {
+                "name": "Hibakeresési naplók engedélyezése a Workbench számára",
+                "description": "Meghatározza, hogy minden alkalommal naplózza-e, amikor egyéni receptet adnak a munkaasztalhoz"
+            },
+            "Always Show Key Pickers": {
+                "name": "Mindig mutasd meg a kulcsválasztókat",
+                "description": "Debug, akkor is láthatóvá teszi az Egyéni adatszerkesztő elérhető kulcsválasztóit, ha már nincs mit hozzáadni a kiválasztott bejegyzéshez"
+            }
+        },
+        "Items": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Engedélyezze a mod ezen szakaszát. Ez a szakasz mentési újratöltést igényel"
+            },
+            "Enable Global Stack Size": {
+                "name": "Globális veremméret engedélyezése",
+                "description": "Globális veremméretet kell-e használni az összes elemhez."
+            },
+            "Global Stack Resize": {
+                "name": "Globális verem átméretezése",
+                "description": "Az összes beállítandó tételköteg-méret száma."
+            },
+            "Enable Global Max Durability": {
+                "name": "Globális maximális tartósság engedélyezése",
+                "description": "Minden elemnél globális maximális tartósságot kell-e alkalmazni."
+            },
+            "Global Max Durability": {
+                "name": "Globális maximális tartósság",
+                "description": "Az összes cikk maximális élettartamának száma, amelyre beállítandó."
+            },
+            "Load Mod Defaults First": {
+                "name": "Először töltse be a mod alapértelmezett beállításait",
+                "description": "Függetlenül attól, hogy először be kell-e tölteni a mod alapértelmezett beállításait, majd a meglévő szokásokat\nNe aggódjon a duplikációk miatt, felülírják őket"
+            }
+        },
+        "CustomItems": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "A Customs/CustomItems.json egyéni elemei alkalmazva vannak-e a játékban\nTiltsa le ezt a játék saját elemértékeinek megőrzéséhez, az Items rész többi része továbbra is működik"
+            },
+            "Note": {
+                "name": "Megjegyzés",
+                "description": "Az elemek a Customs/CustomItems.json-ba íródnak, ahogy a játék betölti őket, a játékon belüli szerkesztő az Egyéni elemek ablak\nMod-alapbeállítások betöltése Először eldönti, hogy a mod saját alapértelmezett beállításai a ModDefaults/CustomItems.json-ban kerülnek-e alkalmazásra a fájl előtt"
+            }
+        },
+        "Inventories": {
+            "Remove Excess Slots": {
+                "name": "Távolítsa el a felesleges nyílásokat",
+                "description": "Eltávolítja-e a beállított készleten kívül eső helyeket. Például a készletét 9x9-re (81 hely) állította be, de egy korábbi mod valamivel nagyobbat csinált, és van valami, például 128 bővítőhelye, ha ezt az opciót engedélyezi, eltávolítja a felesleges helyeket, és 9x9-re (81) csökkenti."
+            },
+            "Enable Workbench Modification": {
+                "name": "Workbench módosítás engedélyezése",
+                "description": "Engedélyezi a Workbench módosítást. Engedélyezze a Crafting módosítással, hogy helyet biztosítson az új munkaasztalnak"
+            },
+            "Storage X Offset": {
+                "name": "Tárolás X eltolás",
+                "description": "Pixeleltolás az X tengelyen (bal oldali negatív/jobb pozitív) a munkapad tárolására"
+            },
+            "Storage Z Offset": {
+                "name": "Tárolás Z eltolás",
+                "description": "Pixeleltolás a Z tengelyen (fel pozitív/le negatív) a munkaasztal tárolására"
+            },
+            "Workbench Right Slots": {
+                "name": "Munkaasztal jobb oldali nyílások",
+                "description": "Szám, amely meghatározza a jobb oldali munkaasztal helyeit"
+            },
+            "Workbench Down Slots": {
+                "name": "Munkapad lefelé nyíló nyílások",
+                "description": "Szám, amely meghatározza a réseket a munkaasztalon lefelé"
+            },
+            "Enable Inventory Modification": {
+                "name": "Készletmódosítás engedélyezése",
+                "description": "Készletmódosítás engedélyezése"
+            },
+            "Inventory Right Slots": {
+                "name": "Készlet jobb oldali helyek",
+                "description": "Szám, amely meghatározza a jobb oldali készletben lévő helyeket"
+            },
+            "Inventory Down Slots": {
+                "name": "Készlet alsó helyek",
+                "description": "Szám, amely lefelé határozza meg a készletben lévő helyeket"
+            },
+            "Enable Hotbar Modification": {
+                "name": "Hotbar módosítás engedélyezése",
+                "description": "Hotbar módosítás engedélyezése\nA mentés újratöltése szükséges ahhoz, hogy életbe lépjen (visszatérés a menühöz > Mentés betöltése)"
+            },
+            "Hotbar Right Slots": {
+                "name": "Hotbar jobb nyerőgépek",
+                "description": "Szám, amely a jobb oldali Hotbar réseit határozza meg.\nA mentés újratöltése szükséges ahhoz, hogy életbe lépjen (visszatérés a menühöz > Mentés betöltése)"
+            },
+            "Hotbar Down Slots": {
+                "name": "Gyorssáv alsó helyek",
+                "description": "Szám, amely meghatározza a helyek számát a Hotbarban lefelé.\nA mentés újratöltése szükséges ahhoz, hogy életbe lépjen (visszatérés a menühöz > Mentés betöltése)"
+            },
+            "Enable Trader Modification": {
+                "name": "Kereskedő módosítás engedélyezése",
+                "description": "Kereskedők módosításának engedélyezése"
+            },
+            "Trader Right Slots": {
+                "name": "Kereskedő jobb oldali helyek",
+                "description": "Szám, amely meghatározza a jobb oldali Traders résidőket."
+            },
+            "Trader Down Slots": {
+                "name": "Kereskedő alsó helyek",
+                "description": "Szám, amely meghatározza a résidőket a Tradersben lefelé."
+            },
+            "TraderInventory Window X Offset": {
+                "name": "TraderInventory ablak X eltolás",
+                "description": "A pixelek eltolása az X tengelyen (bal negatív/jobb pozitív) a kereskedő készletablakában"
+            },
+            "TraderInventory Window Z Offset": {
+                "name": "TraderInventory ablak Z eltolás",
+                "description": "A képpontok eltolása a Z tengelyen (fel pozitív/le negatív) a kereskedő készletablakában"
+            },
+            "TraderSell Window X Offset": {
+                "name": "TraderSell ablak X eltolás",
+                "description": "A képpontok eltolása az X tengelyen (bal negatív/jobb pozitív) az eladási ablaknál"
+            },
+            "TraderSell Window Z Offset": {
+                "name": "TraderSell Window Z eltolás",
+                "description": "A képpontok eltolása a Z tengelyen (fel pozitív/le negatív) az eladási ablaknál"
+            },
+            "TraderBuy Window X Offset": {
+                "name": "TraderBuy ablak X eltolás",
+                "description": "Pixeleltolás az X tengelyen (bal negatív/jobb pozitív) a vételi ablakban"
+            },
+            "TraderBuy Window Z Offset": {
+                "name": "TraderBuy ablak Z eltolás",
+                "description": "A pixelek eltolása a Z tengelyen (fel pozitív/le negatív) a vételi ablaknál"
+            },
+            "TraderClose Button X Offset": {
+                "name": "TraderClose gomb X eltolás",
+                "description": "Pixeleltolás az X tengelyen (bal negatív/jobb pozitív) a bezárás gombnál"
+            },
+            "TraderClose Button Z Offset": {
+                "name": "TraderClose gomb Z eltolás",
+                "description": "Pixeleltolás a Z tengelyen (fel pozitív/le negatív) a bezárás gombnál"
+            },
+            "Enable Crafting Modification": {
+                "name": "Crafting módosítás engedélyezése",
+                "description": "Crafting módosítás engedélyezése"
+            },
+            "Crafting Window X Offset": {
+                "name": "Ablak X eltolás készítése",
+                "description": "Pixeleltolás az X tengelyen (bal negatív/jobb pozitív) a munkaasztal készítési ablakához"
+            },
+            "Crafting Window Z Offset": {
+                "name": "Crafting ablak Z eltolás",
+                "description": "A képpontok eltolása a Z tengelyen (fel pozitív/le negatív) a munkaasztal készítési ablakában"
+            },
+            "Crafting Window Right Slots": {
+                "name": "Jobb oldali ablaknyílások készítése",
+                "description": "Szám, amely a jobb oldali Crafting ablakban meghatározza a helyeket."
+            },
+            "Crafting Window Down Slots": {
+                "name": "Ablakos nyílások készítése",
+                "description": "Szám, amely meghatározza a helyeket a Crafting ablakban lefelé."
+            }
+        },
+        "Crafting": {
+            "Enable Free Crafting": {
+                "name": "Ingyenes Crafting engedélyezése",
+                "description": "Minden elkészítési recept nem kerül semmibe, ha engedélyezve van."
+            },
+            "Enable Crafting Recipes Modification": {
+                "name": "Engedélyezze a készítési receptek módosítását",
+                "description": "Crafting módosítás engedélyezése"
+            },
+            "Load Mod Defaults First": {
+                "name": "Először töltse be a mod alapértelmezett beállításait",
+                "description": "Függetlenül attól, hogy először be kell-e tölteni a mod alapértelmezett beállításait, majd a meglévő szokásokat\nNe aggódjon a duplikációk miatt, felülírják őket"
+            },
+            "Try to load unused items": {
+                "name": "Próbáljon meg fel nem használt elemeket betölteni",
+                "description": "Mindenképpen próbáljon meg fel nem használt elemeket betölteni\nFIGYELMEZTETÉS: Ez nagy valószínűséggel a munkapad eltöréséhez vezet, a használat saját felelősségére történik"
+            },
+            "Note1": {
+                "name": "Megjegyzés1",
+                "description": "Ez a rész felelős az egyedi receptekért. Ha a 2. fejezetben jár, ne feledje, hogy egyes receptek a 2. nyitáskor betöltődnek, ennek az az oka, hogy a játék hogyan tölti be az elemeket."
+            },
+            "Note2": {
+                "name": "Megjegyzés2",
+                "description": "A givesamount csak bizonyos elemeknél működik, nem tudni, mi diktálja ezt."
+            }
+        },
+        "Characters": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Engedélyezze a mod ezen részét, szerkesztheti a karaktereket Customs/CustomCharacters.json"
+            },
+            "Note": {
+                "name": "Megjegyzés",
+                "description": "Indítsa el egyszer a mentést a konfiguráció létrehozásához\nNe adjon hozzá több támadást, mint amennyit alapértelmezés szerint hozzáadott, mert törli a sérülés módosítását, mivel indexelési hibát okoz\nA BarricadeDamage nem tölthető be, ha az érték 0\nAbban az esetben, ha egy karakter barrikádkárosodott, de a beépülő modulom nem tudja elolvasni, akkor 0-t rendel\nszóval ha bármi baj történne a barikádok kárával, ez biztosítja, hogy az olyan dolgok, mint a kutya, továbbra is képesek lesznek sebezni a barikádokat"
+            }
+        },
+        "Effects": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Szakasz engedélyezése"
+            },
+            "Note": {
+                "name": "Megjegyzés",
+                "description": "Az effektusokat a rendszer elmenti az egyéni konfigurációjába, amint megkapja őket"
+            },
+            "Effect Type": {
+                "name": "Hatás típusa",
+                "description": "Az alábbi gombokkal alkalmazható vagy eltávolítható effektustípus. Bármely CharacterEffectType enum név működik, pl. speed, strength, nightVision, poison, bleeding, invulnerability"
+            },
+            "Effect Duration": {
+                "name": "Hatás időtartama",
+                "description": "A hatás időtartama másodpercben, a 0 állandót jelent"
+            },
+            "Effect Modifier": {
+                "name": "Hatásmódosító",
+                "description": "A hatás módosítója, hogy mit csinál, az a hatás típusától függ, pl. a 2-es sebesség dupla sebességet jelent"
+            },
+            "Effect Interval": {
+                "name": "Hatásintervallum",
+                "description": "A hatás időtartama másodpercben, olyan hatások által használt, mint a méreg és a vérzés"
+            },
+            "Apply Effect": {
+                "name": "Hatás alkalmazása",
+                "description": "Állítsa true értékre, hogy a fent megadott effektust alkalmazza a lejátszóra, visszaállítja false effektusra az alkalmazás után"
+            },
+            "Remove Effect": {
+                "name": "Hatás eltávolítása",
+                "description": "Állítsa true értékre, hogy eltávolítsa a fent megadott effekttípust a lejátszóról, eltávolítás után visszaáll false"
+            },
+            "Remove All Effects": {
+                "name": "Távolítsa el az összes effektust",
+                "description": "Állítsa true értékre, hogy eltávolítsa az összes effektust a lejátszóról, az eltávolítás után visszaáll false"
+            }
+        },
+        "Player": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Engedélyezze a mod ezen szakaszát. Ez a szakasz nem igényel újraindítást"
+            },
+            "Player FoV": {
+                "name": "Játékos látószöge",
+                "description": "Állítsa be a játékosok FoV-ját (370 ajánlott, állítsa 720-ra, ha mindig mindent látni szeretne)"
+            },
+            "Player FoV at Night Only": {
+                "name": "Player FoV csak éjszaka",
+                "description": "Ha engedélyezve van, a fenti Player FoV csak éjszaka kerül alkalmazásra\nA játék alapértelmezett FoV-ját nappal használják, így normál látást kapsz nappali fényben, a széles FoV-t pedig csak sötétben"
+            },
+            "Player Sight Distance": {
+                "name": "Játékos látótávolság",
+                "description": "Beállítja a játékosok látását, csak a normál látást érinti"
+            },
+            "Player Eagle Eye Distance": {
+                "name": "Játékos Eagle Eye Distance",
+                "description": "Beállítja a játékosok látását, csak a távollátást érinti"
+            },
+            "Cant Get Interrupted": {
+                "name": "Nem lehet megszakítani",
+                "description": "Ha true értékre van állítva, nem tud elkábulni, a kurzor visszaállítja a színét, de ne feledje, hogy még mindig fel van töltve, csak nem mutatja"
+            },
+            "Max Stamina": {
+                "name": "Max. állóképesség",
+                "description": "Állítsa be a maximális állóképességét"
+            },
+            "Stamina Drain Value": {
+                "name": "Állóképesség csökkenési érték",
+                "description": "Kullancsonként lemerült állóképesség futás közben. Az állóképesség mennyisége, amelyet futás közben veszít. Ennek az értéknek a növelésével az állóképesség kullancsonkénti lemerülése több lesz, ha csökkenti az állóképességet kullancsonként."
+            },
+            "Stamina Regen Value": {
+                "name": "Állóképesség regenerációs érték",
+                "description": "A kullancsonként regenerált állóképesség mennyisége. Az állóképesség mennyisége, amelyet minden alkalommal nyersz, amikor az állóképességed regenerálódik. Ennek az értéknek a növelésével az állóképessége kullancsonként többet, csökkentésével pedig kevésbé regenerálódik kullancsonként."
+            },
+            "Infinite Stamina": {
+                "name": "Végtelen állóképesség",
+                "description": "Minden frissítésnél maximalizálja az állóképességet"
+            },
+            "Infinite Stamina Effect": {
+                "name": "Végtelen állóképesség effektus",
+                "description": "Meg kell-e rajzolni a végtelen állóképesség-effektust"
+            },
+            "Max Health": {
+                "name": "Max. életerő",
+                "description": "Állítsa be maximális egészségi állapotát"
+            },
+            "Health Regen Interval": {
+                "name": "Egészségügyi Regen intervallum",
+                "description": "Az egészségregeneráló kullancsok közötti időköz másodpercekben"
+            },
+            "Health Regen Value": {
+                "name": "Egészségügyi Regen érték",
+                "description": "Kullancsonként regenerált egészség mennyisége"
+            },
+            "Health Regen Modifier": {
+                "name": "Egészségügyi Regen módosító",
+                "description": "Az egészségügyi regen érték szorzója"
+            },
+            "Enable Godmode": {
+                "name": "A Godmode engedélyezése",
+                "description": "Sebezhetetlenné tesz, és minden frissítésnél maximalizálja egészségét"
+            },
+            "Enable Noclip": {
+                "name": "Noclip engedélyezése",
+                "description": "Lehetővé teszi, hogy áthaladjon a falakon"
+            },
+            "Invisible": {
+                "name": "Láthatatlan",
+                "description": "Láthatatlanná tesz a lények számára, abbahagyják a támadást, és figyelmen kívül hagynak. A Gyorsbillentyűk részben található gyorsbillentyűvel váltható"
+            },
+            "Can see behind walls": {
+                "name": "Látható a falak mögé",
+                "description": "Látását többé nem akadályozzák a falak, lényeket és tárgyakat láthattok mögöttük"
+            },
+            "Walk Speed": {
+                "name": "Séta sebessége",
+                "description": "Állítsa be a séta sebességét"
+            },
+            "Run Speed": {
+                "name": "Futási sebesség",
+                "description": "Állítsa be a futási sebességet"
+            },
+            "Run Speed Modifier": {
+                "name": "Futtassa a sebességmódosítót",
+                "description": "A futási sebességet megszorozza ezzel az értékkel"
+            }
+        },
+        "Skills": {
+            "Enable modification of skills": {
+                "name": "A készségek módosításának engedélyezése",
+                "description": "Engedélyezi a mod ezen részét"
+            },
+            "README": {
+                "name": "README",
+                "description": "Ez a rész a képességekért felelős, a fentiek engedélyezésével a játékban lévő összes képességet is letiltod, engedélyezned kell a kívántakat"
+            }
+        },
+        "Skills - Tier 1 - Positive": {
+            "Enable Eagle Eye": {
+                "name": "Engedélyezze az Eagle Eye-t",
+                "description": "Lehetővé teszi azt a képességet, amellyel távolabb láthat"
+            },
+            "Enable Moth": {
+                "name": "Moth engedélyezése",
+                "description": "Lehetővé teszi azt a képességet, amely lehetővé teszi a gyógyulást azáltal, hogy elektromos fény mellett áll"
+            },
+            "Enable Navigator": {
+                "name": "Navigátor engedélyezése",
+                "description": "Lehetővé teszi azt a képességet, amellyel megtanulhatja aktuális tartózkodási helyét a térképen"
+            },
+            "Enable Mushroom Healing": {
+                "name": "Gombagyógyítás engedélyezése",
+                "description": "Lehetővé teszi azt a képességet, amely lehetővé teszi a gombaevéssel történő gyógyulást"
+            }
+        },
+        "Skills - Tier 2 - Positive": {
+            "Enable Acid Blood": {
+                "name": "Az Acid Blood engedélyezése",
+                "description": "Lehetővé teszi azt a képességet, amitől a véred bántja az ellenséget"
+            },
+            "Enable Third Eye": {
+                "name": "Harmadik szem engedélyezése",
+                "description": "Lehetővé teszi azt a képességet, amellyel körülbelül egy percig mindent láthat maga körül"
+            },
+            "Enable Runner": {
+                "name": "Runner engedélyezése",
+                "description": "Lehetővé teszi azt a képességet, amellyel anélkül futhatsz, hogy rövid időre elveszítené az állóképességet"
+            }
+        },
+        "Skills - Tier 3 - Positive": {
+            "Enable Careful Step": {
+                "name": "Engedélyezze a Óvatos lépést",
+                "description": "Lehetővé teszi azt a képességet, amely megakadályozza, hogy naponta egyszer csapdákat indítson el"
+            },
+            "Enable Appetite": {
+                "name": "Engedélyezze az étvágyat",
+                "description": "Lehetővé teszi azt a képességet, amely lehetővé teszi az egészség helyreállítását faevéssel"
+            },
+            "Enable Scream": {
+                "name": "A Scream engedélyezése",
+                "description": "Lehetővé teszi azt a képességet, amellyel naponta egyszer elriaszthatod a közeli ellenségeket"
+            }
+        },
+        "Skills - Tier 4 - Positive": {
+            "Enable Adrenaline": {
+                "name": "Adrenalin engedélyezése",
+                "description": "Lehetővé teszi azt a képességet, amivel dupla közelharci sebzést okoz, amikor közel a halálhoz"
+            },
+            "Enable Vitality": {
+                "name": "Vitality engedélyezése",
+                "description": "Lehetővé teszi azt a képességet, amely növeli az életerőt"
+            },
+            "Enable Chameleon": {
+                "name": "Engedélyezze a Chameleont",
+                "description": "Lehetővé teszi azt a képességet, amely lehetővé teszi, hogy láthatatlanná váljon az ellenség számára, amikor egy helyben marad"
+            }
+        },
+        "Skills - Tier 1 - Negative": {
+            "Enable Shadows": {
+                "name": "Engedélyezze az Árnyékokat",
+                "description": "Engedélyezi a negatív tulajdonságot: Az éjszakai sötét területeken való tartózkodás veszélyes lehet"
+            }
+        },
+        "Skills - Tier 2 - Negative": {
+            "Enable Poison Vulnerability": {
+                "name": "Méregsebezhetőség engedélyezése",
+                "description": "Engedélyezi a negatív tulajdonságot: fokozott sebezhetőség a méreggel szemben"
+            },
+            "Enable Fearful": {
+                "name": "Engedélyezze Fearful",
+                "description": "Lehetővé teszi a negatív tulajdonságot: A látás romlik, ha sérülést szenved"
+            },
+            "Enable Weak Lungs": {
+                "name": "Engedélyezze a gyenge tüdőt",
+                "description": "Lehetővé teszi a negatív tulajdonságot: Hosszabb felépülést, miután kimerítette magát"
+            },
+            "Enable Weakness": {
+                "name": "Engedélyezze a gyengeséget",
+                "description": "Engedélyezi a negatív tulajdonságot: Kevesebb sebzést okoz, ha az állóképesség alacsony"
+            }
+        },
+        "Skills - Tier 3 - Negative": {
+            "Enable Weak Regeneration": {
+                "name": "Engedélyezze a gyenge regenerációt",
+                "description": "Engedélyezi a negatív tulajdonságot: A gyógyító elemek kevésbé hatékonyak"
+            },
+            "Enable Shaky Hands": {
+                "name": "Engedélyezze a Remegő kezet",
+                "description": "Engedélyezi a negatív tulajdonságot: Csökkentett pontosság"
+            }
+        },
+        "Time": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Engedélyezze a mod ezen szakaszát. Ez a szakasz nem igényel újraindítást"
+            },
+            "Daytime Flow": {
+                "name": "Nappali áramlás",
+                "description": "Állítsa be a napi időintervallumot másodpercben, azaz hány másodpercet kell várnia az idő frissítése előtt.\nAz alacsonyabb értékek gyorsabbá teszik az időt, a magasabb értékek lassítják az időt.\nLegyen óvatos: a nagyon magas értékek miatt ez az opció nagyon lassan frissül, a magasabb értékek pedig lelassítják az idő frissítését."
+            },
+            "Nighttime Flow": {
+                "name": "Éjszakai időfolyás",
+                "description": "Állítsa be az éjszakai időintervallumot másodpercben, azaz hány másodpercet kell várnia az idő frissítése előtt.\nAz alacsonyabb értékek gyorsabbá teszik az időt, a magasabb értékek lassítják az időt.\nLegyen óvatos: a nagyon magas értékek miatt ez az opció nagyon lassan frissül, a magasabb értékek pedig lelassítják az időfrissítést, ami magában foglalja az éjszaka kezdetének kiszámítását is."
+            },
+            "Set Time": {
+                "name": "Idő beállítása",
+                "description": "Engedélyezze ezt a beállítás használatához az alábbi napszakhoz"
+            },
+            "Set Current Time": {
+                "name": "Állítsa be az aktuális időt",
+                "description": "(1) nappal (8:01), (900) (18:00), (1440) éjszaka vége (állítsa 1439-re, majd tiltsa le a beállított időt)"
+            },
+            "Stop Time": {
+                "name": "Megáll az idő",
+                "description": "Nem engedi, hogy az idő magasabbra emelkedjen"
+            },
+            "Reset Well": {
+                "name": "Kút visszaállítása",
+                "description": "Függetlenül attól, hogy folyamatosan jól vissza kell-e állítani vagy sem"
+            }
+        },
+        "Generator": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Engedélyezze a mod ezen szakaszát. Ez a szakasz nem igényel újraindítást"
+            },
+            "Generator Modifier": {
+                "name": "Generátor módosító",
+                "description": "2x kétszer olyan gyors vízelvezetés, 1x olyan gyors, mint a normál, 0,5x fele olyan gyors"
+            },
+            "Generator Infinite Fuel": {
+                "name": "Generátor végtelen üzemanyag",
+                "description": "Engedélyezze ezt, hogy a generátor végtelen mennyiségű üzemanyaggal rendelkezzen"
+            }
+        },
+        "Camera": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Engedélyezze a mod ezen szakaszát. Ez a szakasz nem igényel újraindítást"
+            },
+            "Camera Zoom Factor": {
+                "name": "Kamera zoom faktor",
+                "description": "Módosítja a kamera zoom-tényezőjét, az alacsonyabb értékeket kicsinyíti, a magasabb értékeket nagyítja"
+            },
+            "Disable Post FX": {
+                "name": "A Post FX letiltása",
+                "description": "Letiltja az Utófeldolgozás FX funkciót a fényképezőgépen"
+            },
+            "Disable Vignette": {
+                "name": "Vignetta letiltása",
+                "description": "Letiltja a matricát a látás körül"
+            }
+        },
+        "Cheats": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Engedélyezze a mod ezen szakaszát. Ez a szakasz nem igényel újraindítást"
+            },
+            "Give Item with Name": {
+                "name": "Adja meg az elemet névvel",
+                "description": "Ezt az elemazonosítót adja meg az alábbi kapcsoló bekapcsolásakor"
+            },
+            "Give Item Amount": {
+                "name": "Adja meg a tétel összegét",
+                "description": "Ezzel a megadott összeggel adja a fenti tételt"
+            },
+            "Give Item Button": {
+                "name": "Tétel megadása gomb",
+                "description": ""
+            },
+            "Spawn Character with Name": {
+                "name": "Spawn karakter névvel",
+                "description": "Ezt a karaktert (ellenség) hozza létre a játékos körül, ha engedélyezi az alábbi kapcsolót"
+            },
+            "Spawn Character": {
+                "name": "Spawn karakter",
+                "description": "Állítsa true értékre a fent megadott karakter létrehozásához, visszaállítása false ívás után"
+            }
+        },
+        "UI": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Engedélyezze a mod ezen szakaszát. Ez a szakasz nem igényel újraindítást"
+            },
+            "Disable UI/HUD": {
+                "name": "UI/HUD letiltása",
+                "description": "Letiltja az összes HUD/UI-t"
+            },
+            "Disable Healthbar": {
+                "name": "Healthbar letiltása",
+                "description": "Letiltja a Healthbart a merítéshez"
+            },
+            "Disable Lives": {
+                "name": "Élők letiltása",
+                "description": "Letiltja az életeket a merítéshez"
+            },
+            "Disable Staminabar": {
+                "name": "Staminabar letiltása",
+                "description": "Letiltja az állóképesség rudat a merítéshez"
+            },
+            "Disable Skillbar (current effects)": {
+                "name": "Skillbar letiltása (jelenlegi effektusok)",
+                "description": "Letiltja a képességsávot (aktuális effektusok) a merítéshez"
+            }
+        },
+        "Enemies": {
+            "Disable Night Floor Gore (Requires Save Reload)": {
+                "name": "Night Floor Gore letiltása (Mentés újratöltése szükséges)",
+                "description": "Letiltja a padlósütést, amely ívást okoz, és éjszaka megöl, ha nem menhelyen. Mentés újratöltést igényel"
+            },
+            "Creature Spawn Chance During Nighttime": {
+                "name": "A lény ívási esélye éjszaka",
+                "description": "Szorzója, hogy milyen gyakran ketyeg az éjszakai lény ívója. 2 kullancs kétszer olyan gyakran, 0,5 fele gyakrabban. 1 az alapértelmezett"
+            },
+            "Creature Spawn Chance During Daytime": {
+                "name": "A lény ívási esélye nappal",
+                "description": "A nappali lény spawn esélydobásának szorzója. A 2 minden nap ívási esélye kétszerese, 0,5 fele akkora. 1 az alapértelmezett"
+            },
+            "Creature Enemy Multiplier During Nighttime": {
+                "name": "Lény ellenséges szorzó éjszaka folyamán",
+                "description": "Megsokszorozza az ellenségek számát minden éjszakai forgatókönyvben. 2 megduplázza az éjszaka folyamán ívásra képes ellenséget, 0,5 felezi. 1 az alapértelmezett"
+            },
+            "Creature Enemy Multiplier During Daytime": {
+                "name": "Lény ellenséges szorzó Nappal",
+                "description": "Megsokszorozza a lények számát az életközösség minden egyes napján. 2 kétszerese a nappali lényeknek, 0,5 felezik. 1 az alapértelmezett"
+            },
+            "Creatures always know where player is": {
+                "name": "A lények mindig tudják, hol van a játékos",
+                "description": "Ha engedélyezve van, minden lény mindig pontosan tudja, hol van a játékos, és könyörtelenül vadászik rájuk, még a falakon keresztül is."
+            }
+        },
+        "Hotkeys": {
+            "Toggle Godmode": {
+                "name": "Kapcsolja be a Godmode-t",
+                "description": ""
+            },
+            "Toggle Noclip": {
+                "name": "Kapcsolja be a Noclipet",
+                "description": ""
+            },
+            "Toggle Infinite Stamina": {
+                "name": "Kapcsolja be az Infinite Stamina",
+                "description": ""
+            },
+            "Toggle Time Stop": {
+                "name": "Kapcsolja be az Idő leállítását",
+                "description": ""
+            },
+            "Toggle HUD/UI": {
+                "name": "HUD/UI váltás",
+                "description": ""
+            },
+            "Toggle Free Crafting": {
+                "name": "Kapcsolja be a Free Crafting lehetőséget",
+                "description": ""
+            },
+            "Open Customizer UI": {
+                "name": "Nyissa meg a Testreszabó felhasználói felületét",
+                "description": ""
+            },
+            "Open Item Spawner": {
+                "name": "Nyissa meg az Item Spawnert",
+                "description": ""
+            },
+            "Open Enemy Spawner": {
+                "name": "Nyissa meg az Enemy Spawnert",
+                "description": ""
+            },
+            "Open Effect Manager": {
+                "name": "Nyissa meg az Effektuskezelőt",
+                "description": ""
+            },
+            "Open Custom Data": {
+                "name": "Nyissa meg az Egyéni adatok",
+                "description": ""
+            },
+            "Open UI Manager": {
+                "name": "Nyissa meg az UI Managert",
+                "description": ""
+            },
+            "Save Cursor Position": {
+                "name": "Mentse a kurzor pozícióját",
+                "description": ""
+            },
+            "Open Inventory Editor": {
+                "name": "Nyissa meg a Készletszerkesztőt",
+                "description": ""
+            },
+            "Toggle Invisible": {
+                "name": "Kapcsolja be a Láthatatlant",
+                "description": ""
+            }
+        },
+        "RandomInventories": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Engedélyezze a mod ezen részét, szerkesztheti a RandomInventories Customs/CustomRandomInventories.json-ban"
+            },
+            "Note": {
+                "name": "Megjegyzés",
+                "description": "Indítsa el egyszer a mentést a konfiguráció létrehozásához\nEz a szakasz azt is meghatározza, hogy a kereskedők milyen árucikkekkel rendelkeznek\nBetöltéskor új objektumok kerülnek hozzáadásra, pl. wolfman nem kerül hozzáadásra, amíg a játék be nem tölti a véletlenszerű leltárukat\nTovábbi megjegyzés: Az ilyen típusú készletek következő megjelenéséig nem fog változást látni. Azt javaslom, hogy indítson új mentést 0,01-es időskálával a NightTrader és WolfMan kereskedések generálásához."
+            }
+        },
+        "Loot": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "Engedélyezze a mod ezen szakaszát, és szerkesztheti a Lootot a Customs/CustomLoot.json címen"
+            },
+            "Note": {
+                "name": "Megjegyzés",
+                "description": "Indítsa el egyszer a mentést a konfiguráció létrehozásához\nEz a rész határozza meg, hogy mely tárgyak kerüljenek a készletek zsákmánytáblázatába, a csere értékét true értékre állítva eltávolíthatod az alapjáték elemeit."
+            },
+            "Enable Mushroom Respawn": {
+                "name": "A Mushroom Respawn engedélyezése",
+                "description": "Ha engedélyezve van, a gombák elfogyasztásuk vagy betakarításuk után újra megjelennek\nAz időzítő játékon belüli percekben van, és a mentések során is kitart"
+            },
+            "Mushroom Respawn Time": {
+                "name": "Gomba újjászületési ideje",
+                "description": "A játékon belüli percekkel azelőtt, hogy az elfogyasztott gomba visszatérne az eredeti helyére\n1440 = egy teljes játéknap\nCsak akkor használható, ha a Per Day ki van kapcsolva"
+            },
+            "Mushroom Respawn Per Day": {
+                "name": "Gomba Respawn naponta",
+                "description": "Ha engedélyezve van, a gombák naponta egyszer (az új nap kezdetén) újjászületnek az időzítő helyett\nFelülbírálja a Respawn Time beállítást"
+            },
+            "Enable Loot Respawn": {
+                "name": "A Loot Respawn engedélyezése",
+                "description": "Ha engedélyezve van, a kiürített konténerek (fiókok, szekrények stb.) új zsákmányt kapnak\nAz időzítő játékon belüli percekben van, és a mentések során is kitart"
+            },
+            "Loot Respawn Time": {
+                "name": "Zsákmány újraéledési ideje",
+                "description": "A játékon belüli percekkel azelőtt, hogy egy kiürült konténer új zsákmányt kapna\n1440 = egy teljes játéknap\nCsak akkor használható, ha a Per Day ki van kapcsolva"
+            },
+            "Loot Respawn Per Day": {
+                "name": "Zsákmány napi újraéledése",
+                "description": "Ha engedélyezve van, a kiürített tárolók naponta egyszer (az új nap elején) újra megjelennek az időzítő helyett.\nFelülbírálja a Respawn Time beállítást"
+            }
+        },
+        "Defenses": {
+            "Enable Section": {
+                "name": "Szakasz engedélyezése",
+                "description": "A mod ezen szakaszának engedélyezése hatással van a barikádokra (ablakokra és ajtókra) és a csapdákra\nA legtöbb opció itt nem igényel mentési újratöltést, a kivételek a leírásukban szerepelnek"
+            },
+            "Enable Debug Logs": {
+                "name": "Hibakeresési naplók engedélyezése",
+                "description": "Naplózza a barikádok és csapdák eredeti és módosított értékeit, hasznos a szakasz működésének ellenőrzéséhez"
+            },
+            "BearTrap Recovery": {
+                "name": "BearTrap helyreállítás",
+                "description": "Engedélyezi az alábbi opciót"
+            },
+            "BearTrap Recover Items": {
+                "name": "Csapda tárgyainak visszaadása",
+                "description": "false = beartrap hatástalanítás beartrap-et ad\ntrue = beartrap hatástalanítás 3 fémhulladékot ad"
+            },
+            "ChainTrap Recovery": {
+                "name": "ChainTrap helyreállítás",
+                "description": "Engedélyezi az alábbi opciót"
+            },
+            "ChainTrap Recover Items": {
+                "name": "Lánccsapda tárgyainak visszaadása",
+                "description": "false = a láncfogó hatástalanítása lánccsapdát ad\ntrue = láncfogó hatástalanítás 2 fémhulladékot ad"
+            },
+            "Barricade Health Modification": {
+                "name": "Barikád egészségügyi módosítás",
+                "description": "Engedélyezi az alábbi barikád állapotszorzót\nÚj és meglévő barikádokra vonatkozik a következő mentési betöltéskor"
+            },
+            "Barricade Health Multiplier": {
+                "name": "Barikád egészségügyi szorzó",
+                "description": "Megsokszorozza a barikádok (ablakok és ajtók) maximális állapotát, ha el vannak barikádozva\n1 = alapértelmezett, 2 = dupla életerő, 0,5 = fél életerő\nCsak az új barikádokra vagy a következő mentési betöltéskor meglévő barikádokra vonatkozik"
+            },
+            "Enable Barricade Healing": {
+                "name": "Barikádgyógyítás engedélyezése",
+                "description": "Idővel meggyógyítja a sérült barikádokat (ablakokat és ajtókat), minden eltorlaszolt ablakra és ajtóra vonatkozik"
+            },
+            "Barricade Heal Interval": {
+                "name": "Barikád gyógyulási intervallum",
+                "description": "Másodpercek az egyes barikádgyógyulások között"
+            },
+            "Barricade Heal Percent": {
+                "name": "Barikád gyógyulási százalék",
+                "description": "A max barikád egészség hány százaléka gyógyul kullancsonként"
+            },
+            "Only Player Can Damage Barricades": {
+                "name": "Csak a játékos rongálhatja meg a barikádokat",
+                "description": "Ha engedélyezve van, az ellenség nem rongálhatja meg a barikádokat (ablakokat és ajtókat)\nCsak a játékos károsíthatja meg őket, a robbanások is blokkolva vannak"
+            },
+            "Enable BearTrap Damage Modification": {
+                "name": "Engedélyezze a BearTrap sérülések módosítását",
+                "description": "Engedélyezi a beartrap kár felülbírálását alább\nHa engedélyezve van, a sebzési érték a beartrapekre (és a mutált csapdákra) vonatkozik, 0 = 0 sebzés"
+            },
+            "BearTrap Damage": {
+                "name": "BearTrap sérülés",
+                "description": "A beartrap (és a mutált csapdák) által okozott sebzés, amikor kioldanak\nCsak akkor érvényes, ha a sérülés módosítása fent engedélyezett"
+            },
+            "BearTrap Auto Recharge": {
+                "name": "BearTrap automatikus újratöltés",
+                "description": "Ha engedélyezve van, a kiváltott beartrap (vagy mutált csapda) a beállított idő után újraindul, hogy újra csapdázhasson\nA csapda a világban marad kiváltott állapotában, amíg újra nem töltődik"
+            },
+            "BearTrap Recharge Time": {
+                "name": "BearTrap újratöltési idő",
+                "description": "Másodpercekkel azelőtt, hogy a kioldott beartrap újraindul, és újra csapdába ejtheti magát"
+            },
+            "Enable ChainTrap Damage Modification": {
+                "name": "Engedélyezze a ChainTrap sérülés módosítását",
+                "description": "Engedélyezi a láncfogó sérülésének felülbírálását alább\nHa engedélyezve van, a sebzési érték a láncfogókra vonatkozik, 0 = 0 sérülés"
+            },
+            "ChainTrap Damage": {
+                "name": "Lánccsapda sérülés",
+                "description": "A lánccsapdák által okozott kár, amikor kioldanak\nCsak akkor érvényes, ha a sérülés módosítása fent engedélyezett"
+            },
+            "ChainTrap Auto Recharge": {
+                "name": "ChainTrap automatikus újratöltés",
+                "description": "Ha engedélyezve van, a kioldott láncfogó a beállított idő elteltével ugyanoda kerül vissza, hogy újra becsapódhasson.\nA csapda eltűnik, mint a vanília, amikor kiold, csak a lánc marad az áldozaton, és az újraszületés a mentés és a betöltés közben működik."
+            },
+            "ChainTrap Recharge Time": {
+                "name": "ChainTrap újratöltési idő",
+                "description": "Másodpercekkel azelőtt, hogy a kioldott láncfogó visszaállítja magát, és újra becsapódhat"
+            }
+        }
+    },
+    "strings": {
+        " Disable": " Letiltás",
+        " Re-apply on loss": " Veszteség esetén jelentkezzen újra",
+        "!Mod": "!Mod",
+        "(empty)": "(üres)",
+        "+ Slot": "+ Hely",
+        "- Slot": "- Hely",
+        "Active": "Aktív",
+        "Add": "Hozzáadás",
+        "Add Attack": "Támadás hozzáadása",
+        "Add Item": "Elem hozzáadása",
+        "Add Key": "Kulcs hozzáadása",
+        "Add List": "Lista hozzáadása",
+        "Add Object": "Objektum hozzáadása",
+        "Add Preset": "Előbeállítás hozzáadása",
+        "Add Requirement": "Követelmény hozzáadása",
+        "Added key": "Kulcs hozzáadva",
+        "Added key {0}": "Hozzáadott kulcs {0}",
+        "Added key, edit its value on the new row": "Kulcs hozzáadva, módosítsa az értékét az új sorban",
+        "Added preset {0}, add items to it": "Előre beállított {0} hozzáadva, adjon hozzá elemeket",
+        "All windows reset to default": "Minden ablak visszaáll az alapértelmezettre",
+        "Amount": "Mennyiség",
+        "Amount must be a number": "Az összegnek számnak kell lennie",
+        "Amount must be a positive number": "Az összegnek pozitív számnak kell lennie",
+        "Amount must be at least 1": "Az összegnek legalább 1-nek kell lennie",
+        "Applied {0}": "Alkalmazva {0}",
+        "Apply": "Alkalmaz",
+        "Attack {0}": "Támadás {0}",
+        "Attacks is not an array": "Az Attacks nem egy tömb",
+        "Available keys ({0}):": "Rendelkezésre álló kulcsok ({0}):",
+        "Available keys: nothing left to add": "Rendelkezésre álló kulcsok: nincs mit hozzáfűzni",
+        "Back": "Vissza",
+        "Barricade": "Barikád",
+        "Barricades": "Barikádok",
+        "Beartraps": "Medvecsapdák",
+        "Camera": "Fényképezőgép",
+        "Camera & UI": "Kamera és felhasználói felület",
+        "Chaintraps": "Láncfogók",
+        "Chance": "Esély",
+        "Change": "Változás",
+        "Change Time": "Idő módosítása",
+        "Changes apply with the Save button in the editor": "A változtatások a szerkesztő Mentés gombjával érvényesek",
+        "Character ID": "Karakter ID",
+        "Character spawner not available": "Karakter spawner nem érhető el",
+        "Cheats": "Csalások",
+        "Clear": "Törlés",
+        "Cleared slot": "Letisztult nyílás",
+        "Click an item to pick it": "Kattintson egy elemre a kiválasztásához",
+        "Click the ? button next to any setting to see its description here.": "Kattintson a ? gombot bármelyik beállítás mellett, hogy itt megtekinthesse a leírását.",
+        "Close": "Bezárás",
+        "Could not find a free spot for {0}": "Nem találtam szabad helyet {0}",
+        "Could not spawn {0} at the saved position": "Nem sikerült {0} létrehozni a mentett pozícióban",
+        "Crafting": "Kézművesség",
+        "Custom Character Effects": "Egyedi karaktereffektusok",
+        "Custom Characters": "Egyedi karakterek",
+        "Custom Crafting Recipes": "Egyedi kézműves receptek",
+        "Custom Data": "Egyéni adatok",
+        "Custom Data Editor": "Egyéni adatszerkesztő",
+        "Custom Data Files": "Egyedi adatfájlok",
+        "Custom Items": "Egyedi tételek",
+        "Custom Loot": "Egyedi zsákmány",
+        "Custom Random Inventories": "Egyedi véletlenszerű készletek",
+        "Customizer": "Testreszabó",
+        "DarkwoodCustomizer": "DarkwoodCustomizer",
+        "Defenses": "Védelmek",
+        "Delete Selected": "Kijelölt törlése",
+        "Deleted selected key": "A kiválasztott kulcs törölve",
+        "Disabled {0} for {1}": "Letiltva {0} {1} számára",
+        "Down": "Le",
+        "Dur": "Tart.",
+        "Durability": "Tartósság",
+        "Duration": "Időtartam",
+        "Edit slot {0}": "Hely szerkesztése {0}",
+        "Edit...": "Szerkesztés...",
+        "Editing {0} / {1}{2}": "Szerkesztés {0} / {1}{2}",
+        "Editing: {0}": "Szerkesztés: {0}",
+        "Effect Manager": "Effektkezelő",
+        "Effect Manager:\nApplies and removes effects on the player. Duration 0 keeps the effect forever, what the modifier does depends on the effect type, the interval is used by effects that tick over time. The ? buttons next to each field explain them, the game ID of the effect is the type name.\nDisable keeps an effect off the player, Re-apply on loss puts it back with the values from this row whenever the game drops it, for example on death or sleep. Both are saved in your custom character effects config under the effect type.\nEffects are saved to your custom config as you get them.": "Hatáskezelő:\nEffektusokat alkalmaz és eltávolít a lejátszón. A 0 időtartam örökre megtartja az effektust, az effektus típusától függ, hogy a módosító mit csinál, az intervallumot az idő múlásával ketyegő effektek használják. A ? az egyes mezők melletti gombok magyarázzák ezeket, az effektus játékazonosítója a típus neve.\nA Letiltás kikapcsolja a hatást a lejátszón, az Újbóli alkalmazás veszteség esetén pedig visszahelyezi az ebből a sorból származó értékekkel, amikor a játék eldobja, például halál vagy alvás esetén. Mindkettő mentésre kerül az egyéni karaktereffektus-konfigurációban az effektus típusa alatt.\nAz effektusokat a rendszer menti az egyéni konfigurációjába, amint megkapja őket.",
+        "Effects are applied to the player. Duration 0 means permanent. Active effects are marked in green.": "Az effektusok a lejátszóra vonatkoznak. A 0 időtartam állandót jelent. Az aktív hatások zölddel vannak jelölve.",
+        "Empty": "Üres",
+        "Enabled {0} for {1}": "{0} engedélyezve a {1} számára",
+        "Enemies": "Ellenségek",
+        "Enemy Spawner": "Ellenség létrehozó",
+        "Error applying effect: {0}": "Hiba az effektus alkalmazásakor: {0}",
+        "Error removing effect: {0}": "Hiba az effektus eltávolításakor: {0}",
+        "Error removing effects: {0}": "Hiba az effektusok eltávolításakor: {0}",
+        "Error resetting {0}: {1}": "Hiba a {0}: {1} visszaállítása során",
+        "Error saving: {0}": "Hiba a mentéskor: {0}",
+        "Error: {0}": "Hiba: {0}",
+        "Gave {0} of {1}x {2}, ran out of room": "{0} {1}x {2}-ból adott, elfogyott a hely",
+        "Gave {0}x {1}": "Adva {0}x {1}",
+        "Gave {0}x {1} (unstackable, {2} slots)": "{0}x {1} (rakhatatlan, {2} helyek)",
+        "General": "tábornok",
+        "Generator": "Generátor",
+        "Give Item": "Tárgy hozzáadása",
+        "Health": "Egészség",
+        "Hotbar": "Gyorssáv",
+        "Hotkeys": "Gyorsbillentyűk",
+        "Int": "Interv.",
+        "Interval": "Intervallum",
+        "Invalid numbers for {0}": "Érvénytelen számok {0}",
+        "Inventories": "Készletek",
+        "Inventory Editor: Container": "Készletszerkesztő: Container",
+        "Inventory Editor: Hotbar": "Készletszerkesztő: Hotbar",
+        "Inventory Editor: Item Quickpick": "Készletszerkesztő: Item Quickpick",
+        "Inventory Editor: Player": "Készletszerkesztő: Játékos",
+        "Item": "Tárgy",
+        "Item ID": "Tárgy ID",
+        "Item Quickpick": "Tárgy gyorsválasztó",
+        "Item Spawner": "Tárgy létrehozó",
+        "Item {0}": "elem {0}",
+        "Items & Crafting": "Tételek és kézműves",
+        "Items database not available yet": "A tételek adatbázisa még nem érhető el",
+        "Key already exists": "A kulcs már létezik",
+        "Loot": "Zsákmány",
+        "Max": "Max",
+        "Menus": "Menük",
+        "Min": "Min",
+        "Mod": "Mód.",
+        "Modifier": "Módosító",
+        "Mushrooms": "Gomba",
+        "No character ID given": "Nincs megadva karakterazonosító",
+        "No config sections found": "Nem található konfigurációs szakasz",
+        "No container is open. Open a drawer, cabinet, corpse or trader and press F8.": "Nincs nyitva konténer. Nyisson ki egy fiókot, szekrényt, holttestet vagy kereskedőt, és nyomja meg a F8 gombot.",
+        "No description available.": "Nem áll rendelkezésre leírás.",
+        "No item ID given": "Nincs megadva tételazonosító",
+        "No item ID matches the search.": "Egyetlen tételazonosító sem felel meg a keresésnek.",
+        "No item IDs known yet. Load a save once so the mod can read the game's item list.": "Tételazonosítók még nem ismertek. Tölts be egyszer egy mentést, hogy a mod elolvashassa a játék elemlistáját.",
+        "No room for {0}x {1} and it could not be dropped": "Nincs hely a {0}x {1} számára, és nem lehetett eldobni",
+        "No saved position yet": "Még nincs mentett pozíció",
+        "No saved position yet, press the Save Cursor Position key (default Shift + F4) or Save now first": "Még nincs mentett pozíció, először nyomja meg a Kurzorpozíció mentése gombot (alapértelmezett Shift + F4) vagy először a Mentés most",
+        "Open": "Megnyitás",
+        "Open Container": "Nyissa meg a Tárolót",
+        "Pick": "Kiválaszt",
+        "Pick a sound for {0}": "Válasszon egy hangot {0}",
+        "Pick an item ID for {0}": "Válasszon egy elemazonosítót a {0} számára",
+        "Pick an item ID to add": "Válasszon egy tételazonosítót a hozzáadáshoz",
+        "Pick an item first": "Először válasszon egy elemet",
+        "Picked {0}": "Kiválasztva {0}",
+        "Player": "Játékos",
+        "Player Effect Manager": "Játékos effektkezelő",
+        "Player Inventory": "Játékos leltár",
+        "Player effects not available yet": "A lejátszó effektusok még nem érhetők el",
+        "Player not available": "A lejátszó nem elérhető",
+        "Player not available yet": "A lejátszó még nem elérhető",
+        "Player or items database not available yet": "A lejátszó vagy a tárgyak adatbázisa még nem érhető el",
+        "Plugin not loaded yet": "A plugin még nincs betöltve",
+        "Position and size per window. Drag title bars to move, drag the bottom-right corner to resize.": "Pozíció és méret ablakonként. Húzza a címsorokat a mozgatáshoz, húzza a jobb alsó sarkot az átméretezéshez.",
+        "Positioning": "Elhelyezés",
+        "Preset {0}": "Előre beállított {0}",
+        "Press keys...{0} (Esc cancels)": "Nyomja meg a gombokat...{0} (Esc visszavonja)",
+        "Quick spawn (click a name)": "Gyors létrehozás (kattintson egy névre)",
+        "Reload": "Újratöltés",
+        "Remove": "Távolítsa el",
+        "Remove All": "Összes eltávolítása",
+        "Removed all effects": "Minden effektus eltávolítva",
+        "Removed preset {0}": "Előbeállítás eltávolítva {0}",
+        "Removed {0}": "Eltávolítva {0}",
+        "Reset": "Visszaállít",
+        "Reset All": "Összes visszaállítása",
+        "Reset {0} to its default value": "Állítsa vissza a {0} alapértelmezett értékét",
+        "Save": "Mentés",
+        "Save Cursor Position": "Mentse a kurzor pozícióját",
+        "Save now": "Mentse most",
+        "Saved cursor position {0}, {1}": "Mentett kurzorpozíció {0}, {1}",
+        "Saved position is outside the world": "A mentett pozíció a világon kívül van",
+        "Saved position: {0}, {1}": "Mentett pozíció: {0}, {1}",
+        "Saved {0}": "Mentve {0}",
+        "Search": "Keresés",
+        "Select a file in the Custom Data window": "Válasszon ki egy fájlt az Egyéni adatok ablakban",
+        "Select a file to edit in the editor window": "Válassza ki a szerkeszteni kívánt fájlt a szerkesztőablakban",
+        "Select a key on the left": "Válasszon ki egy billentyűt a bal oldalon",
+        "Select a slot in one of the inventory windows first": "Először válasszon ki egy helyet az egyik leltárablakban",
+        "Set": "Állítsa be",
+        "Set slot to {0} x{1}": "Slot beállítása {0} x{1}",
+        "Set to quickpicked item": "Állítsa be gyorsan kiválasztott elemre",
+        "Skills": "Készségek",
+        "Slot {0}": "Hely {0}",
+        "Slots": "Helyek",
+        "Slots: {0}": "Helyek: {0}",
+        "Sound set to {0}": "Hang beállítása {0}",
+        "Spawn": "Létrehoz",
+        "Spawn Chances": "Spawn esélyek",
+        "Spawn Multiplier": "Spawn szorzó",
+        "Spawn on saved position": "Létrehozás a mentett pozíción",
+        "Spawned {0}": "Megszületett {0}",
+        "Spawned {0} at saved position": "{0} elmentett pozícióban",
+        "Speed": "Sebesség",
+        "Stack Sizes": "Stack méretek",
+        "Stamina": "Állóképesség",
+        "Stats": "Statisztika",
+        "The value was removed": "Az értéket eltávolították",
+        "This is a single value, edit it from the property list": "Ez egyetlen érték, szerkessze a tulajdonságlistából",
+        "Time": "Idő",
+        "Time Flow": "Időfolyás",
+        "Toggles": "Váltók",
+        "UI": "Felület",
+        "UI Manager": "Felületkezelő",
+        "Unknown character: {0}": "Ismeretlen karakter: {0}",
+        "Unknown item: {0}": "Ismeretlen elem: {0}",
+        "Up": "Fel",
+        "items is not an array": "Az elemek nem egy tömb",
+        "presets is not an object": "presets nem objektum",
+        "requirements is not an object": "követelmények nem tárgy",
+        "{0} has no Character component, cannot spawn it this way": "A {0}-nak nincs karakter komponense, így nem lehet létrehozni",
+        "{0} items": "{0} elemeket",
+        "{0} settings": "{0} beállítások",
+        "{0}:\n{1}": "{0}:\n{1}",
+        "Detect from game": "Felismerés a játékból"
+    },
+    "descriptions": {
+        "items": {
+            "name": "Az elem megjelenített neve a játékban.",
+            "description": "Rövid leírás arról, hogy mi az elem.",
+            "iconType": "Az elem ikonjához elemazonosító szükséges.",
+            "fireMode": "A fegyver tűzmódja: semi, burst, fullauto/auto, or single.",
+            "hasAmmo": "Hogy a tételhez lőszer kell-e.",
+            "canBeReloaded": "Az elem újratölthető-e.",
+            "ammoReloadType": "Az újratöltés típusa: magazine a teljes klipet újratölti, a single felsorolásonként egy elemet használ.",
+            "ammoType": "A tárgy által használt lőszer típusához cikkazonosító szükséges.",
+            "hasDurability": "Hogy az elem tartós-e.",
+            "maxDurability": "Az elem maximális tartóssága.",
+            "ignoreDurabilityInValue": "Figyelmen kívül hagyják-e a tartósságot az árucikk eladásakor.",
+            "repairable": "Az elem javítható-e.",
+            "flamethrowerdrag": "A lángszóró merev testének ellenállása csak a lángszórókra vonatkozik.",
+            "flamethrowercontactDamage": "A lángszóró lángjának érintkezési sérülése csak a lángszórókra vonatkozik.",
+            "flamethrowerBurnDamage": "A lángszóró kullancsonkénti égési sérülése csak a lángszórókra vonatkozik.",
+            "damage": "Az elem sérülés kimenete.",
+            "clipSize": "A fegyver maximális lőszerkapacitása.",
+            "value": "A tétel eladási ára.",
+            "maxAmount": "Az elem maximális kötegmennyisége.",
+            "stackable": "Az elem halmozható-e a készletben.",
+            "isStackable": "Az elem halmozható-e a készletben.",
+            "ExpValue": "Az elem használata során szerzett tapasztalat mennyisége.",
+            "IsExpItem": "Az elem használható-e főzéshez.",
+            "InfiniteAmmo": "Amikor true, az elemből soha nem fogy ki a lőszer.",
+            "InfiniteDurability": "Amikor true, az elem soha nem veszíti el a tartósságát.",
+            "drainDurabilityOnShot": "Függetlenül attól, hogy az égetés csökkenti-e a tartósságot.",
+            "drainAmmoOnShot": "Függetlenül attól, hogy a tüzelés kiüríti-e a lőszert.",
+            "aimDontSlow": "A célzás nem lassítja-e le a játékost.",
+            "aimFOV": "A látómező célzás közben.",
+            "fireRate": "A fegyver kilövési sebessége.",
+            "requirements": "A cikk javításához szükséges tételek, formátum: { \"itemId\": amount }. Az összeg a tartóssággal rendelkező cikkek tartóssági összege, egyébként a cikkszám.",
+            "rottenItem": "A cikkazonosító, amelybe a cikk rothad, gombák használják.",
+            "rottenItemMaxAmount": "A rothadt elem maximális kötegmennyisége.",
+            "rottenItemStackable": "Hogy a rohadt tárgy egymásra rakható-e.",
+            "rottenItemValue": "A rohadt tárgy eladási ára.",
+            "rottenItemExpValue": "A rohadt tárgy által díjazott élmény.",
+            "rottenItemIsExpItem": "Hogy a rohadt tárgy felhasználható-e főzéshez.",
+            "activateSound": "Az elem aktiválásakor lejátszott hang.",
+            "addsHotbarSlot": "Az elem hozzáad-e hotbar helyet.",
+            "addsInventorySlot": "Azt, hogy a cikk hozzáad-e készlethelyet.",
+            "addSlotAmount": "A tétel felvételekor hozzáadott helyek száma.",
+            "addsPoisonImmunity": "A tétel megadja-e a méreg elleni mentességet.",
+            "aimFinishedFrame": "Az animációs keret, amelynél a célzás befejeződik.",
+            "aimReturnSound": "A hang akkor szólal meg, amikor a játékos abbahagyja a célzást.",
+            "aimSound": "A hang akkor szólal meg, amikor a játékos célozni kezd.",
+            "aniLibrary": "Az elem által használt animációs könyvtár.",
+            "armorValue": "A tárgy páncélértéke.",
+            "attack2Sound": "A hang a második támadásra szólt.",
+            "attackDoesNotInterrupt": "A támadás nem szakítja-e meg a játékost.",
+            "attackSound": "A hang támadáskor szólalt meg.",
+            "attackSoundRange": "Az a tartomány, amelyen belül a támadás hangja hallható.",
+            "barricadeDamageDurabilityDrain": "A barikádkár kezelésénél a tartósság lemerült.",
+            "burstAmount": "Lövések száma egy sorozatban.",
+            "canAttackFrame": "Az animációs keret, amelynél a támadás megtörténhet.",
+            "canBeAimed": "Az elem célozható-e.",
+            "canBePlaced": "Hogy az elem elhelyezhető-e a világban.",
+            "canCutInHalf": "Az elem képes-e félbevágni az ellenséget.",
+            "canResumeAim": "A célzás gomb elengedése után folytatható-e a célzás.",
+            "damageDurabilityDrain": "A tartósság lecsökkent a sérülések kezelésekor.",
+            "deactivateSound": "Az elem kikapcsolásakor hallható hang.",
+            "destroySound": "A hang akkor szólal meg, amikor a tárgy megsemmisül.",
+            "dontRemoveOnUse": "Meghatározza, hogy az elemet nem távolítják-e el a készletből használat közben.",
+            "dropOnReleaseAim": "Meghatározza, hogy az elem leesett-e, amikor a játékos elengedi a célgombot.",
+            "durabilityDrain": "A tartósság használatonként csökken.",
+            "durabilityRegeneration": "A tartósság idővel regenerálódott.",
+            "emptyClipSound": "A hang akkor szólal meg, ha a klip üres.",
+            "examinable": "Megvizsgálható-e a tétel.",
+            "getSound": "A hang a tétel felvételekor szólal meg.",
+            "givesLife": "Az elem használata visszaállítja-e az egészséget.",
+            "givesSkillSlot": "Hogy az elem ad-e készségterületet.",
+            "hideSound": "A hang akkor szólal meg, amikor az elem el van rejtve.",
+            "isAmmo": "Függetlenül attól, hogy a tárgy lőszer-e.",
+            "isArmor": "Függetlenül attól, hogy az elem páncél.",
+            "isFirearm": "Függetlenül attól, hogy a tárgy lőfegyver-e.",
+            "isFlashlight": "Függetlenül attól, hogy az elem zseblámpa-e.",
+            "isImportantItem": "Hogy a farkas nem fogja-e ellopni a tárgyat.",
+            "isMap": "Hogy az elem térkép-e.",
+            "isMelee": "Függetlenül attól, hogy a tárgy közelharci fegyver-e.",
+            "isNaturalLight": "Az elem természetes fényt bocsát-e ki.",
+            "isRepairKit": "Függetlenül attól, hogy az elem javítókészlet-e.",
+            "isThrowable": "Hogy a tárgy eldobható-e.",
+            "isWorkbenchUpgrade": "Függetlenül attól, hogy az elem munkaasztal-frissítés-e.",
+            "maxAim": "A maximális céltávolság.",
+            "minAim": "A minimális céltávolság.",
+            "needsToBeOnHotbar": "A használathoz az elemnek a hotbaron kell-e lennie.",
+            "nightVision": "Az elem éjszakai látást biztosít-e.",
+            "noMuzzleFlash": "Hogy a fegyveren nincs-e torkolatvillanás.",
+            "notUseableWhenAiming": "Az elem nem használható-e célzás közben.",
+            "onBrokenText": "Az üzenet akkor jelenik meg, ha az elem elromlik.",
+            "placeOnUse": "Hogy az elemet a világban helyezték-e el használat közben.",
+            "projectileAmount": "Lövésenként kilőtt lövedékek száma.",
+            "protectsFromShadows": "Megvédi-e az elem a játékost az árnyékoktól.",
+            "recoilAmount": "A fegyver visszarúgása.",
+            "recoverableAfterThrown": "Az eldobás után visszaszerezhető-e az elem.",
+            "regeneratesWhenInactive": "A tartósság regenerálódik-e, miközben az elemet nem használják.",
+            "reloadSound": "Újratöltéskor szólt a hang.",
+            "specialBarricadeDamage": "A speciális támadás barikádsebzése.",
+            "specialBarricadeDamageDurabilityDrain": "Speciális barikádsebzés esetén megfogyatkozott a tartósság.",
+            "specialDamage": "A különleges támadás sebzése.",
+            "specialDamageDurabilityDrain": "A tartósság lecsökkent a speciális sebzés során.",
+            "spillsLiquid": "Meghatározza, hogy a tárgy kifolyik-e a célzáskor.",
+            "stacksDurability": "A tartósság függ-e a köteg mennyiségétől.",
+            "staminaAttackDrain": "Az állóképesség támadásonként elfogyott.",
+            "staminaSpecialAttackDrain": "Az állóképesség egy speciális támadásra kimerült.",
+            "takesDamageOnPlayerHit": "Az elem sérülést szenved-e, amikor a játékost eltalálják.",
+            "zoom": "A zoom szint célzás közben."
+        },
+        "characters": {
+            "Health": "A karakter maximális állapota.",
+            "WalkSpeed": "A karakter járási sebessége.",
+            "RunSpeed": "A karakter futási sebessége.",
+            "Attacks": "A karakter által használható támadások listája."
+        },
+        "attacks": {
+            "AttackName(ReadOnly)": "A támadás belső neve, csak olvasható, a játék saját támadásérzékelőjétől származik.",
+            "AttackIsRanged(ReadOnly)": "Hogy a támadás távolsági támadás-e, csak olvasható.",
+            "Damage": "A támadás által a játékosnak okozott sebzés.",
+            "BarricadeDamage": "A támadás barikádokban és ajtókban okozott károkat."
+        },
+        "effects": {
+            "duration": "Meddig tart a hatás, a 0 állandót jelent.",
+            "modifier": "Az effektus erőssége, a legtöbb effektus 1-et használ alapértelmezettként.",
+            "interval": "Milyen gyakran érvényesül az effektus, az időbeli károsodások által használt hatások.",
+            "stopsBleeding": "Hogy a hatás elállítja-e a vérzést.",
+            "stopsPoison": "Hogy a hatás megállítja-e a mérget.",
+            "hasPoisonOverlay": "A hatás megmutatja-e a méregréteget.",
+            "activateSound": "Az effekt aktiválásakor lejátszott hang.",
+            "startDelay": "A hatás kezdete előtti késleltetés."
+        },
+        "recipes": {
+            "enabled": "Egyáltalán alkalmazzák-e ezt a bejegyzést. Hiányzó eszközök engedélyezve.",
+            "replace": "Hogy a játék saját receptjét ehhez az elemhez lecseréli-e ez. A hiányzó azt jelenti, hogy cserélve, állítsa false értékre, hogy helyette ezt a receptet adja hozzá a játékhoz.",
+            "requiredlevel": "Az elem elkészítéséhez szükséges megmunkálási szint.",
+            "resource": "A recept szerint előállított tétel.",
+            "givesamount": "A megtermelt erőforrás mennyisége.",
+            "requirements": "Az erőforrás elkészítéséhez szükséges tételek és összegek, formátum: { \"itemId\": amount }.",
+            "item": "Az összetevőként használt cikkazonosító.",
+            "amount": "Hány elemre van szükség. A tizedes értékek a tartós elemeknél, például a benzinnél működnek."
+        },
+        "randomInventories": {
+            "presets": "A véletlenszerű készlet előre beállított listája.",
+            "type": "Az elemtípus, amely képes megjelenni.",
+            "amountMin": "Az elem minimális mennyisége, amely megjelenhet.",
+            "amountMax": "Az elem maximális mennyisége, amely megjelenhet.",
+            "chance": "Az elem megjelenésének esélye 0 és 1 között."
+        },
+        "loot": {
+            "enabled": "Az egyéni zsákmány aktív-e az entitáshoz.",
+            "replace": "Az entitás alapértelmezett zsákmánya lecserélődik-e, ellenkező esetben az egyéni loot kitölti az üres helyeket.",
+            "items": "Azon elemek listája, amelyeket az entitás eldobhat.",
+            "item": "Az eldobható tételazonosító.",
+            "minAmount": "A tétel minimális mennyisége, amely leeshet.",
+            "maxAmount": "A tétel maximális mennyisége, amely leeshet.",
+            "chance": "Annak esélye, hogy az elem leesik, 0-ról 1-re."
+        }
+    }
+}

@@ -1,0 +1,1185 @@
+{
+    "language": "简体中文",
+    "sections": {
+        "!Mod": "模组",
+        "Items": "物品",
+        "CustomItems": "自定义物品",
+        "Inventories": "物品栏",
+        "Crafting": "制作",
+        "Characters": "角色",
+        "Effects": "效果",
+        "Player": "玩家",
+        "Skills": "技能",
+        "Skills - Tier 1 - Positive": "技能 - 1 级 - 正面",
+        "Skills - Tier 2 - Positive": "技能 - 2 级 - 正面",
+        "Skills - Tier 3 - Positive": "技能 - 3 级 - 正面",
+        "Skills - Tier 4 - Positive": "技能 - 4 级 - 正面",
+        "Skills - Tier 1 - Negative": "技能 - 1 级 - 负面",
+        "Skills - Tier 2 - Negative": "技能 - 2 级 - 负面",
+        "Skills - Tier 3 - Negative": "技能 - 3 级 - 负面",
+        "Time": "时间",
+        "Generator": "发电机",
+        "Camera": "相机",
+        "Cheats": "作弊",
+        "UI": "界面",
+        "Enemies": "敌人",
+        "Hotkeys": "快捷键",
+        "RandomInventories": "随机物品栏",
+        "Loot": "战利品",
+        "Defenses": "防御"
+    },
+    "config": {
+        "!Mod": {
+            "Thank you": {
+                "name": "感谢",
+                "description": "感谢你下载我的模组，每个配置项都在其上方说明中有解释。\n如果某个配置项上方没有说明，它很可能是之前版本遗留的旧配置。\n此外，GitHub 上的 wiki 提供了自定义 x（json）功能的使用帮助。"
+            },
+            "Version": {
+                "name": "版本",
+                "description": "模组版本，这是供你查看的只读值"
+            },
+            "Language": {
+                "name": "语言",
+                "description": "模组界面和配置说明使用的语言。第一个选项会从游戏语言中检测。"
+            },
+            "Enable Debug Logs": {
+                "name": "启用调试日志",
+                "description": "是否记录调试消息，目前包括加载或切换时的玩家信息。"
+            },
+            "Enable Json Reload Messages": {
+                "name": "启用 JSON 重新加载消息",
+                "description": "是否记录 json 文件重新加载时的调试消息"
+            },
+            "Enable Debug Logs for Items": {
+                "name": "启用物品调试日志",
+                "description": "是否记录每个物品，只在游戏加载特定物品时调用\n游戏加载的物品会保存到 ItemLog.log，模组修改过的物品也会记录到 bepinex 日志中"
+            },
+            "Enable Debug Logs for Characters": {
+                "name": "启用角色调试日志",
+                "description": "是否记录每个角色，只在游戏加载特定角色时调用\nRS=奔跑速度，WS=行走速度\n详细文档请阅读角色配置"
+            },
+            "Enable Debug Logs for Workbench": {
+                "name": "启用工作台调试日志",
+                "description": "是否在每次将自定义配方添加到工作台时记录日志"
+            },
+            "Always Show Key Pickers": {
+                "name": "始终显示键选择器",
+                "description": "调试用，即使所选条目没有可添加的键，也始终显示自定义数据编辑器的可用键选择器"
+            }
+        },
+        "Items": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，本分区需要重新加载存档"
+            },
+            "Enable Global Stack Size": {
+                "name": "启用全局堆叠数量",
+                "description": "是否为所有物品使用统一的堆叠数量。"
+            },
+            "Global Stack Resize": {
+                "name": "全局堆叠数量",
+                "description": "所有物品堆叠数量将被设置为此数值。"
+            },
+            "Enable Global Max Durability": {
+                "name": "启用全局最大耐久度",
+                "description": "是否为所有物品使用统一的最大耐久度。"
+            },
+            "Global Max Durability": {
+                "name": "全局最大耐久度",
+                "description": "所有物品最大耐久度将被设置为此数值。"
+            },
+            "Load Mod Defaults First": {
+                "name": "先加载模组默认值",
+                "description": "是否先加载模组默认值，再加载你的自定义内容\n不用担心重复，重复项会被覆盖"
+            }
+        },
+        "CustomItems": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "是否将 Customs/CustomItems.json 中的自定义物品应用到游戏\n禁用后会保留游戏自身的物品数值，物品分区的其他功能仍然有效"
+            },
+            "Note": {
+                "name": "说明",
+                "description": "游戏加载物品时会将它们写入 Customs/CustomItems.json，游戏内编辑器是自定义物品窗口\n“先加载模组默认值”决定是否在应用你的文件之前加载 ModDefaults/CustomItems.json 中的模组默认值"
+            }
+        },
+        "Inventories": {
+            "Remove Excess Slots": {
+                "name": "移除多余槽位",
+                "description": "是否移除超出你所设置物品栏范围的槽位。例如你将物品栏设为 9x9（81 个槽位），但之前的模组设置了更大的物品栏，多出了大约 128 个槽位，启用此选项会移除这些多余槽位并缩减到 9x9（81 个）"
+            },
+            "Enable Workbench Modification": {
+                "name": "启用工作台修改",
+                "description": "启用工作台修改。与制作界面修改一起启用以给新工作台腾出空间"
+            },
+            "Storage X Offset": {
+                "name": "储物 X 偏移",
+                "description": "工作台储物界面的 X 轴像素偏移（向左为负/向右为正）"
+            },
+            "Storage Z Offset": {
+                "name": "储物 Z 偏移",
+                "description": "工作台储物界面的 Z 轴像素偏移（向上为正/向下为负）"
+            },
+            "Workbench Right Slots": {
+                "name": "工作台右侧槽位",
+                "description": "决定工作台向右扩展槽位数的数值"
+            },
+            "Workbench Down Slots": {
+                "name": "工作台下方槽位",
+                "description": "决定工作台向下扩展槽位数的数值"
+            },
+            "Enable Inventory Modification": {
+                "name": "启用物品栏修改",
+                "description": "启用物品栏修改"
+            },
+            "Inventory Right Slots": {
+                "name": "物品栏右侧槽位",
+                "description": "决定物品栏向右扩展槽位数的数值"
+            },
+            "Inventory Down Slots": {
+                "name": "物品栏下方槽位",
+                "description": "决定物品栏向下扩展槽位数的数值"
+            },
+            "Enable Hotbar Modification": {
+                "name": "启用快捷栏修改",
+                "description": "启用快捷栏修改\n需要重新加载存档才能生效（返回菜单 > 加载存档）"
+            },
+            "Hotbar Right Slots": {
+                "name": "快捷栏右侧槽位",
+                "description": "决定快捷栏向右扩展槽位数的数值。\n需要重新加载存档才能生效（返回菜单 > 加载存档）"
+            },
+            "Hotbar Down Slots": {
+                "name": "快捷栏下方槽位",
+                "description": "决定快捷栏向下扩展槽位数的数值。\n需要重新加载存档才能生效（返回菜单 > 加载存档）"
+            },
+            "Enable Trader Modification": {
+                "name": "启用商人修改",
+                "description": "启用商人界面修改"
+            },
+            "Trader Right Slots": {
+                "name": "商人右侧槽位",
+                "description": "决定商人界面向右扩展槽位数的数值。"
+            },
+            "Trader Down Slots": {
+                "name": "商人下方槽位",
+                "description": "决定商人界面向下扩展槽位数的数值。"
+            },
+            "TraderInventory Window X Offset": {
+                "name": "商人物品窗口 X 偏移",
+                "description": "商人物品窗口的 X 轴像素偏移（向左为负/向右为正）"
+            },
+            "TraderInventory Window Z Offset": {
+                "name": "商人物品窗口 Z 偏移",
+                "description": "商人物品窗口的 Z 轴像素偏移（向上为正/向下为负）"
+            },
+            "TraderSell Window X Offset": {
+                "name": "商人出售窗口 X 偏移",
+                "description": "出售窗口的 X 轴像素偏移（向左为负/向右为正）"
+            },
+            "TraderSell Window Z Offset": {
+                "name": "商人出售窗口 Z 偏移",
+                "description": "出售窗口的 Z 轴像素偏移（向上为正/向下为负）"
+            },
+            "TraderBuy Window X Offset": {
+                "name": "商人购买窗口 X 偏移",
+                "description": "购买窗口的 X 轴像素偏移（向左为负/向右为正）"
+            },
+            "TraderBuy Window Z Offset": {
+                "name": "商人购买窗口 Z 偏移",
+                "description": "购买窗口的 Z 轴像素偏移（向上为正/向下为负）"
+            },
+            "TraderClose Button X Offset": {
+                "name": "商人关闭按钮 X 偏移",
+                "description": "关闭按钮的 X 轴像素偏移（向左为负/向右为正）"
+            },
+            "TraderClose Button Z Offset": {
+                "name": "商人关闭按钮 Z 偏移",
+                "description": "关闭按钮的 Z 轴像素偏移（向上为正/向下为负）"
+            },
+            "Enable Crafting Modification": {
+                "name": "启用制作界面修改",
+                "description": "启用制作界面修改"
+            },
+            "Crafting Window X Offset": {
+                "name": "制作窗口 X 偏移",
+                "description": "工作台制作窗口的 X 轴像素偏移（向左为负/向右为正）"
+            },
+            "Crafting Window Z Offset": {
+                "name": "制作窗口 Z 偏移",
+                "description": "工作台制作窗口的 Z 轴像素偏移（向上为正/向下为负）"
+            },
+            "Crafting Window Right Slots": {
+                "name": "制作窗口右侧槽位",
+                "description": "决定制作窗口向右扩展槽位数的数值。"
+            },
+            "Crafting Window Down Slots": {
+                "name": "制作窗口下方槽位",
+                "description": "决定制作窗口向下扩展槽位数的数值。"
+            }
+        },
+        "Crafting": {
+            "Enable Free Crafting": {
+                "name": "启用免费制作",
+                "description": "启用后所有制作配方都不消耗材料。"
+            },
+            "Enable Crafting Recipes Modification": {
+                "name": "启用制作配方修改",
+                "description": "启用制作配方修改"
+            },
+            "Load Mod Defaults First": {
+                "name": "先加载模组默认值",
+                "description": "是否先加载模组默认值，再加载你的自定义内容\n不用担心重复，重复项会被覆盖"
+            },
+            "Try to load unused items": {
+                "name": "尝试加载未使用的物品",
+                "description": "仍然尝试加载未使用的物品\n警告：这很可能会导致你的工作台损坏，使用风险自负"
+            },
+            "Note1": {
+                "name": "说明 1",
+                "description": "本分区负责自定义配方。如果你在第二章，请注意某些配方可能在第二次打开时才加载，这是因为游戏加载物品的方式"
+            },
+            "Note2": {
+                "name": "说明 2",
+                "description": "givesamount 只对部分物品有效，具体由什么决定尚不清楚。"
+            }
+        },
+        "Characters": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，你可以在 Customs/CustomCharacters.json 中编辑角色"
+            },
+            "Note": {
+                "name": "说明",
+                "description": "请先加载一次存档以生成配置\n不要添加比默认更多的攻击，否则会导致索引错误并取消伤害修改\nBarricadeDamage 为 0 时不会被加载\n如果角色有 barricadedamage 但我的插件无法读取它，会将其设为 0\n因此即使 barricadedamage 出现问题，也能确保像狗这样的角色仍然可以对路障造成伤害"
+            }
+        },
+        "Effects": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用分区"
+            },
+            "Note": {
+                "name": "说明",
+                "description": "获得效果时，它们会自动保存到你的自定义配置中"
+            },
+            "Effect Type": {
+                "name": "效果类型",
+                "description": "通过下方按钮应用或移除的效果类型。任何 CharacterEffectType 枚举名称都可以使用，例如 speed、strength、nightVision、poison、bleeding、invulnerability"
+            },
+            "Effect Duration": {
+                "name": "效果持续时间",
+                "description": "效果持续时间（秒），0 表示永久"
+            },
+            "Effect Modifier": {
+                "name": "效果修正值",
+                "description": "效果的修正值，具体作用取决于效果类型，例如 speed 为 2 表示双倍速度"
+            },
+            "Effect Interval": {
+                "name": "效果间隔",
+                "description": "效果触发间隔（秒），用于中毒、流血等效果"
+            },
+            "Apply Effect": {
+                "name": "应用效果",
+                "description": "设为 true 将上述效果应用到玩家，应用后会自动重置为 false"
+            },
+            "Remove Effect": {
+                "name": "移除效果",
+                "description": "设为 true 将从玩家身上移除上述效果类型，移除后会自动重置为 false"
+            },
+            "Remove All Effects": {
+                "name": "移除所有效果",
+                "description": "设为 true 将移除玩家身上的所有效果，移除后会自动重置为 false"
+            }
+        },
+        "Player": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，本分区无需重启游戏"
+            },
+            "Player FoV": {
+                "name": "玩家视野",
+                "description": "设置玩家视野（推荐 370，如果想始终看到所有内容可设为 720）"
+            },
+            "Player FoV at Night Only": {
+                "name": "仅夜间使用玩家视野",
+                "description": "启用后，上方的玩家视野只在夜间生效\n白天使用游戏默认视野，因此白天视野正常，只有在黑暗中才会使用大视野"
+            },
+            "Player Sight Distance": {
+                "name": "玩家视野距离",
+                "description": "设置玩家视野，仅影响普通视野"
+            },
+            "Player Eagle Eye Distance": {
+                "name": "玩家鹰眼距离",
+                "description": "设置玩家视野，仅影响远视"
+            },
+            "Cant Get Interrupted": {
+                "name": "不会被打断",
+                "description": "设为 true 后你无法被打断，光标会恢复颜色，但请记住你仍处于蓄力状态，只是不显示出来"
+            },
+            "Max Stamina": {
+                "name": "最大体力",
+                "description": "设置你的最大体力"
+            },
+            "Stamina Drain Value": {
+                "name": "体力消耗值",
+                "description": "奔跑时每次结算消耗的体力数值。即奔跑时会损失的体力。提高此值会让每次结算消耗更多体力，降低此值会消耗更少体力。"
+            },
+            "Stamina Regen Value": {
+                "name": "体力恢复值",
+                "description": "每次结算恢复的体力数值。即每次体力恢复时获得的体力。提高此值会让每次结算恢复更多体力，降低此值会恢复更少体力。"
+            },
+            "Infinite Stamina": {
+                "name": "无限体力",
+                "description": "每次更新时将你的体力回满"
+            },
+            "Infinite Stamina Effect": {
+                "name": "无限体力效果显示",
+                "description": "是否显示无限体力对应的效果"
+            },
+            "Max Health": {
+                "name": "最大生命",
+                "description": "设置你的最大生命值"
+            },
+            "Health Regen Interval": {
+                "name": "生命恢复间隔",
+                "description": "生命恢复结算之间的间隔（秒）"
+            },
+            "Health Regen Value": {
+                "name": "生命恢复值",
+                "description": "每次结算恢复的生命值"
+            },
+            "Health Regen Modifier": {
+                "name": "生命恢复修正值",
+                "description": "生命恢复值的倍率"
+            },
+            "Enable Godmode": {
+                "name": "启用无敌模式",
+                "description": "使你无敌，并在每次更新时将生命回满"
+            },
+            "Enable Noclip": {
+                "name": "启用穿墙",
+                "description": "允许你穿过墙壁"
+            },
+            "Invisible": {
+                "name": "隐身",
+                "description": "使生物看不见你，它们会停止攻击并无视你。可在快捷键分区中设置快捷键切换"
+            },
+            "Can see behind walls": {
+                "name": "可以看穿墙壁",
+                "description": "你的视野不再被墙壁阻挡，可以看到墙壁后面的生物和物体"
+            },
+            "Walk Speed": {
+                "name": "行走速度",
+                "description": "设置你的行走速度"
+            },
+            "Run Speed": {
+                "name": "奔跑速度",
+                "description": "设置你的奔跑速度"
+            },
+            "Run Speed Modifier": {
+                "name": "奔跑速度修正值",
+                "description": "将你的奔跑速度乘以该数值"
+            }
+        },
+        "Skills": {
+            "Enable modification of skills": {
+                "name": "启用技能修改",
+                "description": "启用模组的此分区"
+            },
+            "README": {
+                "name": "请先阅读",
+                "description": "本分区负责技能，启用上方选项后游戏内所有技能都会被禁用，你需要自行启用想要的技能"
+            }
+        },
+        "Skills - Tier 1 - Positive": {
+            "Enable Eagle Eye": {
+                "name": "启用鹰眼",
+                "description": "启用看得更远的技能"
+            },
+            "Enable Moth": {
+                "name": "启用飞蛾",
+                "description": "启用站在电灯旁即可治疗的技能"
+            },
+            "Enable Navigator": {
+                "name": "启用导航者",
+                "description": "启用在查看地图时得知自己当前位置的技能"
+            },
+            "Enable Mushroom Healing": {
+                "name": "启用蘑菇治疗",
+                "description": "启用通过吃蘑菇治疗的技能"
+            }
+        },
+        "Skills - Tier 2 - Positive": {
+            "Enable Acid Blood": {
+                "name": "启用酸血",
+                "description": "启用血液可以伤害敌人的技能"
+            },
+            "Enable Third Eye": {
+                "name": "启用第三只眼",
+                "description": "启用持续约一分钟看到周围所有方向的技能"
+            },
+            "Enable Runner": {
+                "name": "启用奔跑者",
+                "description": "启用短时间内奔跑不消耗体力的技能"
+            }
+        },
+        "Skills - Tier 3 - Positive": {
+            "Enable Careful Step": {
+                "name": "启用谨慎步伐",
+                "description": "启用每天一次不会触发陷阱的技能"
+            },
+            "Enable Appetite": {
+                "name": "启用食欲",
+                "description": "启用通过吃木头恢复生命的技能"
+            },
+            "Enable Scream": {
+                "name": "启用尖叫",
+                "description": "启用每天一次吓跑附近敌人的技能"
+            }
+        },
+        "Skills - Tier 4 - Positive": {
+            "Enable Adrenaline": {
+                "name": "启用肾上腺素",
+                "description": "启用濒死时造成双倍近战伤害的技能"
+            },
+            "Enable Vitality": {
+                "name": "启用活力",
+                "description": "启用提升活力的技能"
+            },
+            "Enable Chameleon": {
+                "name": "启用变色龙",
+                "description": "启用静止不动时对敌人隐身的技能"
+            }
+        },
+        "Skills - Tier 1 - Negative": {
+            "Enable Shadows": {
+                "name": "启用暗影",
+                "description": "启用负面特性：夜间待在黑暗区域可能很危险"
+            }
+        },
+        "Skills - Tier 2 - Negative": {
+            "Enable Poison Vulnerability": {
+                "name": "启用毒素易伤",
+                "description": "启用负面特性：更容易受到毒素伤害"
+            },
+            "Enable Fearful": {
+                "name": "启用恐惧",
+                "description": "启用负面特性：受到伤害时视野变差"
+            },
+            "Enable Weak Lungs": {
+                "name": "启用肺部虚弱",
+                "description": "启用负面特性：体力耗尽后恢复时间更长"
+            },
+            "Enable Weakness": {
+                "name": "启用虚弱",
+                "description": "启用负面特性：体力较低时造成更少伤害"
+            }
+        },
+        "Skills - Tier 3 - Negative": {
+            "Enable Weak Regeneration": {
+                "name": "启用恢复虚弱",
+                "description": "启用负面特性：治疗物品效果降低"
+            },
+            "Enable Shaky Hands": {
+                "name": "启用双手颤抖",
+                "description": "启用负面特性：准确度下降"
+            }
+        },
+        "Time": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，本分区无需重启游戏"
+            },
+            "Daytime Flow": {
+                "name": "白天流速",
+                "description": "设置白天时间间隔（秒），即更新一次时间之前等待的秒数。\n数值越低时间流逝越快，数值越高时间流逝越慢。\n注意：数值非常高时此选项更新会很慢，时间更新也更慢。"
+            },
+            "Nighttime Flow": {
+                "name": "夜晚流速",
+                "description": "设置夜晚时间间隔（秒），即更新一次时间之前等待的秒数。\n数值越低时间流逝越快，数值越高时间流逝越慢。\n注意：数值非常高时此选项更新会很慢，时间更新也更慢，包括计算夜晚何时开始。"
+            },
+            "Set Time": {
+                "name": "设置时间",
+                "description": "启用后使用下方的时间设置"
+            },
+            "Set Current Time": {
+                "name": "设置当前时间",
+                "description": "(1) 表示白天 (8:01)，(900) 表示 (18:00)，(1440) 表示夜晚结束（设为 1439 后请关闭设置时间）"
+            },
+            "Stop Time": {
+                "name": "停止时间",
+                "description": "不让时间继续推进"
+            },
+            "Reset Well": {
+                "name": "重置水井",
+                "description": "是否持续重置水井"
+            }
+        },
+        "Generator": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，本分区无需重启游戏"
+            },
+            "Generator Modifier": {
+                "name": "发电机倍率",
+                "description": "2x 表示消耗速度加倍，1x 为正常速度，0.5x 为一半速度"
+            },
+            "Generator Infinite Fuel": {
+                "name": "发电机无限燃料",
+                "description": "启用后发电机拥有无限燃料"
+            }
+        },
+        "Camera": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，本分区无需重启游戏"
+            },
+            "Camera Zoom Factor": {
+                "name": "相机缩放倍率",
+                "description": "改变相机的缩放倍率，数值越小视野越远，数值越大视野越近"
+            },
+            "Disable Post FX": {
+                "name": "禁用后期特效",
+                "description": "禁用相机的后期特效"
+            },
+            "Disable Vignette": {
+                "name": "禁用暗角",
+                "description": "禁用视野周围的暗角"
+            }
+        },
+        "Cheats": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，本分区无需重启游戏"
+            },
+            "Give Item with Name": {
+                "name": "给予指定名称的物品",
+                "description": "启用下方开关时给予此物品 ID"
+            },
+            "Give Item Amount": {
+                "name": "给予物品数量",
+                "description": "给予上方物品时使用的数量"
+            },
+            "Give Item Button": {
+                "name": "给予物品快捷键",
+                "description": ""
+            },
+            "Spawn Character with Name": {
+                "name": "生成指定名称的角色",
+                "description": "启用下方开关时在玩家周围生成此角色（敌人）类型"
+            },
+            "Spawn Character": {
+                "name": "生成角色",
+                "description": "设为 true 将生成上方指定的角色，生成后会自动重置为 false"
+            }
+        },
+        "UI": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，本分区无需重启游戏"
+            },
+            "Disable UI/HUD": {
+                "name": "禁用界面/HUD",
+                "description": "禁用所有 HUD/界面"
+            },
+            "Disable Healthbar": {
+                "name": "禁用生命条",
+                "description": "为增强沉浸感禁用生命条"
+            },
+            "Disable Lives": {
+                "name": "禁用生命数",
+                "description": "为增强沉浸感禁用生命数"
+            },
+            "Disable Staminabar": {
+                "name": "禁用体力条",
+                "description": "为增强沉浸感禁用体力条"
+            },
+            "Disable Skillbar (current effects)": {
+                "name": "禁用技能条（当前效果）",
+                "description": "为增强沉浸感禁用技能条（当前效果）"
+            }
+        },
+        "Enemies": {
+            "Disable Night Floor Gore (Requires Save Reload)": {
+                "name": "禁用夜间地面血肉（需要重新加载存档）",
+                "description": "禁用夜间不在庇护所时会生成并杀死你的地面血肉。需要重新加载存档"
+            },
+            "Creature Spawn Chance During Nighttime": {
+                "name": "夜间生物生成几率",
+                "description": "夜间生物生成器触发频率的倍率。2 为两倍频率，0.5 为一半频率。默认为 1"
+            },
+            "Creature Spawn Chance During Daytime": {
+                "name": "白天生物生成几率",
+                "description": "白天生物生成几率判定的倍率。2 会让每个白天生成点的生成几率加倍，0.5 为一半。默认为 1"
+            },
+            "Creature Enemy Multiplier During Nighttime": {
+                "name": "夜间敌人数量倍率",
+                "description": "乘以每个夜间场景中的敌人数量。2 会让夜间可生成的敌人数量翻倍，0.5 为一半。默认为 1"
+            },
+            "Creature Enemy Multiplier During Daytime": {
+                "name": "白天敌人数量倍率",
+                "description": "乘以每个白天生态区域生成的生物数量。2 会让白天生物数量翻倍，0.5 为一半。默认为 1"
+            },
+            "Creatures always know where player is": {
+                "name": "生物始终知道玩家位置",
+                "description": "启用后，每个生物始终准确知道玩家位置并不断追猎玩家，甚至可以穿墙"
+            }
+        },
+        "Hotkeys": {
+            "Toggle Godmode": {
+                "name": "切换无敌模式",
+                "description": ""
+            },
+            "Toggle Noclip": {
+                "name": "切换穿墙",
+                "description": ""
+            },
+            "Toggle Infinite Stamina": {
+                "name": "切换无限体力",
+                "description": ""
+            },
+            "Toggle Time Stop": {
+                "name": "切换时间停止",
+                "description": ""
+            },
+            "Toggle HUD/UI": {
+                "name": "切换 HUD/界面",
+                "description": ""
+            },
+            "Toggle Free Crafting": {
+                "name": "切换免费制作",
+                "description": ""
+            },
+            "Open Customizer UI": {
+                "name": "打开自定义界面",
+                "description": ""
+            },
+            "Open Item Spawner": {
+                "name": "打开物品生成器",
+                "description": ""
+            },
+            "Open Enemy Spawner": {
+                "name": "打开敌人生成器",
+                "description": ""
+            },
+            "Open Effect Manager": {
+                "name": "打开效果管理器",
+                "description": ""
+            },
+            "Open Custom Data": {
+                "name": "打开自定义数据",
+                "description": ""
+            },
+            "Open UI Manager": {
+                "name": "打开界面管理器",
+                "description": ""
+            },
+            "Save Cursor Position": {
+                "name": "保存光标位置",
+                "description": ""
+            },
+            "Open Inventory Editor": {
+                "name": "打开物品栏编辑器",
+                "description": ""
+            },
+            "Toggle Invisible": {
+                "name": "切换隐身",
+                "description": ""
+            }
+        },
+        "RandomInventories": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，你可以在 Customs/CustomRandomInventories.json 中编辑随机物品栏"
+            },
+            "Note": {
+                "name": "说明",
+                "description": "请先加载一次存档以生成配置\n本分区也决定商人拥有的物品\n新对象会在加载时被添加，例如狼人只会在游戏加载其随机物品栏后才会加入\n额外说明：在对应类型的物品栏再次出现之前你看不到更改，建议以 0.01 时间倍率开始新存档以生成 NightTrader 和 WolfMan 的交易"
+            }
+        },
+        "Loot": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，你可以在 Customs/CustomLoot.json 中编辑战利品"
+            },
+            "Note": {
+                "name": "说明",
+                "description": "请先加载一次存档以生成配置\n本分区决定哪些物品会被添加到物品栏的战利品表中，将 replace 设为 true 可移除原版游戏物品。"
+            },
+            "Enable Mushroom Respawn": {
+                "name": "启用蘑菇重生",
+                "description": "启用后，蘑菇在被消耗或采集后会重生\n计时单位为游戏内分钟，并会跨存档保存"
+            },
+            "Mushroom Respawn Time": {
+                "name": "蘑菇重生时间",
+                "description": "被消耗的蘑菇在原位置重生所需的游戏内分钟数\n1440 = 一个完整游戏内日\n仅在“每日重生”禁用时使用"
+            },
+            "Mushroom Respawn Per Day": {
+                "name": "蘑菇每日重生",
+                "description": "启用后，蘑菇每天重生一次（新的一天开始时），而不是按计时器重生\n会覆盖重生时间设置"
+            },
+            "Enable Loot Respawn": {
+                "name": "启用战利品重生",
+                "description": "启用后，被清空的容器（抽屉、柜子等）会以新的战利品重生\n计时单位为游戏内分钟，并会跨存档保存"
+            },
+            "Loot Respawn Time": {
+                "name": "战利品重生时间",
+                "description": "被清空的容器以新的战利品重生所需的游戏内分钟数\n1440 = 一个完整游戏内日\n仅在“每日重生”禁用时使用"
+            },
+            "Loot Respawn Per Day": {
+                "name": "战利品每日重生",
+                "description": "启用后，被清空的容器每天重生一次（新的一天开始时），而不是按计时器重生\n会覆盖重生时间设置"
+            }
+        },
+        "Defenses": {
+            "Enable Section": {
+                "name": "启用分区",
+                "description": "启用模组的此分区，影响路障（窗户和门）和陷阱\n这里大多数选项不需要重新加载存档，例外会在各自说明中注明"
+            },
+            "Enable Debug Logs": {
+                "name": "启用调试日志",
+                "description": "记录路障和陷阱的原始值与修改后值，便于确认分区是否生效"
+            },
+            "BearTrap Recovery": {
+                "name": "捕兽夹回收",
+                "description": "启用下方选项"
+            },
+            "BearTrap Recover Items": {
+                "name": "捕兽夹回收物品",
+                "description": "false = 解除捕兽夹后获得一个捕兽夹\ntrue = 解除捕兽夹后获得 3 个废金属"
+            },
+            "ChainTrap Recovery": {
+                "name": "链式陷阱回收",
+                "description": "启用下方选项"
+            },
+            "ChainTrap Recover Items": {
+                "name": "链式陷阱回收物品",
+                "description": "false = 解除链式陷阱后获得一个链式陷阱\ntrue = 解除链式陷阱后获得 2 个废金属"
+            },
+            "Barricade Health Modification": {
+                "name": "路障生命修改",
+                "description": "启用下方的路障生命倍率\n对新建路障生效，已有路障会在下次加载存档时生效"
+            },
+            "Barricade Health Multiplier": {
+                "name": "路障生命倍率",
+                "description": "设置路障（窗户和门）被加固后的最大生命倍率\n1 = 默认，2 = 双倍生命，0.5 = 一半生命\n仅对新建路障生效，已有路障会在下次加载存档时生效"
+            },
+            "Enable Barricade Healing": {
+                "name": "启用路障治疗",
+                "description": "随时间治疗受损的路障（窗户和门），对所有已加固的窗户和门生效"
+            },
+            "Barricade Heal Interval": {
+                "name": "路障治疗间隔",
+                "description": "每次路障治疗结算之间的秒数"
+            },
+            "Barricade Heal Percent": {
+                "name": "路障治疗百分比",
+                "description": "每次结算恢复最大路障生命的百分比"
+            },
+            "Only Player Can Damage Barricades": {
+                "name": "仅玩家可伤害路障",
+                "description": "启用后，敌人无法伤害路障（窗户和门）\n只有玩家可以伤害它们，爆炸也会被阻挡"
+            },
+            "Enable BearTrap Damage Modification": {
+                "name": "启用捕兽夹伤害修改",
+                "description": "启用下方的捕兽夹伤害覆盖\n启用后，伤害值会应用到捕兽夹（以及变异陷阱），0 = 无伤害"
+            },
+            "BearTrap Damage": {
+                "name": "捕兽夹伤害",
+                "description": "捕兽夹（以及变异陷阱）触发时造成的伤害\n仅在启用上方伤害修改时生效"
+            },
+            "BearTrap Auto Recharge": {
+                "name": "捕兽夹自动重置",
+                "description": "启用后，触发过的捕兽夹（或变异陷阱）会在设定时间后自行重置，从而可以再次困住敌人\n陷阱在充能完成前会以触发状态留在世界中"
+            },
+            "BearTrap Recharge Time": {
+                "name": "捕兽夹重置时间",
+                "description": "触发过的捕兽夹自行重置并可再次困住敌人所需的秒数"
+            },
+            "Enable ChainTrap Damage Modification": {
+                "name": "启用链式陷阱伤害修改",
+                "description": "启用下方的链式陷阱伤害覆盖\n启用后，伤害值会应用到链式陷阱，0 = 无伤害"
+            },
+            "ChainTrap Damage": {
+                "name": "链式陷阱伤害",
+                "description": "链式陷阱触发时造成的伤害\n仅在启用上方伤害修改时生效"
+            },
+            "ChainTrap Auto Recharge": {
+                "name": "链式陷阱自动重置",
+                "description": "启用后，触发过的链式陷阱会在设定时间后放回同一位置，从而可以再次困住敌人\n陷阱触发时会像原版一样消失，只在受害者身上留下锁链，重生逻辑在保存和加载后也能正常工作"
+            },
+            "ChainTrap Recharge Time": {
+                "name": "链式陷阱重置时间",
+                "description": "触发过的链式陷阱自行重置并可再次困住敌人所需的秒数"
+            }
+        }
+    },
+    "strings": {
+        " Disable": " 禁用",
+        " Re-apply on loss": " 丢失后重新应用",
+        "!Mod": "模组",
+        "(empty)": "(空)",
+        "+ Slot": "+ 槽位",
+        "- Slot": "- 槽位",
+        "Active": "生效中",
+        "Add": "添加",
+        "Add Attack": "添加攻击",
+        "Add Item": "添加物品",
+        "Add Key": "添加键",
+        "Add List": "添加列表",
+        "Add Object": "添加对象",
+        "Add Preset": "添加预设",
+        "Add Requirement": "添加需求",
+        "Added key": "已添加键",
+        "Added key {0}": "已添加键 {0}",
+        "Added key, edit its value on the new row": "已添加键，请在新行中编辑其值",
+        "Added preset {0}, add items to it": "已添加预设 {0}，请向其中添加物品",
+        "All windows reset to default": "所有窗口已重置为默认",
+        "Amount": "数量",
+        "Amount must be a number": "数量必须是数字",
+        "Amount must be a positive number": "数量必须是正数",
+        "Amount must be at least 1": "数量至少为 1",
+        "Applied {0}": "已应用 {0}",
+        "Apply": "应用",
+        "Attack {0}": "攻击 {0}",
+        "Attacks is not an array": "Attacks 不是数组",
+        "Available keys ({0}):": "可用键 ({0})：",
+        "Available keys: nothing left to add": "可用键：没有可添加的项",
+        "Back": "返回",
+        "Barricade": "路障",
+        "Barricades": "路障",
+        "Beartraps": "捕兽夹",
+        "Camera": "相机",
+        "Camera & UI": "相机与界面",
+        "Chaintraps": "链式陷阱",
+        "Chance": "几率",
+        "Change": "更改",
+        "Change Time": "修改时间",
+        "Changes apply with the Save button in the editor": "更改需在编辑器中点击保存按钮后生效",
+        "Character ID": "角色 ID",
+        "Character spawner not available": "角色生成器不可用",
+        "Cheats": "作弊",
+        "Clear": "清除",
+        "Cleared slot": "已清空槽位",
+        "Click an item to pick it": "点击物品即可选择",
+        "Click the ? button next to any setting to see its description here.": "点击任意设置旁的 ? 按钮即可在此查看其说明。",
+        "Close": "关闭",
+        "Could not find a free spot for {0}": "找不到 {0} 的空闲位置",
+        "Could not spawn {0} at the saved position": "无法在保存的位置生成 {0}",
+        "Crafting": "制作",
+        "Custom Character Effects": "自定义角色效果",
+        "Custom Characters": "自定义角色",
+        "Custom Crafting Recipes": "自定义制作配方",
+        "Custom Data": "自定义数据",
+        "Custom Data Editor": "自定义数据编辑器",
+        "Custom Data Files": "自定义数据文件",
+        "Custom Items": "自定义物品",
+        "Custom Loot": "自定义战利品",
+        "Custom Random Inventories": "自定义随机物品栏",
+        "Customizer": "自定义器",
+        "DarkwoodCustomizer": "DarkwoodCustomizer",
+        "Defenses": "防御",
+        "Delete Selected": "删除所选",
+        "Deleted selected key": "已删除所选键",
+        "Disabled {0} for {1}": "已为 {1} 禁用 {0}",
+        "Down": "下移",
+        "Dur": "时长",
+        "Durability": "耐久度",
+        "Duration": "持续时间",
+        "Edit slot {0}": "编辑槽位 {0}",
+        "Edit...": "编辑...",
+        "Editing {0} / {1}{2}": "正在编辑 {0} / {1}{2}",
+        "Editing: {0}": "正在编辑：{0}",
+        "Effect Manager": "效果管理器",
+        "Effect Manager:\nApplies and removes effects on the player. Duration 0 keeps the effect forever, what the modifier does depends on the effect type, the interval is used by effects that tick over time. The ? buttons next to each field explain them, the game ID of the effect is the type name.\nDisable keeps an effect off the player, Re-apply on loss puts it back with the values from this row whenever the game drops it, for example on death or sleep. Both are saved in your custom character effects config under the effect type.\nEffects are saved to your custom config as you get them.": "效果管理器:\n对玩家应用或移除效果。持续时间为 0 会让效果永久保留，修正值的作用取决于效果类型，间隔用于随时间触发效果的类型。每个字段旁的 ? 按钮会解释其用途，效果的 game ID 就是类型名称。\n禁用会让该效果不会作用于玩家，丢失后重新应用会在游戏移除效果时（例如死亡或睡眠）按此行中的数值重新应用。两者都会保存在自定义角色效果配置中对应效果类型下。\n获得效果时，它们会自动保存到你的自定义配置中。",
+        "Effects are applied to the player. Duration 0 means permanent. Active effects are marked in green.": "效果会应用到玩家身上。持续时间为 0 表示永久生效。已生效的效果会以绿色标出。",
+        "Empty": "空",
+        "Enabled {0} for {1}": "已为 {1} 启用 {0}",
+        "Enemies": "敌人",
+        "Enemy Spawner": "敌人生成器",
+        "Error applying effect: {0}": "应用效果时出错：{0}",
+        "Error removing effect: {0}": "移除效果时出错：{0}",
+        "Error removing effects: {0}": "移除效果时出错：{0}",
+        "Error resetting {0}: {1}": "重置 {0} 时出错：{1}",
+        "Error saving: {0}": "保存时出错：{0}",
+        "Error: {0}": "错误：{0}",
+        "Gave {0} of {1}x {2}, ran out of room": "已给予 {0}/{1}x {2}，空间不足",
+        "Gave {0}x {1}": "已给予 {0}x {1}",
+        "Gave {0}x {1} (unstackable, {2} slots)": "已给予 {0}x {1}（不可堆叠，占用 {2} 个槽位）",
+        "General": "通用",
+        "Generator": "发电机",
+        "Give Item": "给予物品",
+        "Health": "生命",
+        "Hotbar": "快捷栏",
+        "Hotkeys": "快捷键",
+        "Int": "间隔",
+        "Interval": "间隔",
+        "Invalid numbers for {0}": "{0} 的数值无效",
+        "Inventories": "物品栏",
+        "Inventory Editor: Container": "物品栏编辑器：容器",
+        "Inventory Editor: Hotbar": "物品栏编辑器：快捷栏",
+        "Inventory Editor: Item Quickpick": "物品栏编辑器：物品快速选择",
+        "Inventory Editor: Player": "物品栏编辑器：玩家",
+        "Item": "物品",
+        "Item ID": "物品 ID",
+        "Item Quickpick": "物品快速选择",
+        "Item Spawner": "物品生成器",
+        "Item {0}": "项 {0}",
+        "Items & Crafting": "物品与制作",
+        "Items database not available yet": "物品数据库尚不可用",
+        "Key already exists": "键已存在",
+        "Loot": "战利品",
+        "Max": "最大",
+        "Menus": "菜单",
+        "Min": "最小",
+        "Mod": "修正",
+        "Modifier": "修正值",
+        "Mushrooms": "蘑菇",
+        "No character ID given": "未填写角色 ID",
+        "No config sections found": "未找到配置分区",
+        "No container is open. Open a drawer, cabinet, corpse or trader and press F8.": "当前没有打开的容器。请打开抽屉、柜子、尸体或商人界面后按 F8。",
+        "No description available.": "暂无说明。",
+        "No item ID given": "未填写物品 ID",
+        "No item ID matches the search.": "没有匹配搜索的物品 ID。",
+        "No item IDs known yet. Load a save once so the mod can read the game's item list.": "尚无已知物品 ID。请先加载一次存档，让模组读取游戏物品列表。",
+        "No room for {0}x {1} and it could not be dropped": "{0}x {1} 没有存放空间，且无法丢到地上",
+        "No saved position yet": "尚未保存位置",
+        "No saved position yet, press the Save Cursor Position key (default Shift + F4) or Save now first": "尚未保存位置，请先按保存光标位置快捷键（默认 Shift + F4）或点击立即保存",
+        "Open": "打开",
+        "Open Container": "打开的容器",
+        "Pick": "选择",
+        "Pick a sound for {0}": "为 {0} 选择音效",
+        "Pick an item ID for {0}": "为 {0} 选择物品 ID",
+        "Pick an item ID to add": "选择要添加的物品 ID",
+        "Pick an item first": "请先选择物品",
+        "Picked {0}": "已选择 {0}",
+        "Player": "玩家",
+        "Player Effect Manager": "玩家效果管理器",
+        "Player Inventory": "玩家物品栏",
+        "Player effects not available yet": "玩家效果尚不可用",
+        "Player not available": "玩家不可用",
+        "Player not available yet": "玩家尚不可用",
+        "Player or items database not available yet": "玩家或物品数据库尚不可用",
+        "Plugin not loaded yet": "插件尚未加载",
+        "Position and size per window. Drag title bars to move, drag the bottom-right corner to resize.": "可单独设置每个窗口的位置与大小。拖动标题栏移动窗口，拖动右下角调整大小。",
+        "Positioning": "位置",
+        "Preset {0}": "预设 {0}",
+        "Press keys...{0} (Esc cancels)": "请按键...{0}（Esc 取消）",
+        "Quick spawn (click a name)": "快速生成（点击名称）",
+        "Reload": "重新加载",
+        "Remove": "移除",
+        "Remove All": "全部移除",
+        "Removed all effects": "已移除所有效果",
+        "Removed preset {0}": "已移除预设 {0}",
+        "Removed {0}": "已移除 {0}",
+        "Reset": "重置",
+        "Reset All": "全部重置",
+        "Reset {0} to its default value": "已将 {0} 重置为默认值",
+        "Save": "保存",
+        "Save Cursor Position": "保存光标位置",
+        "Save now": "立即保存",
+        "Saved cursor position {0}, {1}": "已保存光标位置 {0}, {1}",
+        "Saved position is outside the world": "保存的位置超出世界范围",
+        "Saved position: {0}, {1}": "保存的位置：{0}, {1}",
+        "Saved {0}": "已保存 {0}",
+        "Search": "搜索",
+        "Select a file in the Custom Data window": "请在自定义数据窗口中选择一个文件",
+        "Select a file to edit in the editor window": "选择一个文件以在编辑器中编辑",
+        "Select a key on the left": "请在左侧选择一个键",
+        "Select a slot in one of the inventory windows first": "请先在任意物品栏窗口中选择一个槽位",
+        "Set": "设置",
+        "Set slot to {0} x{1}": "已将槽位设置为 {0} x{1}",
+        "Set to quickpicked item": "设为快速选择的物品",
+        "Skills": "技能",
+        "Slot {0}": "槽位 {0}",
+        "Slots": "槽位",
+        "Slots: {0}": "槽位：{0}",
+        "Sound set to {0}": "音效已设为 {0}",
+        "Spawn": "生成",
+        "Spawn Chances": "生成几率",
+        "Spawn Multiplier": "生成倍率",
+        "Spawn on saved position": "在保存的位置生成",
+        "Spawned {0}": "已生成 {0}",
+        "Spawned {0} at saved position": "已在保存的位置生成 {0}",
+        "Speed": "速度",
+        "Stack Sizes": "堆叠数量",
+        "Stamina": "体力",
+        "Stats": "属性",
+        "The value was removed": "该值已被移除",
+        "This is a single value, edit it from the property list": "这是单个值，请在属性列表中编辑",
+        "Time": "时间",
+        "Time Flow": "时间流速",
+        "Toggles": "开关",
+        "UI": "界面",
+        "UI Manager": "界面管理器",
+        "Unknown character: {0}": "未知角色：{0}",
+        "Unknown item: {0}": "未知物品：{0}",
+        "Up": "上移",
+        "items is not an array": "items 不是数组",
+        "presets is not an object": "presets 不是对象",
+        "requirements is not an object": "requirements 不是对象",
+        "{0} has no Character component, cannot spawn it this way": "{0} 没有 Character 组件，无法以这种方式生成",
+        "{0} items": "{0} 项",
+        "{0} settings": "{0} 设置",
+        "{0}:\n{1}": "{0}：\n{1}",
+        "Detect from game": "从游戏检测"
+    },
+    "descriptions": {
+        "items": {
+            "name": "物品在游戏中显示的名称。",
+            "description": "物品的简要说明。",
+            "iconType": "物品的图标，需要填写一个物品 ID。",
+            "fireMode": "武器的开火模式：semi（半自动）、burst（连发）、fullauto/auto（全自动）或 single（单次）。",
+            "hasAmmo": "物品是否需要弹药。",
+            "canBeReloaded": "物品是否可以重新装填。",
+            "ammoReloadType": "装填类型：magazine 会装满整个弹夹，single 每发射击消耗一个物品。",
+            "ammoType": "物品使用的弹药类型，需要填写一个物品 ID。",
+            "hasDurability": "物品是否有耐久度。",
+            "maxDurability": "物品的最大耐久度。",
+            "ignoreDurabilityInValue": "出售物品时是否忽略耐久度。",
+            "repairable": "物品是否可以修理。",
+            "flamethrowerdrag": "喷火器刚体的阻力，仅对喷火器生效。",
+            "flamethrowercontactDamage": "喷火器火焰的接触伤害，仅对喷火器生效。",
+            "flamethrowerBurnDamage": "喷火器每次灼烧结算的伤害，仅对喷火器生效。",
+            "damage": "物品的伤害输出。",
+            "clipSize": "武器的最大弹药容量。",
+            "value": "物品的出售价格。",
+            "maxAmount": "物品的最大堆叠数量。",
+            "stackable": "物品是否可以在物品栏中堆叠。",
+            "isStackable": "物品是否可以在物品栏中堆叠。",
+            "ExpValue": "使用物品时获得的经验值。",
+            "IsExpItem": "物品是否可以用于烹饪。",
+            "InfiniteAmmo": "为 true 时，物品永远不会耗尽弹药。",
+            "InfiniteDurability": "为 true 时，物品永远不会损失耐久度。",
+            "drainDurabilityOnShot": "射击时是否消耗耐久度。",
+            "drainAmmoOnShot": "射击时是否消耗弹药。",
+            "aimDontSlow": "瞄准时是否不会减慢玩家移动速度。",
+            "aimFOV": "瞄准时的视野范围。",
+            "fireRate": "武器的射速。",
+            "requirements": "修理物品所需的物品，格式：{ \"itemId\": amount }。对有耐久度的物品，amount 是耐久度数值，否则是物品数量。",
+            "rottenItem": "物品腐烂后变成的物品 ID，用于蘑菇。",
+            "rottenItemMaxAmount": "腐烂物品的最大堆叠数量。",
+            "rottenItemStackable": "腐烂物品是否可以堆叠。",
+            "rottenItemValue": "腐烂物品的出售价格。",
+            "rottenItemExpValue": "腐烂物品提供的经验值。",
+            "rottenItemIsExpItem": "腐烂物品是否可以用于烹饪。",
+            "activateSound": "激活物品时播放的音效。",
+            "addsHotbarSlot": "物品是否会增加一个快捷栏槽位。",
+            "addsInventorySlot": "物品是否会增加一个物品栏槽位。",
+            "addSlotAmount": "拾取物品时增加的槽位数量。",
+            "addsPoisonImmunity": "物品是否会赋予毒免疫。",
+            "aimFinishedFrame": "瞄准完成的动画帧。",
+            "aimReturnSound": "玩家停止瞄准时播放的音效。",
+            "aimSound": "玩家开始瞄准时播放的音效。",
+            "aniLibrary": "物品使用的动画库。",
+            "armorValue": "物品的护甲值。",
+            "attack2Sound": "第二次攻击时播放的音效。",
+            "attackDoesNotInterrupt": "攻击是否不会打断玩家。",
+            "attackSound": "攻击时播放的音效。",
+            "attackSoundRange": "攻击音效可被听见的范围。",
+            "barricadeDamageDurabilityDrain": "造成路障伤害时消耗的耐久度。",
+            "burstAmount": "一次连发射击的次数。",
+            "canAttackFrame": "可以进行攻击的动画帧。",
+            "canBeAimed": "物品是否可以瞄准。",
+            "canBePlaced": "物品是否可以放置在世界中。",
+            "canCutInHalf": "物品是否可以把敌人切成两半。",
+            "canResumeAim": "松开瞄准键后是否可以继续瞄准。",
+            "damageDurabilityDrain": "造成伤害时消耗的耐久度。",
+            "deactivateSound": "停用物品时播放的音效。",
+            "destroySound": "物品被摧毁时播放的音效。",
+            "dontRemoveOnUse": "使用物品时是否不从物品栏中移除。",
+            "dropOnReleaseAim": "玩家松开瞄准键时是否丢下物品。",
+            "durabilityDrain": "每次使用消耗的耐久度。",
+            "durabilityRegeneration": "随时间恢复的耐久度。",
+            "emptyClipSound": "弹夹为空时播放的音效。",
+            "examinable": "物品是否可以检查。",
+            "getSound": "拾取物品时播放的音效。",
+            "givesLife": "使用物品是否恢复生命。",
+            "givesSkillSlot": "物品是否提供一个技能槽位。",
+            "hideSound": "隐藏物品时播放的音效。",
+            "isAmmo": "物品是否为弹药。",
+            "isArmor": "物品是否为护甲。",
+            "isFirearm": "物品是否为枪械。",
+            "isFlashlight": "物品是否为手电筒。",
+            "isImportantItem": "狼是否会偷走该物品。",
+            "isMap": "物品是否为地图。",
+            "isMelee": "物品是否为近战武器。",
+            "isNaturalLight": "物品是否发出自然光。",
+            "isRepairKit": "物品是否为修理工具包。",
+            "isThrowable": "物品是否可以投掷。",
+            "isWorkbenchUpgrade": "物品是否为工作台升级。",
+            "maxAim": "最大瞄准距离。",
+            "minAim": "最小瞄准距离。",
+            "needsToBeOnHotbar": "物品是否必须放在快捷栏中才能使用。",
+            "nightVision": "物品是否提供夜视能力。",
+            "noMuzzleFlash": "武器是否没有枪口火焰。",
+            "notUseableWhenAiming": "瞄准时是否无法使用该物品。",
+            "onBrokenText": "物品损坏时显示的消息。",
+            "placeOnUse": "使用物品时是否将其放置在世界中。",
+            "projectileAmount": "每次射击发射的抛射物数量。",
+            "protectsFromShadows": "物品是否保护玩家免受暗影伤害。",
+            "recoilAmount": "武器的后坐力。",
+            "recoverableAfterThrown": "投掷后是否可以回收物品。",
+            "regeneratesWhenInactive": "物品未使用时耐久度是否恢复。",
+            "reloadSound": "装填时播放的音效。",
+            "specialBarricadeDamage": "特殊攻击造成的路障伤害。",
+            "specialBarricadeDamageDurabilityDrain": "造成特殊路障伤害时消耗的耐久度。",
+            "specialDamage": "特殊攻击的伤害。",
+            "specialDamageDurabilityDrain": "造成特殊伤害时消耗的耐久度。",
+            "spillsLiquid": "瞄准时物品是否会洒出液体。",
+            "stacksDurability": "耐久度是否随堆叠数量叠加。",
+            "staminaAttackDrain": "每次攻击消耗的体力。",
+            "staminaSpecialAttackDrain": "每次特殊攻击消耗的体力。",
+            "takesDamageOnPlayerHit": "玩家被击中时物品是否受损。",
+            "zoom": "瞄准时的缩放倍率。"
+        },
+        "characters": {
+            "Health": "角色的最大生命值。",
+            "WalkSpeed": "角色的行走速度。",
+            "RunSpeed": "角色的奔跑速度。",
+            "Attacks": "角色可以使用的攻击列表。"
+        },
+        "attacks": {
+            "AttackName(ReadOnly)": "攻击的内部名称，只读，来自游戏自身的攻击传感器。",
+            "AttackIsRanged(ReadOnly)": "该攻击是否为远程攻击，只读。",
+            "Damage": "攻击对玩家造成的伤害。",
+            "BarricadeDamage": "攻击对路障和门造成的伤害。"
+        },
+        "effects": {
+            "duration": "效果持续的时间，0 表示永久。",
+            "modifier": "效果的强度，大多数效果默认值为 1。",
+            "interval": "效果触发的频率，用于持续伤害类效果。",
+            "stopsBleeding": "效果是否停止流血。",
+            "stopsPoison": "效果是否停止中毒。",
+            "hasPoisonOverlay": "效果是否显示中毒叠加画面。",
+            "activateSound": "效果激活时播放的音效。",
+            "startDelay": "效果开始前的延迟。"
+        },
+        "recipes": {
+            "enabled": "是否应用此条目。缺少该项表示启用。",
+            "replace": "是否用此配方替换游戏原有的该物品配方。缺少该项表示替换；设为 false 则会在原配方旁额外添加此配方。",
+            "requiredlevel": "制作物品所需的制作等级。",
+            "resource": "配方产出的物品。",
+            "givesamount": "产出的资源数量。",
+            "requirements": "制作资源所需的物品及数量，格式：{ \"itemId\": amount }。",
+            "item": "用作材料的物品 ID。",
+            "amount": "所需物品的数量。有耐久度的物品（例如汽油）可以使用小数。"
+        },
+        "randomInventories": {
+            "presets": "随机物品栏预设列表。",
+            "type": "可能生成的物品类型。",
+            "amountMin": "可能生成的物品最小数量。",
+            "amountMax": "可能生成的物品最大数量。",
+            "chance": "物品生成的几率，范围 0 到 1。"
+        },
+        "loot": {
+            "enabled": "该实体是否启用自定义战利品。",
+            "replace": "是否替换该实体的默认战利品，否则自定义战利品会填入空槽位。",
+            "items": "该实体可以掉落的物品列表。",
+            "item": "可以掉落的物品 ID。",
+            "minAmount": "物品可以掉落的最小数量。",
+            "maxAmount": "物品可以掉落的数量上限。",
+            "chance": "物品掉落的几率，范围 0 到 1。"
+        }
+    }
+}

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -29,7 +29,7 @@ internal static class CustomUiPatch
     private const float ResizeHandleSize = 40f;
 
     // Height of the info bar that shows the pinned description, the taller box fits the larger font
-    private const float InfoBarHeight = 110f;
+    private const float InfoBarHeight = 160f;
     public static bool IsAnyUiOpen;
     public static bool IsCapturingHotkey;
 
@@ -103,6 +103,7 @@ internal static class CustomUiPatch
     private static GUIStyle _infoStyle;
     private static string _infoText = "";
     private static string _infoKey = "";
+    private static string _openChoiceKey = "";
 
     // Sub-picker state: which nested array/object is being edited with a picker
     private static string _subPickerKey = ""; // e.g. "LootContainer_WoodenCrate_1A"
@@ -325,187 +326,6 @@ internal static class CustomUiPatch
         ("takesDamageOnPlayerHit", false),
         ("zoom", 0f)
     ];
-
-    // Descriptions for the known Custom Items keys, shown in the ? info bar of the Custom Data editor
-    private static readonly Dictionary<string, string> ItemKeyDescriptions = new()
-    {
-        ["name"] = "The display name of the item in the game.",
-        ["description"] = "A brief description of what the item is.",
-        ["iconType"] = "The item's icon, requires an item ID.",
-        ["fireMode"] = "The fire mode of a weapon: semi, burst, fullauto/auto, or single.",
-        ["hasAmmo"] = "Whether the item requires ammunition.",
-        ["canBeReloaded"] = "Whether the item can be reloaded.",
-        ["ammoReloadType"] = "The reload type: magazine reloads the whole clip, single uses one item per bullet.",
-        ["ammoType"] = "The type of ammo the item uses, requires an item ID.",
-        ["hasDurability"] = "Whether the item has durability.",
-        ["maxDurability"] = "The maximum durability of the item.",
-        ["ignoreDurabilityInValue"] = "Whether durability is ignored when selling the item.",
-        ["repairable"] = "Whether the item can be repaired.",
-        ["flamethrowerdrag"] = "The drag of the flamethrower's rigidbody, only applies to flamethrowers.",
-        ["flamethrowercontactDamage"] =
-            "The contact damage of the flamethrower's flame, only applies to flamethrowers.",
-        ["flamethrowerBurnDamage"] = "The burn damage per tick of the flamethrower, only applies to flamethrowers.",
-        ["damage"] = "The damage output of the item.",
-        ["clipSize"] = "The maximum ammo capacity of the weapon.",
-        ["value"] = "The item's selling price.",
-        ["maxAmount"] = "The maximum stack amount of the item.",
-        ["stackable"] = "Whether the item can be stacked in inventory.",
-        ["isStackable"] = "Whether the item can be stacked in inventory.",
-        ["ExpValue"] = "The amount of experience gained when the item is used.",
-        ["IsExpItem"] = "Whether the item can be used for cooking.",
-        ["InfiniteAmmo"] = "When true, the item never runs out of ammo.",
-        ["InfiniteDurability"] = "When true, the item never loses durability.",
-        ["drainDurabilityOnShot"] = "Whether firing drains durability.",
-        ["drainAmmoOnShot"] = "Whether firing drains ammo.",
-        ["aimDontSlow"] = "Whether aiming does not slow the player down.",
-        ["aimFOV"] = "The field of view while aiming.",
-        ["fireRate"] = "The firing rate of the weapon.",
-        ["requirements"] =
-            "The items required to repair the item, format: { \"itemId\": amount }. The amount is the durability amount for items with durability, otherwise the item count.",
-        ["rottenItem"] = "The item ID the item rots into, used by mushrooms.",
-        ["rottenItemMaxAmount"] = "The max stack amount of the rotten item.",
-        ["rottenItemStackable"] = "Whether the rotten item can be stacked.",
-        ["rottenItemValue"] = "The selling price of the rotten item.",
-        ["rottenItemExpValue"] = "The experience awarded by the rotten item.",
-        ["rottenItemIsExpItem"] = "Whether the rotten item can be used for cooking.",
-        ["activateSound"] = "The sound played when the item is activated.",
-        ["addsHotbarSlot"] = "Whether the item adds a hotbar slot.",
-        ["addsInventorySlot"] = "Whether the item adds an inventory slot.",
-        ["addSlotAmount"] = "The number of slots added when the item is picked up.",
-        ["addsPoisonImmunity"] = "Whether the item grants poison immunity.",
-        ["aimFinishedFrame"] = "The animation frame at which aiming finishes.",
-        ["aimReturnSound"] = "The sound played when the player stops aiming.",
-        ["aimSound"] = "The sound played when the player starts aiming.",
-        ["aniLibrary"] = "The animation library used by the item.",
-        ["armorValue"] = "The armor value of the item.",
-        ["attack2Sound"] = "The sound played for the second attack.",
-        ["attackDoesNotInterrupt"] = "Whether the attack does not interrupt the player.",
-        ["attackSound"] = "The sound played when attacking.",
-        ["attackSoundRange"] = "The range at which the attack sound is heard.",
-        ["barricadeDamageDurabilityDrain"] = "The durability drained when dealing barricade damage.",
-        ["burstAmount"] = "The number of shots in a burst.",
-        ["canAttackFrame"] = "The animation frame at which the attack can happen.",
-        ["canBeAimed"] = "Whether the item can be aimed.",
-        ["canBePlaced"] = "Whether the item can be placed in the world.",
-        ["canCutInHalf"] = "Whether the item can cut enemies in half.",
-        ["canResumeAim"] = "Whether aiming can be resumed after releasing the aim button.",
-        ["damageDurabilityDrain"] = "The durability drained when dealing damage.",
-        ["deactivateSound"] = "The sound played when the item is deactivated.",
-        ["destroySound"] = "The sound played when the item is destroyed.",
-        ["dontRemoveOnUse"] = "Whether the item is not removed from inventory when used.",
-        ["dropOnReleaseAim"] = "Whether the item is dropped when the player releases the aim button.",
-        ["durabilityDrain"] = "The durability drained per use.",
-        ["durabilityRegeneration"] = "The durability regenerated over time.",
-        ["emptyClipSound"] = "The sound played when the clip is empty.",
-        ["examinable"] = "Whether the item can be examined.",
-        ["getSound"] = "The sound played when the item is picked up.",
-        ["givesLife"] = "Whether using the item restores health.",
-        ["givesSkillSlot"] = "Whether the item gives a skill slot.",
-        ["hideSound"] = "The sound played when the item is hidden.",
-        ["isAmmo"] = "Whether the item is ammunition.",
-        ["isArmor"] = "Whether the item is armor.",
-        ["isFirearm"] = "Whether the item is a firearm.",
-        ["isFlashlight"] = "Whether the item is a flashlight.",
-        ["isImportantItem"] = "Whether the wolf will not steal the item.",
-        ["isMap"] = "Whether the item is a map.",
-        ["isMelee"] = "Whether the item is a melee weapon.",
-        ["isNaturalLight"] = "Whether the item emits natural light.",
-        ["isRepairKit"] = "Whether the item is a repair kit.",
-        ["isThrowable"] = "Whether the item can be thrown.",
-        ["isWorkbenchUpgrade"] = "Whether the item is a workbench upgrade.",
-        ["maxAim"] = "The maximum aim distance.",
-        ["minAim"] = "The minimum aim distance.",
-        ["needsToBeOnHotbar"] = "Whether the item needs to be on the hotbar to be used.",
-        ["nightVision"] = "Whether the item grants night vision.",
-        ["noMuzzleFlash"] = "Whether the weapon has no muzzle flash.",
-        ["notUseableWhenAiming"] = "Whether the item cannot be used while aiming.",
-        ["onBrokenText"] = "The message shown when the item breaks.",
-        ["placeOnUse"] = "Whether the item is placed in the world when used.",
-        ["projectileAmount"] = "The number of projectiles fired per shot.",
-        ["protectsFromShadows"] = "Whether the item protects the player from shadows.",
-        ["recoilAmount"] = "The recoil of the weapon.",
-        ["recoverableAfterThrown"] = "Whether the item can be recovered after being thrown.",
-        ["regeneratesWhenInactive"] = "Whether durability regenerates while the item is not in use.",
-        ["reloadSound"] = "The sound played when reloading.",
-        ["specialBarricadeDamage"] = "The barricade damage of the special attack.",
-        ["specialBarricadeDamageDurabilityDrain"] = "The durability drained when dealing special barricade damage.",
-        ["specialDamage"] = "The damage of the special attack.",
-        ["specialDamageDurabilityDrain"] = "The durability drained when dealing special damage.",
-        ["spillsLiquid"] = "Whether the item spills liquid when aimed.",
-        ["stacksDurability"] = "Whether durability stacks with the stack amount.",
-        ["staminaAttackDrain"] = "The stamina drained per attack.",
-        ["staminaSpecialAttackDrain"] = "The stamina drained per special attack.",
-        ["takesDamageOnPlayerHit"] = "Whether the item takes damage when the player is hit.",
-        ["zoom"] = "The zoom level while aiming."
-    };
-
-    // Descriptions for the Custom Characters keys, shown in the ? info bar of the Custom Data editor
-    private static readonly Dictionary<string, string> CharacterKeyDescriptions = new()
-    {
-        ["Health"] = "The maximum health of the character.",
-        ["WalkSpeed"] = "The walking speed of the character.",
-        ["RunSpeed"] = "The running speed of the character.",
-        ["Attacks"] = "The list of attacks the character can use."
-    };
-
-    // Descriptions for the attack fields shown in the Custom Characters attacks picker
-    private static readonly Dictionary<string, string> AttackKeyDescriptions = new()
-    {
-        ["AttackName(ReadOnly)"] =
-            "The internal name of the attack, read only, it comes from the game's own attack sensor.",
-        ["AttackIsRanged(ReadOnly)"] = "Whether the attack is a ranged attack, read only.",
-        ["Damage"] = "The damage the attack deals to the player.",
-        ["BarricadeDamage"] = "The damage the attack deals to barricades and doors."
-    };
-
-    // Descriptions for the Custom Character Effects keys, shown in the ? info bar of the Custom Data editor
-    private static readonly Dictionary<string, string> EffectKeyDescriptions = new()
-    {
-        ["duration"] = "How long the effect lasts, 0 means permanent.",
-        ["modifier"] = "The strength of the effect, most effects use 1 as the default.",
-        ["interval"] = "How often the effect applies, used by damage over time effects.",
-        ["stopsBleeding"] = "Whether the effect stops bleeding.",
-        ["stopsPoison"] = "Whether the effect stops poison.",
-        ["hasPoisonOverlay"] = "Whether the effect shows the poison overlay.",
-        ["activateSound"] = "The sound played when the effect activates.",
-        ["startDelay"] = "The delay before the effect starts."
-    };
-
-    // Descriptions for the Custom Crafting Recipes keys, shown in the ? info bar of the Custom Data editor
-    private static readonly Dictionary<string, string> RecipeKeyDescriptions = new()
-    {
-        ["enabled"] = "Whether this entry is applied at all. Missing means enabled.",
-        ["replace"] =
-            "Whether the game's own recipe for this item is replaced by this one. Missing means replaced, set it to false to add this recipe next to the game's one instead.",
-        ["requiredlevel"] = "The crafting level required to craft the item.",
-        ["resource"] = "The item produced by the recipe.",
-        ["givesamount"] = "The quantity of the resource produced.",
-        ["requirements"] = "The items and amounts needed to craft the resource, format: { \"itemId\": amount }.",
-        ["item"] = "The item ID used as an ingredient.",
-        ["amount"] = "How many of the item are needed. Decimal values work for items with durability, like gasoline."
-    };
-
-    // Descriptions for the Custom Random Inventories keys, shown in the ? info bar of the Custom Data editor
-    private static readonly Dictionary<string, string> RandomInvKeyDescriptions = new()
-    {
-        ["presets"] = "The list of random inventory presets.",
-        ["type"] = "The item type that can spawn.",
-        ["amountMin"] = "The minimum amount of the item that can spawn.",
-        ["amountMax"] = "The maximum amount of the item that can spawn.",
-        ["chance"] = "The chance the item spawns, from 0 to 1."
-    };
-
-    // Descriptions for the Custom Loot keys, shown in the ? info bar of the Custom Data editor
-    private static readonly Dictionary<string, string> LootKeyDescriptions = new()
-    {
-        ["enabled"] = "Whether custom loot is active for the entity.",
-        ["replace"] = "Whether the entity's default loot is replaced, otherwise custom loot fills the empty slots.",
-        ["items"] = "The list of items the entity can drop.",
-        ["item"] = "The item ID that can drop.",
-        ["minAmount"] = "The minimum amount of the item that can drop.",
-        ["maxAmount"] = "The maximum amount of the item that can drop.",
-        ["chance"] = "The chance the item drops, from 0 to 1."
-    };
 
     // Sound picker state for the Custom Character Effects editor
     private static string _soundPickerFor = "";
@@ -838,8 +658,7 @@ internal static class CustomUiPatch
 
     private static string GetCharacterDescription(string propName)
     {
-        if (CharacterKeyDescriptions.TryGetValue(propName, out var description)) return description;
-        return AttackKeyDescriptions.TryGetValue(propName, out var attackDescription) ? attackDescription : null;
+        return Localization.Description("characters", propName) ?? Localization.Description("attacks", propName);
     }
 
     // Returns the description for a property in the currently selected data file, or null if there is none
@@ -848,21 +667,21 @@ internal static class CustomUiPatch
         if (_selectedDataFile == null) return null;
         return _selectedDataFile.Name switch
         {
-            "Custom Items" => ItemKeyDescriptions.TryGetValue(propName, out var d) ? d : null,
+            "Custom Items" => Localization.Description("items", propName),
             "Custom Characters" => GetCharacterDescription(propName),
-            "Custom Character Effects" => EffectKeyDescriptions.TryGetValue(propName, out var d) ? d : null,
-            "Custom Crafting Recipes" => RecipeKeyDescriptions.TryGetValue(propName, out var d) ? d : null,
-            "Custom Random Inventories" => RandomInvKeyDescriptions.TryGetValue(propName, out var d) ? d : null,
-            "Custom Loot" => LootKeyDescriptions.TryGetValue(propName, out var d) ? d : null,
+            "Custom Character Effects" => Localization.Description("effects", propName),
+            "Custom Crafting Recipes" => Localization.Description("recipes", propName),
+            "Custom Random Inventories" => Localization.Description("randomInventories", propName),
+            "Custom Loot" => Localization.Description("loot", propName),
             _ => null
         };
     }
 
-    // Game height minus 25%, centered, 570px wide
+    // Game height minus 25%, centered, 640px wide
     private static Rect MenuRect()
     {
         var height = Mathf.Max(Screen.height * 0.75f, 400f);
-        return new Rect((Screen.width - 570f) / 2f, (Screen.height - height) / 2f, 570f, height);
+        return new Rect((Screen.width - 640f) / 2f, (Screen.height - height) / 2f, 640f, height);
     }
 
     // The F2 window holds the setting rows (name, [?] button, value, reset button) and the tab grid. It is kept close to half the screen width, resize it further with the drag handle or the UI Manager.
@@ -876,7 +695,7 @@ internal static class CustomUiPatch
     // Effect manager default: full height, wide enough for the values, the Apply and Remove buttons and the Disable and Re-apply on loss checkboxes on one row
     private static Rect EffectManagerRect()
     {
-        const float width = 940f;
+        const float width = 1240f;
         return new Rect((Screen.width - width) / 2f, 0f, width, Screen.height);
     }
 
@@ -916,7 +735,7 @@ internal static class CustomUiPatch
                 return new Rect(left, 0f, Mathf.Max(Screen.width - left, 400f), Mathf.Max(Screen.height, 400f));
             }
             case 9007:
-                return new Rect(80f, 80f, 570f, 480f);
+                return new Rect(80f, 80f, 760f, 520f);
             case 9008:
             case 9009:
             case 9010:
@@ -1199,35 +1018,37 @@ internal static class CustomUiPatch
 
             if (Plugin.UiOpen)
             {
-                WindowRects[9001] = DrawWindow(9001, CustomizerWindow, "DarkwoodCustomizer");
+                WindowRects[9001] = DrawWindow(9001, CustomizerWindow, Localization.T("DarkwoodCustomizer"));
             }
             else if (Plugin.ItemSpawnerOpen)
             {
-                WindowRects[9002] = DrawWindow(9002, ItemSpawnerWindow, "Item Spawner");
+                WindowRects[9002] = DrawWindow(9002, ItemSpawnerWindow, Localization.T("Item Spawner"));
             }
             else if (Plugin.EnemySpawnerOpen)
             {
-                WindowRects[9003] = DrawWindow(9003, EnemySpawnerWindow, "Enemy Spawner");
+                WindowRects[9003] = DrawWindow(9003, EnemySpawnerWindow, Localization.T("Enemy Spawner"));
             }
             else if (Plugin.EffectManagerOpen)
             {
-                WindowRects[9004] = DrawWindow(9004, EffectManagerWindow, "Player Effect Manager");
+                WindowRects[9004] =
+                    DrawWindow(9004, EffectManagerWindow, Localization.T("Player Effect Manager"));
             }
             else if (Plugin.CustomDataOpen)
             {
-                WindowRects[9005] = DrawWindow(9005, CustomDataFilesWindow, "Custom Data");
-                WindowRects[9006] = DrawWindow(9006, CustomDataEditorWindow, "Custom Data Editor");
+                WindowRects[9005] = DrawWindow(9005, CustomDataFilesWindow, Localization.T("Custom Data"));
+                WindowRects[9006] =
+                    DrawWindow(9006, CustomDataEditorWindow, Localization.T("Custom Data Editor"));
             }
             else if (Plugin.UiManagerOpen)
             {
-                WindowRects[9007] = DrawWindow(9007, UiManagerWindow, "UI Manager");
+                WindowRects[9007] = DrawWindow(9007, UiManagerWindow, Localization.T("UI Manager"));
             }
             else if (Plugin.InventoryEditorOpen)
             {
-                WindowRects[9008] = DrawWindow(9008, HotbarWindow, "Hotbar");
-                WindowRects[9009] = DrawWindow(9009, PlayerInventoryWindow, "Player Inventory");
-                WindowRects[9010] = DrawWindow(9010, ContainerWindow, "Open Container");
-                WindowRects[9011] = DrawWindow(9011, QuickPickWindow, "Item Quickpick");
+                WindowRects[9008] = DrawWindow(9008, HotbarWindow, Localization.T("Hotbar"));
+                WindowRects[9009] = DrawWindow(9009, PlayerInventoryWindow, Localization.T("Player Inventory"));
+                WindowRects[9010] = DrawWindow(9010, ContainerWindow, Localization.T("Open Container"));
+                WindowRects[9011] = DrawWindow(9011, QuickPickWindow, Localization.T("Item Quickpick"));
             }
 
             // Draw the resize handles on top of everything so scrollbars do not cover them
@@ -1281,7 +1102,19 @@ internal static class CustomUiPatch
         // Time the first draw of every window so a slow one is visible in the log
         var firstDraw = Plugin.LogDebug.Value && TimedWindows.Add(windowId);
         var started = firstDraw ? Time.realtimeSinceStartup : 0f;
-        var result = GUI.Window(windowId, rect, func, title);
+        Rect result;
+        var previousFont = GUI.skin.font;
+        var uiFont = Localization.UiFont;
+        if (uiFont != null) GUI.skin.font = uiFont;
+        try
+        {
+            result = GUI.Window(windowId, rect, func, title);
+        }
+        finally
+        {
+            if (uiFont != null) GUI.skin.font = previousFont;
+        }
+
         if (firstDraw)
             Plugin.Log.LogInfo(
                 $"[UI] First draw of window {windowId} '{title}' took {(Time.realtimeSinceStartup - started) * 1000f:F1}ms");
@@ -1427,6 +1260,25 @@ internal static class CustomUiPatch
             rect.height));
     }
 
+    // Called by the localization loader after a language switch so cached styles pick up the new font and text.
+    public static void OnLanguageChanged()
+    {
+        _tabTitleStyle = null;
+        _keyLabelStyle = null;
+        _leftButtonStyle = null;
+        _infoStyle = null;
+        _infoKey = "";
+        _infoText = "";
+        _openChoiceKey = "";
+    }
+
+    private static string FormatInfo(string name, string description)
+    {
+        return description != null
+            ? Localization.F("{0}:\n{1}", name, description)
+            : Localization.F("{0}:\n{1}", name, Localization.T("No description available."));
+    }
+
     private static void DrawWindowHeader()
     {
         GUILayout.BeginHorizontal();
@@ -1511,7 +1363,7 @@ internal static class CustomUiPatch
     {
         if (!Plugin.Instance)
         {
-            GUILayout.Label("Plugin not loaded yet");
+            GUILayout.Label(Localization.T("Plugin not loaded yet"));
             return;
         }
 
@@ -1519,14 +1371,14 @@ internal static class CustomUiPatch
 
         if (Tabs.Count == 0)
         {
-            GUILayout.Label("No config sections found");
+            GUILayout.Label(Localization.T("No config sections found"));
             return;
         }
 
         if (_tab >= Tabs.Count) _tab = 0;
 
         // All tabs visible at once, no scrolling
-        _tab = GUILayout.SelectionGrid(_tab, [.. Tabs.Select(t => t.Name)], 4);
+        _tab = GUILayout.SelectionGrid(_tab, [.. Tabs.Select(t => Localization.TabName(t.Name))], 4);
 
         _tabScroll = GUILayout.BeginScrollView(_tabScroll);
         DrawTabEntries(Tabs[_tab]);
@@ -1551,7 +1403,7 @@ internal static class CustomUiPatch
                     .Where(e => e != null && !IsHiddenFromUi(e)).ToList();
                 if (entries.Count == 0) continue;
                 DrawDivider();
-                DrawGroupTitle(group.Title);
+                DrawGroupTitle(Localization.T(group.Title));
                 DrawDivider();
                 foreach (var entry in entries) DrawConfigEntry(entry);
             }
@@ -1569,7 +1421,7 @@ internal static class CustomUiPatch
                 if (lastSection.Length > 0)
                 {
                     DrawDivider();
-                    DrawGroupTitle(entry.Definition.Section);
+                    DrawGroupTitle(Localization.SectionName(entry.Definition.Section));
                     DrawDivider();
                 }
 
@@ -1593,30 +1445,39 @@ internal static class CustomUiPatch
 
     private static void DrawGroupTitle(string title)
     {
-        _tabTitleStyle ??= new GUIStyle(GUI.skin.label)
+        if (_tabTitleStyle == null)
         {
-            fontStyle = FontStyle.Bold,
-            fontSize = 12,
-            alignment = TextAnchor.MiddleLeft,
-            // A fresh state, assigning GUI.skin.label.normal directly would recolor every label
-            normal = new GUIStyleState { textColor = new Color(1f, 0.9f, 0.55f) }
-        };
+            _tabTitleStyle = new GUIStyle(GUI.skin.label)
+            {
+                fontStyle = FontStyle.Bold,
+                fontSize = 12,
+                alignment = TextAnchor.MiddleLeft,
+                // A fresh state, assigning GUI.skin.label.normal directly would recolor every label
+                normal = new GUIStyleState { textColor = new Color(1f, 0.9f, 0.55f) }
+            };
+            _tabTitleStyle.font = Localization.UiFont;
+        }
+
         GUILayout.Label(title, _tabTitleStyle, GUILayout.ExpandWidth(true));
     }
 
     private static void DrawInfoBar()
     {
         GUILayout.Box("", GUILayout.Height(4f));
-        _infoStyle ??= new GUIStyle(GUI.skin.box)
+        if (_infoStyle == null)
         {
-            alignment = TextAnchor.UpperLeft,
-            wordWrap = true,
-            fontSize = 14,
-            padding = new RectOffset(10, 10, 8, 8)
-        };
+            _infoStyle = new GUIStyle(GUI.skin.box)
+            {
+                alignment = TextAnchor.UpperLeft,
+                wordWrap = true,
+                fontSize = 14,
+                padding = new RectOffset(10, 10, 8, 8)
+            };
+            _infoStyle.font = Localization.UiFont;
+        }
         GUILayout.Box(
             string.IsNullOrEmpty(_infoText)
-                ? "Click the ? button next to any setting to see its description here."
+                ? Localization.T("Click the ? button next to any setting to see its description here.")
                 : _infoText, _infoStyle, GUILayout.Height(InfoBarHeight));
     }
 
@@ -1631,10 +1492,15 @@ internal static class CustomUiPatch
         if (IsHiddenFromUi(entry)) return;
 
         var key = entry.Definition.Section + "/" + entry.Definition.Key;
-        var description = entry.Description?.Description ?? "";
+        var displayName = Localization.ConfigName(entry.Definition.Section, entry.Definition.Key);
+        var description = Localization.ConfigDescription(entry.Definition.Section, entry.Definition.Key);
         GUILayout.BeginHorizontal();
-        _keyLabelStyle ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft };
-        GUILayout.Label(entry.Definition.Key, _keyLabelStyle, GUILayout.Width(320f));
+        if (_keyLabelStyle == null)
+        {
+            _keyLabelStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft };
+            _keyLabelStyle.font = Localization.UiFont;
+        }
+        GUILayout.Label(displayName, _keyLabelStyle, GUILayout.Width(320f));
         if (string.IsNullOrEmpty(description))
         {
             GUILayout.Space(28f);
@@ -1649,13 +1515,14 @@ internal static class CustomUiPatch
             else
             {
                 _infoKey = key;
-                _infoText = $"{entry.Definition.Key}:\n{description}";
+                _infoText = FormatInfo(displayName, description);
             }
         }
 
         GUILayout.Space(4f);
 
         var type = entry.SettingType;
+        AcceptableValueList<string> choiceList = null;
         try
         {
             if (type == typeof(bool))
@@ -1701,8 +1568,17 @@ internal static class CustomUiPatch
             else if (type == typeof(string))
             {
                 var value = (string)entry.BoxedValue;
-                var newValue = GUILayout.TextField(value, GUILayout.Width(300f));
-                if (newValue != value) entry.BoxedValue = newValue;
+                choiceList = entry.Description?.AcceptableValues as AcceptableValueList<string>;
+                if (choiceList != null && choiceList.AcceptableValues.Length > 0)
+                {
+                    if (GUILayout.Button(Localization.OptionLabel(value), GUILayout.Width(300f)))
+                        _openChoiceKey = _openChoiceKey == key ? "" : key;
+                }
+                else
+                {
+                    var newValue = GUILayout.TextField(value, GUILayout.Width(300f));
+                    if (newValue != value) entry.BoxedValue = newValue;
+                }
             }
             else if (type == typeof(KeyboardShortcut))
             {
@@ -1715,13 +1591,35 @@ internal static class CustomUiPatch
         }
         catch (Exception e)
         {
-            GUILayout.Label("Error: " + e.Message, GUILayout.Width(280f));
+            GUILayout.Label(Localization.F("Error: {0}", e.Message), GUILayout.Width(280f));
         }
 
         GUILayout.FlexibleSpace();
-        if (GUILayout.Button("Reset", GUILayout.Width(64f))) ResetConfigEntry(entry);
+        if (GUILayout.Button(Localization.T("Reset"), GUILayout.Width(110f))) ResetConfigEntry(entry);
 
         GUILayout.EndHorizontal();
+        if (_openChoiceKey == key && choiceList != null) DrawChoiceList(entry, choiceList);
+    }
+
+    // Shows the allowed values of a setting as a grid below its row, clicking one applies it.
+    private static void DrawChoiceList(ConfigEntryBase entry, AcceptableValueList<string> choices)
+    {
+        var current = entry.BoxedValue as string;
+        var values = choices.AcceptableValues;
+        var labels = new string[values.Length];
+        var selected = -1;
+        for (var i = 0; i < values.Length; i++)
+        {
+            labels[i] = Localization.OptionLabel(values[i]);
+            if (values[i] == current) selected = i;
+        }
+
+        GUILayout.BeginVertical("box");
+        var newSelected = GUILayout.SelectionGrid(selected, labels, 3);
+        GUILayout.EndVertical();
+        if (newSelected == selected || newSelected < 0) return;
+        entry.BoxedValue = values[newSelected];
+        _openChoiceKey = "";
     }
 
     // Puts a setting back to the default value it was bound with
@@ -1731,12 +1629,14 @@ internal static class CustomUiPatch
         {
             entry.BoxedValue = entry.DefaultValue;
             EditBuffers.Remove(entry.Definition.Section + "/" + entry.Definition.Key);
-            SetStatus("Reset " + entry.Definition.Key + " to its default value");
+            var displayName = Localization.ConfigName(entry.Definition.Section, entry.Definition.Key);
+            SetStatus(Localization.F("Reset {0} to its default value", displayName));
         }
         catch (Exception e)
         {
             Plugin.Log.LogError("Failed to reset " + entry.Definition.Section + "/" + entry.Definition.Key + ": " + e);
-            SetStatus("Error resetting " + entry.Definition.Key + ": " + e.Message);
+            var displayName = Localization.ConfigName(entry.Definition.Section, entry.Definition.Key);
+            SetStatus(Localization.F("Error resetting {0}: {1}", displayName, e.Message));
         }
     }
 
@@ -1748,12 +1648,12 @@ internal static class CustomUiPatch
             // Drop text field focus so the key press is not consumed by an editor
             GUIUtility.keyboardControl = -1;
             var preview = _capture != null && _capture.Preview.Length > 0 ? " (" + _capture.Preview + ")" : "";
-            GUILayout.Label("Press keys..." + preview + " (Esc cancels)", GUILayout.Width(260f));
+            GUILayout.Label(Localization.F("Press keys...{0} (Esc cancels)", preview), GUILayout.Width(300f));
         }
         else
         {
             GUILayout.Label(entry.GetSerializedValue(), GUILayout.Width(180f));
-            if (!GUILayout.Button("Change", GUILayout.Width(70f))) return;
+            if (!GUILayout.Button(Localization.T("Change"), GUILayout.Width(85f))) return;
             _editingHotkey = entry;
             _capture = new HotkeyCapture();
             IsCapturingHotkey = true;
@@ -1793,7 +1693,7 @@ internal static class CustomUiPatch
 
         if (!Player.Instance || !ItemsDatabase.Instance)
         {
-            GUILayout.Label("Player or items database not available yet");
+            GUILayout.Label(Localization.T("Player or items database not available yet"));
             return;
         }
 
@@ -1801,20 +1701,20 @@ internal static class CustomUiPatch
             _allItems = [.. ItemsDatabase.Instance.itemsDict.Keys.OrderBy(x => x, StringComparer.OrdinalIgnoreCase)];
 
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Item ID", GUILayout.Width(70f));
-        _itemName = GUILayout.TextField(_itemName, GUILayout.Width(200f));
-        GUILayout.Label("Amount", GUILayout.Width(55f));
+        GUILayout.Label(Localization.T("Item ID"), GUILayout.Width(100f));
+        _itemName = GUILayout.TextField(_itemName, GUILayout.Width(190f));
+        GUILayout.Label(Localization.T("Amount"), GUILayout.Width(75f));
         _itemAmount = GUILayout.TextField(_itemAmount, GUILayout.Width(60f));
-        if (GUILayout.Button("Give Item", GUILayout.Width(90f)))
+        if (GUILayout.Button(Localization.T("Give Item"), GUILayout.Width(140f)))
             SetStatus(int.TryParse(_itemAmount, NumberStyles.Integer, CultureInfo.InvariantCulture, out var amount)
                 ? GiveItem(_itemName, amount)
-                : "Amount must be a number");
+                : Localization.T("Amount must be a number"));
 
         GUILayout.EndHorizontal();
 
         GUILayout.Space(6f);
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Search", GUILayout.Width(70f));
+        GUILayout.Label(Localization.T("Search"), GUILayout.Width(70f));
         _itemSearch = GUILayout.TextField(_itemSearch, GUILayout.Width(200f));
         GUILayout.EndHorizontal();
 
@@ -1844,7 +1744,7 @@ internal static class CustomUiPatch
 
         if (!Player.Instance)
         {
-            GUILayout.Label("Player not available yet");
+            GUILayout.Label(Localization.T("Player not available yet"));
             return;
         }
 
@@ -1859,38 +1759,39 @@ internal static class CustomUiPatch
         }
 
         GUILayout.Space(4f);
-        _spawnOnSavedPos = GUILayout.Toggle(_spawnOnSavedPos, "Spawn on saved position");
+        _spawnOnSavedPos = GUILayout.Toggle(_spawnOnSavedPos, Localization.T("Spawn on saved position"));
         if (_spawnOnSavedPos)
         {
             GUILayout.BeginHorizontal();
             GUILayout.Label(_hasSavedCursorPos
-                ? "Saved position: " + _savedCursorPos.x.ToString("F0", CultureInfo.InvariantCulture) + ", " +
-                  _savedCursorPos.z.ToString("F0", CultureInfo.InvariantCulture)
-                : "No saved position yet", GUILayout.ExpandWidth(true));
-            if (GUILayout.Button("Save now", GUILayout.Width(80f))) SaveCursorPosition();
+                ? Localization.F("Saved position: {0}, {1}",
+                    _savedCursorPos.x.ToString("F0", CultureInfo.InvariantCulture),
+                    _savedCursorPos.z.ToString("F0", CultureInfo.InvariantCulture))
+                : Localization.T("No saved position yet"), GUILayout.ExpandWidth(true));
+            if (GUILayout.Button(Localization.T("Save now"), GUILayout.Width(80f))) SaveCursorPosition();
 
             GUILayout.EndHorizontal();
         }
 
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Save Cursor Position", GUILayout.Width(160f));
+        GUILayout.Label(Localization.T("Save Cursor Position"), GUILayout.Width(190f));
         DrawHotkeyEditor(Plugin.KeybindSaveCursorPos);
         GUILayout.EndHorizontal();
 
         GUILayout.Space(4f);
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Character ID", GUILayout.Width(90f));
-        _enemyName = GUILayout.TextField(_enemyName, GUILayout.Width(220f));
-        if (GUILayout.Button("Spawn", GUILayout.Width(80f))) SetStatus(SpawnCharacter(_enemyName));
+        GUILayout.Label(Localization.T("Character ID"), GUILayout.Width(120f));
+        _enemyName = GUILayout.TextField(_enemyName, GUILayout.Width(190f));
+        if (GUILayout.Button(Localization.T("Spawn"), GUILayout.Width(80f))) SetStatus(SpawnCharacter(_enemyName));
 
         GUILayout.EndHorizontal();
 
         GUILayout.Space(6f);
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Search", GUILayout.Width(70f));
+        GUILayout.Label(Localization.T("Search"), GUILayout.Width(70f));
         _enemySearch = GUILayout.TextField(_enemySearch, GUILayout.Width(200f));
         GUILayout.EndHorizontal();
-        GUILayout.Label("Quick spawn (click a name)");
+        GUILayout.Label(Localization.T("Quick spawn (click a name)"));
         // No fixed height: fills the remaining window space like the other windows
         _enemyScroll = GUILayout.BeginScrollView(_enemyScroll);
         var filteredEnemies = string.IsNullOrEmpty(_enemySearch)
@@ -1925,29 +1826,29 @@ internal static class CustomUiPatch
 
         if (!Player.Instance)
         {
-            GUILayout.Label("Player not available yet");
+            GUILayout.Label(Localization.T("Player not available yet"));
             return;
         }
 
         GUILayout.BeginHorizontal();
         GUILayout.Label(
-            "Effects are applied to the player. Duration 0 means permanent. Active effects are marked in green.",
+            Localization.T("Effects are applied to the player. Duration 0 means permanent. Active effects are marked in green."),
             GUILayout.ExpandWidth(true));
         if (GUILayout.Button("?", GUILayout.Width(24f)))
             ShowInfo("Effect Manager",
-                "Effect Manager:\nApplies and removes effects on the player. Duration 0 keeps the effect forever, what the modifier does depends on the effect type, the interval is used by effects that tick over time. The ? buttons next to each field explain them, the game ID of the effect is the type name.\nDisable keeps an effect off the player, Re-apply on loss puts it back with the values from this row whenever the game drops it, for example on death or sleep. Both are saved in your custom character effects config under the effect type.\nEffects are saved to your custom config as you get them.");
+                Localization.T("Effect Manager:\nApplies and removes effects on the player. Duration 0 keeps the effect forever, what the modifier does depends on the effect type, the interval is used by effects that tick over time. The ? buttons next to each field explain them, the game ID of the effect is the type name.\nDisable keeps an effect off the player, Re-apply on loss puts it back with the values from this row whenever the game drops it, for example on death or sleep. Both are saved in your custom character effects config under the effect type.\nEffects are saved to your custom config as you get them."));
 
-        if (GUILayout.Button("Remove All", GUILayout.Width(110f)))
+        if (GUILayout.Button(Localization.T("Remove All"), GUILayout.Width(140f)))
             try
             {
                 var currentEffects = GetPlayerEffects();
                 if (currentEffects) currentEffects.removeAllEffects();
-                SetStatus("Removed all effects");
+                SetStatus(Localization.T("Removed all effects"));
             }
             catch (Exception e)
             {
                 Plugin.Log.LogError(e);
-                SetStatus("Error removing effects: " + e.Message);
+                SetStatus(Localization.F("Error removing effects: {0}", e.Message));
             }
 
         GUILayout.EndHorizontal();
@@ -1967,20 +1868,20 @@ internal static class CustomUiPatch
         // Editor messages show up here rather than in the editor window, where the extra line would shift the whole view
         if (!DrawEditorStatus()) DrawStatus();
 
-        GUILayout.Label("Select a file to edit in the editor window", GUILayout.ExpandWidth(true));
+        GUILayout.Label(Localization.T("Select a file to edit in the editor window"), GUILayout.ExpandWidth(true));
         GUILayout.Space(4f);
 
         foreach (var file in DataFiles)
         {
             if (file == _selectedDataFile) GUI.color = new Color(0.7f, 0.9f, 1f);
 
-            if (GUILayout.Button(file.Name, GUILayout.Height(34f))) SelectDataFile(file);
+            if (GUILayout.Button(file.DisplayName, GUILayout.Height(34f))) SelectDataFile(file);
 
             GUI.color = Color.white;
         }
 
         GUILayout.Space(4f);
-        GUILayout.Label("Changes apply with the Save button in the editor", GUILayout.ExpandWidth(true));
+        GUILayout.Label(Localization.T("Changes apply with the Save button in the editor"), GUILayout.ExpandWidth(true));
     }
 
     private static void SelectDataFile(DataFile file)
@@ -2062,9 +1963,12 @@ internal static class CustomUiPatch
 
         GUILayout.BeginVertical("box");
         GUILayout.BeginHorizontal();
-        GUILayout.Label(_idPickerMode == "" ? "Pick an item ID for " + _idPickerKey : "Pick an item ID to add",
+        GUILayout.Label(
+            _idPickerMode == ""
+                ? Localization.F("Pick an item ID for {0}", _idPickerKey)
+                : Localization.T("Pick an item ID to add"),
             GUILayout.ExpandWidth(true));
-        if (GUILayout.Button("Close", GUILayout.Width(60f)))
+        if (GUILayout.Button(Localization.T("Close"), GUILayout.Width(80f)))
         {
             ClearIdPicker();
             GUILayout.EndHorizontal();
@@ -2082,8 +1986,8 @@ internal static class CustomUiPatch
 
         if (filtered.Length == 0)
             GUILayout.Label(_allItems.Length == 0
-                ? "No item IDs known yet. Load a save once so the mod can read the game's item list."
-                : "No item ID matches the search.", GUILayout.ExpandWidth(true));
+                ? Localization.T("No item IDs known yet. Load a save once so the mod can read the game's item list.")
+                : Localization.T("No item ID matches the search."), GUILayout.ExpandWidth(true));
 
         _idPickerScroll = GUILayout.BeginScrollView(_idPickerScroll,
             GUILayout.Height(Mathf.Max(GetWindowRect(9006).height * 0.4f, 120f)));
@@ -2145,7 +2049,7 @@ internal static class CustomUiPatch
                 break;
         }
 
-        SetEditorStatus("Picked " + itemId);
+        SetEditorStatus(Localization.F("Picked {0}", itemId));
         ClearIdPicker();
     }
 
@@ -2167,7 +2071,7 @@ internal static class CustomUiPatch
 
         if (_selectedDataFile == null)
         {
-            GUILayout.Label("Select a file in the Custom Data window", GUILayout.ExpandWidth(true));
+            GUILayout.Label(Localization.T("Select a file in the Custom Data window"), GUILayout.ExpandWidth(true));
 
             return;
         }
@@ -2179,7 +2083,7 @@ internal static class CustomUiPatch
             foreach (var entry in GetEntries()) byKey[entry.Definition.Section + "/" + entry.Definition.Key] = entry;
 
             DrawDivider();
-            DrawGroupTitle(_selectedDataFile.Name + " settings");
+            DrawGroupTitle(Localization.F("{0} settings", _selectedDataFile.DisplayName));
             DrawDivider();
             foreach (var key in _selectedDataFile.Settings)
                 if (byKey.TryGetValue(key, out var entry))
@@ -2188,22 +2092,22 @@ internal static class CustomUiPatch
 
         GUILayout.Space(4f);
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Save", GUILayout.Width(70f))) SaveDataFile();
+        if (GUILayout.Button(Localization.T("Save"), GUILayout.Width(100f))) SaveDataFile();
 
-        if (GUILayout.Button("Reload", GUILayout.Width(70f))) SelectDataFile(_selectedDataFile);
+        if (GUILayout.Button(Localization.T("Reload"), GUILayout.Width(110f))) SelectDataFile(_selectedDataFile);
 
         GUILayout.FlexibleSpace();
-        GUILayout.Label(_selectedDataFile.Name, GUILayout.ExpandWidth(true));
+        GUILayout.Label(_selectedDataFile.DisplayName, GUILayout.ExpandWidth(true));
         GUILayout.EndHorizontal();
 
         // Add and delete entries right under Save and Reload
         GUILayout.BeginHorizontal();
         _dataNewKey = GUILayout.TextField(_dataNewKey, GUILayout.Width(210f));
-        if (GUILayout.Button("Add", GUILayout.Width(55f))) AddDataKey();
+        if (GUILayout.Button(Localization.T("Add"), GUILayout.Width(80f))) AddDataKey();
 
         var hadSelection = !string.IsNullOrEmpty(_dataSelectedKey);
         GUI.enabled = hadSelection;
-        if (GUILayout.Button("Delete Selected", GUILayout.Width(130f))) DeleteSelectedDataKey();
+        if (GUILayout.Button(Localization.T("Delete Selected"), GUILayout.Width(190f))) DeleteSelectedDataKey();
 
         GUI.enabled = true;
         GUILayout.FlexibleSpace();
@@ -2215,14 +2119,18 @@ internal static class CustomUiPatch
         // Left: top level keys of the json file, clicking one edits its object
         GUILayout.BeginVertical(GUILayout.Width(320f));
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Search", GUILayout.Width(50f));
-        _dataKeysSearch = GUILayout.TextField(_dataKeysSearch, GUILayout.Width(260f));
+        GUILayout.Label(Localization.T("Search"), GUILayout.Width(75f));
+        _dataKeysSearch = GUILayout.TextField(_dataKeysSearch, GUILayout.Width(235f));
         GUILayout.EndHorizontal();
         _dataKeysScroll = GUILayout.BeginScrollView(_dataKeysScroll);
         if (data != null)
         {
             // Left aligned buttons so long names are readable instead of clipped
-            _leftButtonStyle ??= new GUIStyle(GUI.skin.button) { alignment = TextAnchor.MiddleLeft };
+            if (_leftButtonStyle == null)
+            {
+                _leftButtonStyle = new GUIStyle(GUI.skin.button) { alignment = TextAnchor.MiddleLeft };
+                _leftButtonStyle.font = Localization.UiFont;
+            }
             var filtered = string.IsNullOrEmpty(_dataKeysSearch)
                 ? data.Properties()
                 : data.Properties()
@@ -2249,7 +2157,9 @@ internal static class CustomUiPatch
         // Right: editor for the selected key's properties
         GUILayout.BeginVertical(GUILayout.ExpandWidth(true));
         GUILayout.Label(
-            string.IsNullOrEmpty(_dataSelectedKey) ? "Select a key on the left" : "Editing: " + _dataSelectedKey,
+            string.IsNullOrEmpty(_dataSelectedKey)
+                ? Localization.T("Select a key on the left")
+                : Localization.F("Editing: {0}", _dataSelectedKey),
             GUILayout.ExpandWidth(true));
         _dataPropsScroll = GUILayout.BeginScrollView(_dataPropsScroll);
         if (!string.IsNullOrEmpty(_dataSelectedKey) && data != null && data[_dataSelectedKey] is JObject obj)
@@ -2280,11 +2190,13 @@ internal static class CustomUiPatch
 
         GUILayout.Space(4f);
         GUILayout.Label(
-            available.Count == 0 ? "Available keys: nothing left to add" : "Available keys (" + available.Count + "):",
+            available.Count == 0
+                ? Localization.T("Available keys: nothing left to add")
+                : Localization.F("Available keys ({0}):", available.Count),
             GUILayout.ExpandWidth(true));
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Search", GUILayout.Width(50f));
-        _itemKeysSearch = GUILayout.TextField(_itemKeysSearch, GUILayout.Width(220f));
+        GUILayout.Label(Localization.T("Search"), GUILayout.Width(75f));
+        _itemKeysSearch = GUILayout.TextField(_itemKeysSearch, GUILayout.Width(195f));
         GUILayout.EndHorizontal();
         var editorHeight = GetWindowRect(9006).height;
         // The picker shares the sidebar with the entry list, so it follows the number of keys but stays around a quarter of the editor height and leaves the rest to the list.
@@ -2297,7 +2209,7 @@ internal static class CustomUiPatch
             {
                 target[key.Name] = key.Default.DeepClone();
                 SyncPropBuffers(target);
-                SetEditorStatus("Added key " + key.Name);
+                SetEditorStatus(Localization.F("Added key {0}", key.Name));
             }
 
             DrawPropertyInfoButton(key.Name);
@@ -2364,10 +2276,7 @@ internal static class CustomUiPatch
                 else
                 {
                     _infoKey = prop.Name;
-                    var desc = GetPropertyDescription(prop.Name);
-                    _infoText = desc != null
-                        ? prop.Name + ":\n" + desc
-                        : prop.Name + ":\nNo description available.";
+                    _infoText = FormatInfo(prop.Name, GetPropertyDescription(prop.Name));
                 }
             }
 
@@ -2420,7 +2329,7 @@ internal static class CustomUiPatch
                 case JTokenType.Array:
                 {
                     // Every nested object and array opens in its own structured editor, raw json text fields are not used for nested values anymore
-                    if (GUILayout.Button("Edit...", GUILayout.Width(70f)))
+                    if (GUILayout.Button(Localization.T("Edit..."), GUILayout.Width(90f)))
                     {
                         _subPickerKey = _dataSelectedKey;
                         _subPickerProp = prop.Name;
@@ -2455,7 +2364,7 @@ internal static class CustomUiPatch
 
                     // Sound picker for the activateSound property of character effects
                     if (_selectedDataFile?.Name == "Custom Character Effects" && prop.Name == "activateSound")
-                        if (GUILayout.Button("Pick", GUILayout.Width(50f)))
+                        if (GUILayout.Button(Localization.T("Pick"), GUILayout.Width(75f)))
                         {
                             _soundPickerFor = _dataSelectedKey;
                             _soundPickerSearch = "";
@@ -2464,7 +2373,7 @@ internal static class CustomUiPatch
 
                     // Item ID picker for keys that hold an item ID
                     if (IsItemIdKey(prop.Name))
-                        if (GUILayout.Button("Pick", GUILayout.Width(50f)))
+                        if (GUILayout.Button(Localization.T("Pick"), GUILayout.Width(75f)))
                             OpenIdPicker(prop.Name, "");
 
                     break;
@@ -2472,14 +2381,14 @@ internal static class CustomUiPatch
             }
 
             GUILayout.EndHorizontal();
-            if (GUILayout.Button("Up", GUILayout.Width(40f)))
+            if (GUILayout.Button(Localization.T("Up"), GUILayout.Width(55f)))
             {
                 MoveObjectKey(obj, prop.Name, -1);
                 GUILayout.EndHorizontal();
                 return;
             }
 
-            if (GUILayout.Button("Down", GUILayout.Width(46f)))
+            if (GUILayout.Button(Localization.T("Down"), GUILayout.Width(65f)))
             {
                 MoveObjectKey(obj, prop.Name, 1);
                 GUILayout.EndHorizontal();
@@ -2523,10 +2432,10 @@ internal static class CustomUiPatch
 
         GUILayout.BeginVertical("box");
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Pick a sound for " + _soundPickerFor, GUILayout.ExpandWidth(true));
-        GUILayout.Label("Search", GUILayout.Width(50f));
-        _soundPickerSearch = GUILayout.TextField(_soundPickerSearch, GUILayout.Width(160f));
-        if (GUILayout.Button("Close", GUILayout.Width(60f)))
+        GUILayout.Label(Localization.F("Pick a sound for {0}", _soundPickerFor), GUILayout.ExpandWidth(true));
+        GUILayout.Label(Localization.T("Search"), GUILayout.Width(75f));
+        _soundPickerSearch = GUILayout.TextField(_soundPickerSearch, GUILayout.Width(140f));
+        if (GUILayout.Button(Localization.T("Close"), GUILayout.Width(80f)))
         {
             _soundPickerFor = "";
             return false;
@@ -2545,7 +2454,7 @@ internal static class CustomUiPatch
             effect["activateSound"] = sound;
             PropBuffers["activateSound"] = sound;
             _soundPickerFor = "";
-            SetStatus("Sound set to " + sound);
+            SetStatus(Localization.F("Sound set to {0}", sound));
             return false;
         }
 
@@ -2587,11 +2496,12 @@ internal static class CustomUiPatch
         GUILayout.BeginVertical("box");
         GUILayout.BeginHorizontal();
         var path = SubPickerPath.Count > 0 ? " / " + string.Join(" / ", SubPickerPath) : "";
-        GUILayout.Label("Editing " + _subPickerKey + " / " + _subPickerProp + path, GUILayout.ExpandWidth(true));
-        if (SubPickerPath.Count > 0 && GUILayout.Button("Back", GUILayout.Width(60f)))
+        GUILayout.Label(Localization.F("Editing {0} / {1}{2}", _subPickerKey, _subPickerProp, path),
+            GUILayout.ExpandWidth(true));
+        if (SubPickerPath.Count > 0 && GUILayout.Button(Localization.T("Back"), GUILayout.Width(80f)))
             SubPickerPath.RemoveAt(SubPickerPath.Count - 1);
 
-        if (GUILayout.Button("Close", GUILayout.Width(60f)))
+        if (GUILayout.Button(Localization.T("Close"), GUILayout.Width(80f)))
         {
             ClearSubPicker();
             return false;
@@ -2666,8 +2576,8 @@ internal static class CustomUiPatch
     {
         return token switch
         {
-            JObject obj => obj.Count + " items",
-            JArray array => array.Count + " items",
+            JObject obj => Localization.F("{0} items", obj.Count),
+            JArray array => Localization.F("{0} items", array.Count),
             _ => token.ToString(Formatting.None)
         };
     }
@@ -2679,7 +2589,7 @@ internal static class CustomUiPatch
         switch (token)
         {
             case null:
-                GUILayout.Label("The value was removed", GUILayout.ExpandWidth(true));
+                GUILayout.Label(Localization.T("The value was removed"), GUILayout.ExpandWidth(true));
                 return;
             case JObject obj:
                 DrawGenericObjectEditor(obj);
@@ -2688,7 +2598,8 @@ internal static class CustomUiPatch
                 DrawGenericArrayEditor(array);
                 return;
             default:
-                GUILayout.Label("This is a single value, edit it from the property list", GUILayout.ExpandWidth(true));
+                GUILayout.Label(Localization.T("This is a single value, edit it from the property list"),
+                    GUILayout.ExpandWidth(true));
                 break;
         }
     }
@@ -2707,14 +2618,14 @@ internal static class CustomUiPatch
             DrawGenericValueEditor(obj, keyName);
             GUILayout.EndHorizontal();
             DrawPropertyInfoButton(keyName);
-            if (GUILayout.Button("Up", GUILayout.Width(40f)))
+            if (GUILayout.Button(Localization.T("Up"), GUILayout.Width(55f)))
             {
                 MoveObjectKey(obj, keyName, -1);
                 GUILayout.EndHorizontal();
                 return;
             }
 
-            if (GUILayout.Button("Down", GUILayout.Width(46f)))
+            if (GUILayout.Button(Localization.T("Down"), GUILayout.Width(65f)))
             {
                 MoveObjectKey(obj, keyName, 1);
                 GUILayout.EndHorizontal();
@@ -2744,12 +2655,12 @@ internal static class CustomUiPatch
 
         GUILayout.BeginHorizontal();
         _subPickerNewItem = GUILayout.TextField(_subPickerNewItem, GUILayout.Width(200f));
-        if (GUILayout.Button("Add Key", GUILayout.Width(80f)) && !string.IsNullOrEmpty(_subPickerNewItem) &&
+        if (GUILayout.Button(Localization.T("Add Key"), GUILayout.Width(130f)) && !string.IsNullOrEmpty(_subPickerNewItem) &&
             !obj.ContainsKey(_subPickerNewItem))
         {
             obj[_subPickerNewItem] = "";
             _subPickerNewItem = "";
-            SetEditorStatus("Added key, edit its value on the new row");
+            SetEditorStatus(Localization.T("Added key, edit its value on the new row"));
         }
 
         GUILayout.EndHorizontal();
@@ -2762,20 +2673,20 @@ internal static class CustomUiPatch
         {
             var keyName = i.ToString(CultureInfo.InvariantCulture);
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Item " + i, GUILayout.Width(70f));
+            GUILayout.Label(Localization.F("Item {0}", i), GUILayout.Width(80f));
             // Fixed width value area so the buttons line up on every row
             GUILayout.BeginHorizontal(GUILayout.Width(ValueColumnWidth));
             DrawGenericValueEditor(array, keyName);
             GUILayout.EndHorizontal();
             DrawPropertyInfoButton(array[i] is JObject item ? item.Properties().FirstOrDefault()?.Name ?? "" : "");
-            if (GUILayout.Button("Up", GUILayout.Width(40f)))
+            if (GUILayout.Button(Localization.T("Up"), GUILayout.Width(55f)))
             {
                 MoveArrayEntry(array, i, -1);
                 GUILayout.EndHorizontal();
                 break;
             }
 
-            if (GUILayout.Button("Down", GUILayout.Width(46f)))
+            if (GUILayout.Button(Localization.T("Down"), GUILayout.Width(65f)))
             {
                 MoveArrayEntry(array, i, 1);
                 GUILayout.EndHorizontal();
@@ -2797,7 +2708,7 @@ internal static class CustomUiPatch
         if (array.Count == 0 || array[0] is JValue)
         {
             _subPickerNewItem = GUILayout.TextField(_subPickerNewItem, GUILayout.Width(200f));
-            if (GUILayout.Button("Add Item", GUILayout.Width(80f)))
+            if (GUILayout.Button(Localization.T("Add Item"), GUILayout.Width(150f)))
             {
                 array.Add(_subPickerNewItem);
                 _subPickerNewItem = "";
@@ -2805,8 +2716,8 @@ internal static class CustomUiPatch
         }
         else
         {
-            if (GUILayout.Button("Add Object", GUILayout.Width(100f))) array.Add(new JObject());
-            if (GUILayout.Button("Add List", GUILayout.Width(90f))) array.Add(new JArray());
+            if (GUILayout.Button(Localization.T("Add Object"), GUILayout.Width(150f))) array.Add(new JObject());
+            if (GUILayout.Button(Localization.T("Add List"), GUILayout.Width(140f))) array.Add(new JArray());
         }
 
         GUILayout.EndHorizontal();
@@ -2853,7 +2764,7 @@ internal static class CustomUiPatch
             case JTokenType.Object:
             case JTokenType.Array:
             {
-                if (GUILayout.Button("Open", GUILayout.Width(60f))) SubPickerPath.Add(keyName);
+                if (GUILayout.Button(Localization.T("Open"), GUILayout.Width(80f))) SubPickerPath.Add(keyName);
 
                 GUILayout.Label(DescribeToken(value), GUILayout.Width(SizeLabelWidth));
                 break;
@@ -2864,7 +2775,8 @@ internal static class CustomUiPatch
                 var newValue = GUILayout.TextField(current, GUILayout.Width(240f));
                 if (newValue != current) SetChildOf(parent, keyName, newValue);
                 // Item ID picker for keys that hold an item ID
-                if (IsItemIdKey(keyName) && GUILayout.Button("Pick", GUILayout.Width(50f))) OpenIdPicker(keyName, "");
+                if (IsItemIdKey(keyName) && GUILayout.Button(Localization.T("Pick"), GUILayout.Width(75f)))
+                    OpenIdPicker(keyName, "");
 
                 break;
             }
@@ -2882,7 +2794,7 @@ internal static class CustomUiPatch
         }
 
         _infoKey = key;
-        _infoText = text ?? key + ":\nNo description available.";
+        _infoText = text ?? FormatInfo(key, null);
     }
 
     // Clicking the ? next to a nested property pins its description in the info bar
@@ -2896,22 +2808,22 @@ internal static class CustomUiPatch
 
         if (!GUILayout.Button("?", GUILayout.Width(24f))) return;
         var desc = GetPropertyDescription(propName);
-        ShowInfo(propName, desc != null ? propName + ":\n" + desc : null);
+        ShowInfo(propName, desc != null ? FormatInfo(propName, desc) : null);
     }
 
     // The effect manager rows use the character effect descriptions
     private static void DrawEffectInfoButton(string label, string descriptionKey)
     {
         if (!GUILayout.Button("?", GUILayout.Width(24f))) return;
-        var desc = EffectKeyDescriptions.TryGetValue(descriptionKey, out var d) ? d : null;
-        ShowInfo(label, desc != null ? label + ":\n" + desc : null);
+        var desc = Localization.Description("effects", descriptionKey);
+        ShowInfo(label, desc != null ? FormatInfo(label, desc) : null);
     }
 
     private static void DrawLootItemsPicker(JToken itemsToken)
     {
         if (itemsToken is not JArray items)
         {
-            GUILayout.Label("items is not an array", GUILayout.ExpandWidth(true));
+            GUILayout.Label(Localization.T("items is not an array"), GUILayout.ExpandWidth(true));
             return;
         }
 
@@ -2920,28 +2832,28 @@ internal static class CustomUiPatch
         {
             if (items[i] is not JObject item) continue;
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Slot " + i, GUILayout.Width(50f));
-            var itemName = item["item"]?.Value<string>() ?? "Empty";
+            GUILayout.Label(Localization.F("Slot {0}", i), GUILayout.Width(50f));
+            var itemName = item["item"]?.Value<string>() ?? Localization.T("Empty");
             var newName = GUILayout.TextField(itemName, GUILayout.Width(180f));
             if (newName != itemName) item["item"] = newName;
             DrawPropertyInfoButton("item");
-            if (GUILayout.Button("Pick", GUILayout.Width(50f))) OpenIdPicker("item", "", "", i);
+            if (GUILayout.Button(Localization.T("Pick"), GUILayout.Width(75f))) OpenIdPicker("item", "", "", i);
 
-            GUILayout.Label("Min", GUILayout.Width(30f));
+            GUILayout.Label(Localization.T("Min"), GUILayout.Width(30f));
             var min = item["minAmount"]?.Value<int>() ?? 1;
             var newMin = GUILayout.TextField(min.ToString(CultureInfo.InvariantCulture), GUILayout.Width(50f));
             if (int.TryParse(newMin, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedMin) &&
                 parsedMin != min)
                 item["minAmount"] = parsedMin;
             DrawPropertyInfoButton("minAmount");
-            GUILayout.Label("Max", GUILayout.Width(30f));
+            GUILayout.Label(Localization.T("Max"), GUILayout.Width(30f));
             var max = item["maxAmount"]?.Value<int>() ?? 1;
             var newMax = GUILayout.TextField(max.ToString(CultureInfo.InvariantCulture), GUILayout.Width(50f));
             if (int.TryParse(newMax, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedMax) &&
                 parsedMax != max)
                 item["maxAmount"] = parsedMax;
             DrawPropertyInfoButton("maxAmount");
-            GUILayout.Label("Chance", GUILayout.Width(50f));
+            GUILayout.Label(Localization.T("Chance"), GUILayout.Width(50f));
             var chance = item["chance"]?.Value<float>() ?? 1f;
             var newChance = GUILayout.TextField(chance.ToString(CultureInfo.InvariantCulture), GUILayout.Width(50f));
             if (float.TryParse(newChance, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsedChance) &&
@@ -2961,7 +2873,7 @@ internal static class CustomUiPatch
 
         GUILayout.BeginHorizontal();
         _subPickerNewItem = GUILayout.TextField(_subPickerNewItem, GUILayout.Width(180f));
-        if (GUILayout.Button("Add Item", GUILayout.Width(80f)))
+        if (GUILayout.Button(Localization.T("Add Item"), GUILayout.Width(150f)))
             if (!string.IsNullOrEmpty(_subPickerNewItem))
             {
                 items.Add(new JObject
@@ -2974,7 +2886,7 @@ internal static class CustomUiPatch
                 _subPickerNewItem = "";
             }
 
-        if (GUILayout.Button("Pick", GUILayout.Width(50f))) OpenIdPicker("", "loot");
+        if (GUILayout.Button(Localization.T("Pick"), GUILayout.Width(75f))) OpenIdPicker("", "loot");
 
         GUILayout.EndHorizontal();
     }
@@ -2983,7 +2895,7 @@ internal static class CustomUiPatch
     {
         if (presetsToken is not JObject presets)
         {
-            GUILayout.Label("presets is not an object", GUILayout.ExpandWidth(true));
+            GUILayout.Label(Localization.T("presets is not an object"), GUILayout.ExpandWidth(true));
             return;
         }
 
@@ -2992,7 +2904,7 @@ internal static class CustomUiPatch
         foreach (var preset in presets.Properties())
         {
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Preset " + preset.Name, GUILayout.ExpandWidth(true));
+            GUILayout.Label(Localization.F("Preset {0}", preset.Name), GUILayout.ExpandWidth(true));
             if (GUILayout.Button("X", GUILayout.Width(24f)))
             {
                 presetToRemove = preset.Name;
@@ -3013,7 +2925,7 @@ internal static class CustomUiPatch
                 var typeName = item["type"]?.Value<string>() ?? itemProp.Name;
                 var newType = GUILayout.TextField(typeName, GUILayout.Width(180f));
                 DrawPropertyInfoButton("type");
-                if (GUILayout.Button("Pick", GUILayout.Width(50f))) OpenIdPicker("type", "", preset.Name);
+                if (GUILayout.Button(Localization.T("Pick"), GUILayout.Width(75f))) OpenIdPicker("type", "", preset.Name);
 
                 if (newType != typeName)
                 {
@@ -3027,21 +2939,21 @@ internal static class CustomUiPatch
                     }
                 }
 
-                GUILayout.Label("Min", GUILayout.Width(30f));
+                GUILayout.Label(Localization.T("Min"), GUILayout.Width(30f));
                 var min = item["amountMin"]?.Value<int>() ?? 0;
                 var newMin = GUILayout.TextField(min.ToString(CultureInfo.InvariantCulture), GUILayout.Width(50f));
                 if (int.TryParse(newMin, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedMin) &&
                     parsedMin != min)
                     item["amountMin"] = parsedMin;
                 DrawPropertyInfoButton("amountMin");
-                GUILayout.Label("Max", GUILayout.Width(30f));
+                GUILayout.Label(Localization.T("Max"), GUILayout.Width(30f));
                 var max = item["amountMax"]?.Value<int>() ?? 0;
                 var newMax = GUILayout.TextField(max.ToString(CultureInfo.InvariantCulture), GUILayout.Width(50f));
                 if (int.TryParse(newMax, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedMax) &&
                     parsedMax != max)
                     item["amountMax"] = parsedMax;
                 DrawPropertyInfoButton("amountMax");
-                GUILayout.Label("Chance", GUILayout.Width(50f));
+                GUILayout.Label(Localization.T("Chance"), GUILayout.Width(50f));
                 var chance = item["chance"]?.Value<float>() ?? 0f;
                 var newChance =
                     GUILayout.TextField(chance.ToString(CultureInfo.InvariantCulture), GUILayout.Width(50f));
@@ -3057,7 +2969,7 @@ internal static class CustomUiPatch
             GUILayout.BeginHorizontal();
             GUILayout.Space(20f);
             _subPickerNewItem = GUILayout.TextField(_subPickerNewItem, GUILayout.Width(180f));
-            if (GUILayout.Button("Add Item", GUILayout.Width(80f)))
+            if (GUILayout.Button(Localization.T("Add Item"), GUILayout.Width(150f)))
                 if (!string.IsNullOrEmpty(_subPickerNewItem))
                 {
                     presetObj[_subPickerNewItem] = new JObject
@@ -3070,7 +2982,7 @@ internal static class CustomUiPatch
                     _subPickerNewItem = "";
                 }
 
-            if (GUILayout.Button("Pick", GUILayout.Width(50f))) OpenIdPicker("", "preset", preset.Name);
+            if (GUILayout.Button(Localization.T("Pick"), GUILayout.Width(75f))) OpenIdPicker("", "preset", preset.Name);
 
             GUILayout.EndHorizontal();
         }
@@ -3080,13 +2992,13 @@ internal static class CustomUiPatch
         if (!string.IsNullOrEmpty(presetToRemove))
         {
             presets.Remove(presetToRemove);
-            SetEditorStatus("Removed preset " + presetToRemove);
+            SetEditorStatus(Localization.F("Removed preset {0}", presetToRemove));
             return;
         }
 
         GUILayout.Space(6f);
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Add Preset", GUILayout.Width(120f)))
+        if (GUILayout.Button(Localization.T("Add Preset"), GUILayout.Width(160f)))
         {
             var nextIndex = 0;
             foreach (var preset in presets.Properties())
@@ -3095,7 +3007,7 @@ internal static class CustomUiPatch
                     nextIndex = index + 1;
 
             presets[nextIndex.ToString(CultureInfo.InvariantCulture)] = new JObject();
-            SetEditorStatus("Added preset " + nextIndex + ", add items to it");
+            SetEditorStatus(Localization.F("Added preset {0}, add items to it", nextIndex));
         }
 
         GUILayout.EndHorizontal();
@@ -3105,7 +3017,7 @@ internal static class CustomUiPatch
     {
         if (attacksToken is not JArray attacks)
         {
-            GUILayout.Label("Attacks is not an array", GUILayout.ExpandWidth(true));
+            GUILayout.Label(Localization.T("Attacks is not an array"), GUILayout.ExpandWidth(true));
             return;
         }
 
@@ -3118,14 +3030,14 @@ internal static class CustomUiPatch
             if (attackProp is not { Value: JObject attack }) continue;
 
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Attack " + (i + 1), GUILayout.Width(70f));
+            GUILayout.Label(Localization.F("Attack {0}", i + 1), GUILayout.Width(70f));
             var damage = attack["Damage"]?.Value<int>() ?? 0;
             var newDamage = GUILayout.TextField(damage.ToString(CultureInfo.InvariantCulture), GUILayout.Width(60f));
             if (int.TryParse(newDamage, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsedDamage) &&
                 parsedDamage != damage)
                 attack["Damage"] = parsedDamage;
             DrawPropertyInfoButton("Damage");
-            GUILayout.Label("Barricade", GUILayout.Width(70f));
+            GUILayout.Label(Localization.T("Barricade"), GUILayout.Width(95f));
             var barricade = attack["BarricadeDamage"]?.Value<int>() ?? 0;
             var newBarricade =
                 GUILayout.TextField(barricade.ToString(CultureInfo.InvariantCulture), GUILayout.Width(60f));
@@ -3145,7 +3057,7 @@ internal static class CustomUiPatch
         GUILayout.EndScrollView();
 
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Add Attack", GUILayout.Width(90f)))
+        if (GUILayout.Button(Localization.T("Add Attack"), GUILayout.Width(140f)))
             attacks.Add(new JObject
             {
                 {
@@ -3166,7 +3078,7 @@ internal static class CustomUiPatch
     {
         if (requirementsToken is not JObject requirements)
         {
-            GUILayout.Label("requirements is not an object", GUILayout.ExpandWidth(true));
+            GUILayout.Label(Localization.T("requirements is not an object"), GUILayout.ExpandWidth(true));
             return;
         }
 
@@ -3174,10 +3086,10 @@ internal static class CustomUiPatch
         foreach (var req in requirements.Properties().ToList())
         {
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Item", GUILayout.Width(40f));
+            GUILayout.Label(Localization.T("Item"), GUILayout.Width(80f));
             var newName = GUILayout.TextField(req.Name, GUILayout.Width(200f));
             DrawPropertyInfoButton("item");
-            GUILayout.Label("Amount", GUILayout.Width(50f));
+            GUILayout.Label(Localization.T("Amount"), GUILayout.Width(95f));
             var amount = req.Value.Type == JTokenType.Float ? req.Value.Value<float>() : req.Value.Value<int>();
             var newAmount = GUILayout.TextField(amount.ToString(CultureInfo.InvariantCulture), GUILayout.Width(60f));
             DrawPropertyInfoButton("amount");
@@ -3203,14 +3115,14 @@ internal static class CustomUiPatch
 
         GUILayout.BeginHorizontal();
         _subPickerNewItem = GUILayout.TextField(_subPickerNewItem, GUILayout.Width(200f));
-        if (GUILayout.Button("Add Requirement", GUILayout.Width(120f)))
+        if (GUILayout.Button(Localization.T("Add Requirement"), GUILayout.Width(180f)))
             if (!string.IsNullOrEmpty(_subPickerNewItem) && !requirements.ContainsKey(_subPickerNewItem))
             {
                 requirements[_subPickerNewItem] = 1;
                 _subPickerNewItem = "";
             }
 
-        if (GUILayout.Button("Pick", GUILayout.Width(50f))) OpenIdPicker("", "requirement");
+        if (GUILayout.Button(Localization.T("Pick"), GUILayout.Width(75f))) OpenIdPicker("", "requirement");
 
         GUILayout.EndHorizontal();
     }
@@ -3225,7 +3137,7 @@ internal static class CustomUiPatch
         ClearSubPicker();
         ClearSoundPicker();
         ClearIdPicker();
-        SetEditorStatus("Deleted selected key");
+        SetEditorStatus(Localization.T("Deleted selected key"));
     }
 
     private static void AddDataKey()
@@ -3235,7 +3147,7 @@ internal static class CustomUiPatch
         if (data == null) return;
         if (data.ContainsKey(_dataNewKey))
         {
-            SetEditorStatus("Key already exists");
+            SetEditorStatus(Localization.T("Key already exists"));
             return;
         }
 
@@ -3247,7 +3159,7 @@ internal static class CustomUiPatch
         ClearSubPicker();
         ClearSoundPicker();
         SyncPropBuffers(data[_dataSelectedKey]);
-        SetEditorStatus("Added key");
+        SetEditorStatus(Localization.T("Added key"));
     }
 
     private static void SaveDataFile()
@@ -3256,11 +3168,11 @@ internal static class CustomUiPatch
         {
             _selectedDataFile.Set(_selectedDataFile.Get());
             Plugin.SaveJsonFile(_selectedDataFile.Path(), _selectedDataFile.Get());
-            SetEditorStatus("Saved " + _selectedDataFile.Name);
+            SetEditorStatus(Localization.F("Saved {0}", _selectedDataFile.DisplayName));
         }
         catch (Exception e)
         {
-            SetEditorStatus("Error saving: " + e.Message);
+            SetEditorStatus(Localization.F("Error saving: {0}", e.Message));
         }
     }
 
@@ -3288,7 +3200,7 @@ internal static class CustomUiPatch
         DrawStatus();
 
         GUILayout.Label(
-            "Position and size per window. Drag title bars to move, drag the bottom-right corner to resize.",
+            Localization.T("Position and size per window. Drag title bars to move, drag the bottom-right corner to resize."),
             GUILayout.ExpandWidth(true));
         GUILayout.Space(4f);
 
@@ -3304,12 +3216,12 @@ internal static class CustomUiPatch
             var rect = GetWindowRect(window.Id);
 
             GUILayout.BeginHorizontal();
-            GUILayout.Label(window.Name, GUILayout.Width(140f));
+            GUILayout.Label(Localization.T(window.Name), GUILayout.Width(220f));
             buffer[0] = GUILayout.TextField(buffer[0], GUILayout.Width(42f));
             buffer[1] = GUILayout.TextField(buffer[1], GUILayout.Width(42f));
             buffer[2] = GUILayout.TextField(buffer[2], GUILayout.Width(42f));
             buffer[3] = GUILayout.TextField(buffer[3], GUILayout.Width(42f));
-            if (GUILayout.Button("Apply", GUILayout.Width(55f)))
+            if (GUILayout.Button(Localization.T("Apply"), GUILayout.Width(85f)))
             {
                 if (float.TryParse(buffer[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var x)
                     && float.TryParse(buffer[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var y)
@@ -3317,10 +3229,10 @@ internal static class CustomUiPatch
                     && float.TryParse(buffer[3], NumberStyles.Float, CultureInfo.InvariantCulture, out var h))
                     WindowRects[window.Id] = ClampWindowRect(new Rect(x, y, w, h));
                 else
-                    SetStatus("Invalid numbers for " + window.Name);
+                    SetStatus(Localization.F("Invalid numbers for {0}", Localization.T(window.Name)));
             }
 
-            if (GUILayout.Button("Reset", GUILayout.Width(55f)))
+            if (GUILayout.Button(Localization.T("Reset"), GUILayout.Width(95f)))
             {
                 WindowRects[window.Id] = DefaultRectFor(window.Id);
                 var resetBuffer = new string[4];
@@ -3336,11 +3248,11 @@ internal static class CustomUiPatch
         }
 
         GUILayout.Space(4f);
-        if (!GUILayout.Button("Reset All", GUILayout.Width(100f))) return;
+        if (!GUILayout.Button(Localization.T("Reset All"), GUILayout.Width(160f))) return;
         WindowRects.Clear();
         WindowBuffers.Clear();
         SyncWindowBuffers();
-        SetStatus("All windows reset to default");
+        SetStatus(Localization.T("All windows reset to default"));
     }
 
     private static CharacterEffects GetPlayerEffects()
@@ -3367,46 +3279,46 @@ internal static class CustomUiPatch
             if (isActive)
             {
                 GUI.color = new Color(0.6f, 1f, 0.6f);
-                GUILayout.Label("Active", GUILayout.Width(46f));
+                GUILayout.Label(Localization.T("Active"), GUILayout.Width(70f));
                 GUI.color = Color.white;
             }
             else
             {
-                GUILayout.Label("", GUILayout.Width(46f));
+                GUILayout.Label("", GUILayout.Width(70f));
             }
 
-            GUILayout.Label("Dur", GUILayout.Width(24f));
+            GUILayout.Label(Localization.T("Dur"), GUILayout.Width(44f));
             inputs.Duration = GUILayout.TextField(inputs.Duration, GUILayout.Width(50f));
-            DrawEffectInfoButton("Duration", "duration");
-            GUILayout.Label("Mod", GUILayout.Width(26f));
+            DrawEffectInfoButton(Localization.T("Duration"), "duration");
+            GUILayout.Label(Localization.T("Mod"), GUILayout.Width(44f));
             inputs.Modifier = GUILayout.TextField(inputs.Modifier, GUILayout.Width(50f));
-            DrawEffectInfoButton("Modifier", "modifier");
-            GUILayout.Label("Int", GUILayout.Width(24f));
+            DrawEffectInfoButton(Localization.T("Modifier"), "modifier");
+            GUILayout.Label(Localization.T("Int"), GUILayout.Width(44f));
             inputs.Interval = GUILayout.TextField(inputs.Interval, GUILayout.Width(50f));
-            DrawEffectInfoButton("Interval", "interval");
+            DrawEffectInfoButton(Localization.T("Interval"), "interval");
 
-            if (GUILayout.Button("Apply", GUILayout.Width(60f))) ApplyEffect(type, inputs);
+            if (GUILayout.Button(Localization.T("Apply"), GUILayout.Width(70f))) ApplyEffect(type, inputs);
 
-            if (GUILayout.Button("Remove", GUILayout.Width(70f)))
+            if (GUILayout.Button(Localization.T("Remove"), GUILayout.Width(85f)))
                 try
                 {
                     var currentEffects = GetPlayerEffects();
                     if (currentEffects) currentEffects.deleteThisTypeOfEffect(type);
-                    SetStatus("Removed " + type);
+                    SetStatus(Localization.F("Removed {0}", type));
                 }
                 catch (Exception e)
                 {
                     Plugin.Log.LogError(e);
-                    SetStatus("Error removing effect: " + e.Message);
+                    SetStatus(Localization.F("Error removing effect: {0}", e.Message));
                 }
 
             // Stored in the character effects config under the plain effect type
             var toggleEntry = GetEffectToggleEntry(type, false);
             var disabled = toggleEntry?["disable"]?.Value<bool>() ?? false;
             var reapply = toggleEntry?["reapplyOnLoss"]?.Value<bool>() ?? false;
-            var newDisabled = GUILayout.Toggle(disabled, " Disable", GUILayout.Width(86f));
+            var newDisabled = GUILayout.Toggle(disabled, Localization.T(" Disable"), GUILayout.Width(150f));
             if (newDisabled != disabled) SetEffectToggle(type, "disable", newDisabled, inputs);
-            var newReapply = GUILayout.Toggle(reapply, " Re-apply on loss", GUILayout.Width(146f));
+            var newReapply = GUILayout.Toggle(reapply, Localization.T(" Re-apply on loss"), GUILayout.Width(260f));
             if (newReapply != reapply) SetEffectToggle(type, "reapplyOnLoss", newReapply, inputs);
             GUILayout.EndHorizontal();
         }
@@ -3451,7 +3363,9 @@ internal static class CustomUiPatch
         }
 
         Plugin.SaveCharacterEffects = true;
-        SetStatus((value ? "Enabled " : "Disabled ") + key + " for " + type);
+        SetStatus(value
+            ? Localization.F("Enabled {0} for {1}", key, type)
+            : Localization.F("Disabled {0} for {1}", key, type));
     }
 
     private static void ApplyEffect(CharacterEffectType type, EffectInputs inputs)
@@ -3461,7 +3375,7 @@ internal static class CustomUiPatch
             var effects = GetPlayerEffects();
             if (!effects)
             {
-                SetStatus("Player effects not available yet");
+                SetStatus(Localization.T("Player effects not available yet"));
                 return;
             }
 
@@ -3476,12 +3390,12 @@ internal static class CustomUiPatch
                 : 0f;
             effects.deleteThisTypeOfEffect(type);
             effects.activate(type, duration, modifier, interval, 0f);
-            SetStatus("Applied " + type);
+            SetStatus(Localization.F("Applied {0}", type));
         }
         catch (Exception e)
         {
             Plugin.Log.LogError(e);
-            SetStatus("Error applying effect: " + e.Message);
+            SetStatus(Localization.F("Error applying effect: {0}", e.Message));
         }
     }
 
@@ -3490,8 +3404,9 @@ internal static class CustomUiPatch
         if (!Player.Instance) return;
         _savedCursorPos = Core.mouseWorldPosition(true);
         _hasSavedCursorPos = true;
-        SetStatus("Saved cursor position " + _savedCursorPos.x.ToString("F0", CultureInfo.InvariantCulture) + ", " +
-                  _savedCursorPos.z.ToString("F0", CultureInfo.InvariantCulture));
+        SetStatus(Localization.F("Saved cursor position {0}, {1}",
+            _savedCursorPos.x.ToString("F0", CultureInfo.InvariantCulture),
+            _savedCursorPos.z.ToString("F0", CultureInfo.InvariantCulture)));
         Plugin.Log.LogInfo("Saved cursor position " + _savedCursorPos);
     }
 
@@ -3499,10 +3414,10 @@ internal static class CustomUiPatch
     {
         try
         {
-            if (!Player.Instance) return "Player not available";
-            if (string.IsNullOrEmpty(type)) return "No item ID given";
-            if (amount <= 0) return "Amount must be at least 1";
-            if (!ItemsDatabase.Instance.hasItem(type)) return "Unknown item: " + type;
+            if (!Player.Instance) return Localization.T("Player not available");
+            if (string.IsNullOrEmpty(type)) return Localization.T("No item ID given");
+            if (amount <= 0) return Localization.T("Amount must be at least 1");
+            if (!ItemsDatabase.Instance.hasItem(type)) return Localization.F("Unknown item: {0}", type);
 
             // An unstackable item only ever fills one slot, so giving more than one has to hand it over once per item instead
             if (amount > 1 && !IsStackable(type))
@@ -3516,8 +3431,8 @@ internal static class CustomUiPatch
 
                 Plugin.Log.LogInfo($"Gave unstackable item {type} {given} times via custom UI");
                 return given == amount
-                    ? $"Gave {amount}x {type} (unstackable, {given} slots)"
-                    : $"Gave {given} of {amount}x {type}, ran out of room";
+                    ? Localization.F("Gave {0}x {1} (unstackable, {2} slots)", amount, type, given)
+                    : Localization.F("Gave {0} of {1}x {2}, ran out of room", given, amount, type);
             }
 
             Plugin.Log.LogInfo($"Giving item {type} x{amount} via custom UI");
@@ -3526,16 +3441,16 @@ internal static class CustomUiPatch
             {
                 Plugin.Log.LogWarning(
                     $"Failed to give item {type} x{amount} via custom UI: no free inventory slot and dropping it on the ground failed as well");
-                return $"No room for {amount}x {type} and it could not be dropped";
+                return Localization.F("No room for {0}x {1} and it could not be dropped", amount, type);
             }
 
             Plugin.Log.LogInfo($"Successfully gave item {type} x{amount} via custom UI");
-            return $"Gave {amount}x {type}";
+            return Localization.F("Gave {0}x {1}", amount, type);
         }
         catch (Exception e)
         {
             Plugin.Log.LogError(e);
-            return "Error: " + e.Message;
+            return Localization.F("Error: {0}", e.Message);
         }
     }
 
@@ -3558,29 +3473,29 @@ internal static class CustomUiPatch
     {
         try
         {
-            if (!Player.Instance) return "Player not available";
-            if (!Singleton<CharacterSpawner>.Instance) return "Character spawner not available";
-            if (string.IsNullOrEmpty(type)) return "No character ID given";
+            if (!Player.Instance) return Localization.T("Player not available");
+            if (!Singleton<CharacterSpawner>.Instance) return Localization.T("Character spawner not available");
+            if (string.IsNullOrEmpty(type)) return Localization.T("No character ID given");
             var prefab = Resources.Load("Prefabs/Characters/" + type) as GameObject;
-            if (!prefab) return "Unknown character: " + type;
+            if (!prefab) return Localization.F("Unknown character: {0}", type);
             if (!prefab.GetComponent<Character>())
-                return type + " has no Character component, cannot spawn it this way";
+                return Localization.F("{0} has no Character component, cannot spawn it this way", type);
 
             if (_spawnOnSavedPos)
                 return !_hasSavedCursorPos
-                    ? "No saved position yet, press the Save Cursor Position key (default Shift + F4) or Save now first"
+                    ? Localization.T("No saved position yet, press the Save Cursor Position key (default Shift + F4) or Save now first")
                     : SpawnCharacterAtPosition(type, _savedCursorPos);
 
             var character = Singleton<CharacterSpawner>.Instance.spawnCharacterAround(Player.Instance.gameObject,
                 Vector3.zero, distance, type, false);
-            if (!character) return "Could not find a free spot for " + type;
+            if (!character) return Localization.F("Could not find a free spot for {0}", type);
             Plugin.Log.LogInfo($"Spawning character {type} via custom UI");
-            return "Spawned " + type;
+            return Localization.F("Spawned {0}", type);
         }
         catch (Exception e)
         {
             Plugin.Log.LogError(e);
-            return "Error: " + e.Message;
+            return Localization.F("Error: {0}", e.Message);
         }
     }
 
@@ -3588,7 +3503,7 @@ internal static class CustomUiPatch
     {
         try
         {
-            if (!Core.withinWorldBounds(position)) return "Saved position is outside the world";
+            if (!Core.withinWorldBounds(position)) return Localization.T("Saved position is outside the world");
 
             var spawner = Singleton<CharacterSpawner>.Instance;
             var spawned = Core.AddPrefab("Characters/" + type, position, Quaternion.Euler(90f, 0f, 0f), spawner.holder,
@@ -3597,7 +3512,7 @@ internal static class CustomUiPatch
             if (!character)
             {
                 Object.Destroy(spawned);
-                return "Could not spawn " + type + " at the saved position";
+                return Localization.F("Could not spawn {0} at the saved position", type);
             }
 
             if (Player.Instance.whereAmI && Player.Instance.whereAmI.bigLocation)
@@ -3613,12 +3528,12 @@ internal static class CustomUiPatch
             }
 
             Plugin.Log.LogInfo($"Spawning character {type} at saved position via custom UI");
-            return "Spawned " + type + " at saved position";
+            return Localization.F("Spawned {0} at saved position", type);
         }
         catch (Exception e)
         {
             Plugin.Log.LogError(e);
-            return "Error: " + e.Message;
+            return Localization.F("Error: {0}", e.Message);
         }
     }
 
@@ -3651,7 +3566,7 @@ internal static class CustomUiPatch
         var inv = GetHotbarInventory();
         if (!inv)
         {
-            GUILayout.Label("Player not available yet");
+            GUILayout.Label(Localization.T("Player not available yet"));
 
             return;
         }
@@ -3667,7 +3582,7 @@ internal static class CustomUiPatch
         var inv = GetPlayerInventory();
         if (!inv)
         {
-            GUILayout.Label("Player not available yet");
+            GUILayout.Label(Localization.T("Player not available yet"));
 
             return;
         }
@@ -3683,7 +3598,7 @@ internal static class CustomUiPatch
         var inv = GetContainerInventory();
         if (!inv)
         {
-            GUILayout.Label("No container is open. Open a drawer, cabinet, corpse or trader and press F8.",
+            GUILayout.Label(Localization.T("No container is open. Open a drawer, cabinet, corpse or trader and press F8."),
                 GUILayout.ExpandWidth(true));
 
             return;
@@ -3695,14 +3610,14 @@ internal static class CustomUiPatch
     private static void DrawInventoryEditor(int windowId, Inventory inv)
     {
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Slots: " + inv.slots.Count, GUILayout.ExpandWidth(true));
-        if (GUILayout.Button("+ Slot", GUILayout.Width(60f)))
+        GUILayout.Label(Localization.F("Slots: {0}", inv.slots.Count), GUILayout.ExpandWidth(true));
+        if (GUILayout.Button(Localization.T("+ Slot"), GUILayout.Width(85f)))
         {
             inv.addSlot();
             inv.refresh();
         }
 
-        if (GUILayout.Button("- Slot", GUILayout.Width(60f)))
+        if (GUILayout.Button(Localization.T("- Slot"), GUILayout.Width(85f)))
             if (inv.slots.Count > 1)
             {
                 inv.removeSlot();
@@ -3734,7 +3649,7 @@ internal static class CustomUiPatch
         GUILayout.BeginHorizontal();
         if (selected) GUI.color = new Color(0.7f, 0.9f, 1f);
 
-        var label = hasItem ? slot.invItem.type + " x" + slot.invItem.amount : "(empty)";
+        var label = hasItem ? slot.invItem.type + " x" + slot.invItem.amount : Localization.T("(empty)");
         if (GUILayout.Button(label, GUILayout.ExpandWidth(true)))
         {
             _selectedInvWindow = windowId;
@@ -3745,7 +3660,7 @@ internal static class CustomUiPatch
 
         GUI.color = Color.white;
 
-        if (hasItem && GUILayout.Button("Clear", GUILayout.Width(55f)))
+        if (hasItem && GUILayout.Button(Localization.T("Clear"), GUILayout.Width(75f)))
         {
             slot.removeItem();
             if (_selectedInvWindow == windowId && _selectedInvSlot == index) _selectedInvSlot = -1;
@@ -3768,29 +3683,29 @@ internal static class CustomUiPatch
         var slot = inv.slots[_selectedInvSlot];
 
         GUILayout.BeginVertical("box");
-        GUILayout.Label("Edit slot " + (_selectedInvSlot + 1), GUILayout.ExpandWidth(true));
+        GUILayout.Label(Localization.F("Edit slot {0}", _selectedInvSlot + 1), GUILayout.ExpandWidth(true));
 
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Item ID", GUILayout.Width(60f));
-        _invSlotItemName = GUILayout.TextField(_invSlotItemName, GUILayout.Width(180f));
+        GUILayout.Label(Localization.T("Item ID"), GUILayout.Width(110f));
+        _invSlotItemName = GUILayout.TextField(_invSlotItemName, GUILayout.Width(170f));
         GUILayout.EndHorizontal();
 
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Amount", GUILayout.Width(60f));
+        GUILayout.Label(Localization.T("Amount"), GUILayout.Width(90f));
         _invSlotAmount = GUILayout.TextField(_invSlotAmount, GUILayout.Width(80f));
         GUILayout.EndHorizontal();
 
         GUILayout.BeginHorizontal();
-        if (GUILayout.Button("Set", GUILayout.Width(60f)))
+        if (GUILayout.Button(Localization.T("Set"), GUILayout.Width(85f)))
         {
             if (!ItemsDatabase.Instance.hasItem(_invSlotItemName))
             {
-                SetStatus("Unknown item: " + _invSlotItemName);
+                SetStatus(Localization.F("Unknown item: {0}", _invSlotItemName));
             }
             else if (!int.TryParse(_invSlotAmount, NumberStyles.Integer, CultureInfo.InvariantCulture,
                          out var amount) || amount < 1)
             {
-                SetStatus("Amount must be a positive number");
+                SetStatus(Localization.T("Amount must be a positive number"));
             }
             else
             {
@@ -3798,18 +3713,18 @@ internal static class CustomUiPatch
 
                 slot.createItem(_invSlotItemName, amount);
                 inv.refresh();
-                SetStatus("Set slot to " + _invSlotItemName + " x" + amount);
+                SetStatus(Localization.F("Set slot to {0} x{1}", _invSlotItemName, amount));
             }
         }
 
-        if (GUILayout.Button("Clear", GUILayout.Width(60f)))
+        if (GUILayout.Button(Localization.T("Clear"), GUILayout.Width(75f)))
         {
             slot.removeItem();
             inv.refresh();
-            SetStatus("Cleared slot");
+            SetStatus(Localization.T("Cleared slot"));
         }
 
-        if (GUILayout.Button("Close", GUILayout.Width(60f))) _selectedInvSlot = -1;
+        if (GUILayout.Button(Localization.T("Close"), GUILayout.Width(75f))) _selectedInvSlot = -1;
 
         GUILayout.EndHorizontal();
 
@@ -3824,7 +3739,7 @@ internal static class CustomUiPatch
 
         if (!ItemsDatabase.Instance)
         {
-            GUILayout.Label("Items database not available yet");
+            GUILayout.Label(Localization.T("Items database not available yet"));
             return;
         }
 
@@ -3833,18 +3748,19 @@ internal static class CustomUiPatch
 
         // Bottom bar mirroring the slot editor: the picked item and an amount, kept between picks
         GUILayout.BeginHorizontal("box");
-        GUILayout.Label("Item", GUILayout.Width(40f));
+        GUILayout.Label(Localization.T("Item"), GUILayout.Width(70f));
         _quickpickItem = GUILayout.TextField(_quickpickItem, GUILayout.Width(200f));
-        GUILayout.Label("Amount", GUILayout.Width(55f));
+        GUILayout.Label(Localization.T("Amount"), GUILayout.Width(90f));
         _quickpickAmount = GUILayout.TextField(_quickpickAmount, GUILayout.Width(60f));
-        if (GUILayout.Button("Set to quickpicked item", GUILayout.Width(180f))) SetQuickPickedItemToSlot();
+        if (GUILayout.Button(Localization.T("Set to quickpicked item"), GUILayout.Width(300f)))
+            SetQuickPickedItemToSlot();
 
         GUILayout.FlexibleSpace();
-        GUILayout.Label("Click an item to pick it", GUILayout.ExpandWidth(true));
+        GUILayout.Label(Localization.T("Click an item to pick it"), GUILayout.ExpandWidth(true));
         GUILayout.EndHorizontal();
 
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Search", GUILayout.Width(55f));
+        GUILayout.Label(Localization.T("Search"), GUILayout.Width(80f));
         _quickpickSearch = GUILayout.TextField(_quickpickSearch, GUILayout.Width(200f));
         GUILayout.FlexibleSpace();
         GUILayout.EndHorizontal();
@@ -3889,7 +3805,7 @@ internal static class CustomUiPatch
                 _quickpickItem = item;
                 // Also fill the slot editor field for the old Set flow
                 _invSlotItemName = item;
-                SetQuickPickStatus("Picked " + item);
+                SetQuickPickStatus(Localization.F("Picked {0}", item));
             }
 
             GUILayout.EndHorizontal();
@@ -3902,34 +3818,34 @@ internal static class CustomUiPatch
     {
         if (string.IsNullOrEmpty(_quickpickItem))
         {
-            SetQuickPickStatus("Pick an item first");
+            SetQuickPickStatus(Localization.T("Pick an item first"));
             return;
         }
 
         if (!ItemsDatabase.Instance.hasItem(_quickpickItem))
         {
-            SetQuickPickStatus("Unknown item: " + _quickpickItem);
+            SetQuickPickStatus(Localization.F("Unknown item: {0}", _quickpickItem));
             return;
         }
 
         if (!int.TryParse(_quickpickAmount, NumberStyles.Integer, CultureInfo.InvariantCulture, out var amount) ||
             amount < 1)
         {
-            SetQuickPickStatus("Amount must be a positive number");
+            SetQuickPickStatus(Localization.T("Amount must be a positive number"));
             return;
         }
 
         var inventory = GetSelectedInvSlotInventory(out var slot);
         if (!inventory || slot == null)
         {
-            SetQuickPickStatus("Select a slot in one of the inventory windows first");
+            SetQuickPickStatus(Localization.T("Select a slot in one of the inventory windows first"));
             return;
         }
 
         if (!InvItemClass.isNull(slot.invItem)) slot.removeItem();
         slot.createItem(_quickpickItem, amount);
         inventory.refresh();
-        SetQuickPickStatus("Set slot to " + _quickpickItem + " x" + amount);
+        SetQuickPickStatus(Localization.F("Set slot to {0} x{1}", _quickpickItem, amount));
     }
 
     // Resolves the slot that is selected in the inventory editor windows
@@ -3986,6 +3902,7 @@ internal static class CustomUiPatch
     {
         public readonly Func<JObject> Get = get;
         public readonly string Name = name;
+        public string DisplayName => Localization.T(Name);
 
         // Template for a new top level key, per file type
         public readonly Func<JToken> NewKeyTemplate = newKeyTemplate;

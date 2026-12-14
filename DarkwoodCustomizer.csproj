@@ -43,6 +43,7 @@
 
     <ItemGroup>
         <None Remove="DarkwoodCustomizer\manifest.json"/>
+        <None Update="localization\**\*.json" CopyToOutputDirectory="PreserveNewest"/>
     </ItemGroup>
 
     <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
@@ -59,8 +60,10 @@
     <Target Name="PostBuild" AfterTargets="PostBuildEvent">
         <ItemGroup>
             <BuildFiles Include="$(Outdir)\*"/>
+            <LocalizationFiles Include="$(ProjectDir)localization\**\*.json"/>
         </ItemGroup>
         <Copy SourceFiles="@(BuildFiles)" DestinationFolder="$(ProjectDir)$(RootNamespace)\plugins"/>
+        <Copy SourceFiles="@(LocalizationFiles)" DestinationFolder="$(ProjectDir)$(RootNamespace)\plugins\localization" SkipUnchangedFiles="true"/>
     </Target>
 
     <UsingTask TaskName="RegexReplaceTask" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll" TaskFactory="RoslynCodeTaskFactory">
@@ -106,8 +109,8 @@
     </Target>
 
     <Target Name="ZipProjectDirectory" AfterTargets="Build">
-        <Exec Command="cd $(RootNamespace)/plugins &amp;&amp; zip ../../$(RootNamespace).zip amione.DarkwoodCustomizer.dll" Condition="'$(OS)' == 'Unix'"/>
-        <Exec Command="powershell -Command &quot;Compress-Archive -Path '$(ProjectDir)$(RootNamespace)\plugins\amione.DarkwoodCustomizer.dll' -DestinationPath '$(ProjectDir)$(RootNamespace).zip' -Force&quot;" Condition="'$(OS)' == 'Windows_NT'"/>
+        <Exec Command="cd $(RootNamespace)/plugins &amp;&amp; zip -r ../../$(RootNamespace).zip amione.DarkwoodCustomizer.dll localization" Condition="'$(OS)' == 'Unix'"/>
+        <Exec Command="powershell -Command &quot;Compress-Archive -Path '$(ProjectDir)$(RootNamespace)\plugins\amione.DarkwoodCustomizer.dll', '$(ProjectDir)$(RootNamespace)\plugins\localization' -DestinationPath '$(ProjectDir)$(RootNamespace).zip' -Force&quot;" Condition="'$(OS)' == 'Windows_NT'"/>
     </Target>
 
 
@@ -116,6 +119,7 @@
         <PropertyGroup>
             <GameLocationFile>$(MSBuildProjectDirectory)/.gamelocation</GameLocationFile>
             <PluginSource>$(MSBuildProjectDirectory)/DarkwoodCustomizer/plugins/amione.DarkwoodCustomizer.dll</PluginSource>
+            <LocalizationSource>$(MSBuildProjectDirectory)/DarkwoodCustomizer/plugins/localization</LocalizationSource>
         </PropertyGroup>
 
         <!-- Read .gamelocation file if exists -->
@@ -136,7 +140,8 @@
     setlocal EnableDelayedExpansion &amp;&amp;
     set "TargetPath=$(GamePath)\BepInEx\plugins\DarkwoodCustomizer" &amp;&amp;
     if exist "!TargetPath!" rmdir /s /q "!TargetPath!" &amp;&amp;
-    xcopy /s /e /y "$(PluginSource)" "!TargetPath!"
+    xcopy /s /e /y "$(PluginSource)" "!TargetPath!" &amp;&amp;
+    xcopy /s /e /y /i "$(LocalizationSource)" "!TargetPath!\localization\"
   '/>
 
         <!-- 🐧 Linux/macOS -->
@@ -144,7 +149,8 @@
     TargetPath="$(GamePath)/BepInEx/plugins/DarkwoodCustomizer" &amp;&amp;
     rm -rf "$TargetPath" &amp;&amp;
     mkdir -p "$TargetPath" &amp;&amp;
-    cp -r "$(PluginSource)" "$TargetPath"
+    cp -r "$(PluginSource)" "$TargetPath" &amp;&amp;
+    cp -r "$(LocalizationSource)" "$TargetPath/"
   '/>
     </Target>
 </Project>

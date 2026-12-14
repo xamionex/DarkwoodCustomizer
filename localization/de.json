@@ -1,0 +1,1185 @@
+{
+    "language": "Deutsch",
+    "sections": {
+        "!Mod": "!Mod",
+        "Items": "Gegenstände",
+        "CustomItems": "Benutzerdefinierte Items",
+        "Inventories": "Inventare",
+        "Crafting": "Handwerk",
+        "Characters": "Charaktere",
+        "Effects": "Effekte",
+        "Player": "Spieler",
+        "Skills": "Fähigkeiten",
+        "Skills - Tier 1 - Positive": "Fähigkeiten - Stufe 1 - Positiv",
+        "Skills - Tier 2 - Positive": "Fähigkeiten - Stufe 2 - Positiv",
+        "Skills - Tier 3 - Positive": "Fähigkeiten - Stufe 3 - Positiv",
+        "Skills - Tier 4 - Positive": "Fähigkeiten - Stufe 4 - Positiv",
+        "Skills - Tier 1 - Negative": "Fähigkeiten - Stufe 1 - Negativ",
+        "Skills - Tier 2 - Negative": "Fähigkeiten - Stufe 2 - Negativ",
+        "Skills - Tier 3 - Negative": "Fähigkeiten - Stufe 3 - Negativ",
+        "Time": "Zeit",
+        "Generator": "Generator",
+        "Camera": "Kamera",
+        "Cheats": "Cheats",
+        "UI": "Benutzeroberfläche",
+        "Enemies": "Feinde",
+        "Hotkeys": "Tastenkürzel",
+        "RandomInventories": "Zufällige Inventare",
+        "Loot": "Beute",
+        "Defenses": "Verteidigungen"
+    },
+    "config": {
+        "!Mod": {
+            "Thank you": {
+                "name": "Vielen Dank",
+                "description": "Vielen Dank, dass Sie meinen Mod heruntergeladen haben. Jede Konfiguration wird in der Beschreibung darüber erklärt.\nWenn über einer Konfiguration keine Kommentare stehen, handelt es sich wahrscheinlich um eine alte Konfiguration aus einer früheren Version.\nDarüber hinaus finden Sie auf Github das Wiki mit Hilfe zur Verwendung der benutzerdefinierten x-Funktionen (JSON)."
+            },
+            "Version": {
+                "name": "Version",
+                "description": "Die Version der Mods ist für Sie nur lesbar"
+            },
+            "Language": {
+                "name": "Sprache",
+                "description": "Welche Sprache die Mod-Oberfläche und die Konfigurationsbeschreibungen verwenden. Die erste Option erkennt die Sprache aus dem Spiel."
+            },
+            "Enable Debug Logs": {
+                "name": "Aktivieren Sie Debug-Protokolle",
+                "description": "Gibt an, ob Debug-Meldungen protokolliert werden sollen, einschließlich Spielerinformationen zum aktuellen Zeitpunkt beim Laden/Ändern."
+            },
+            "Enable Json Reload Messages": {
+                "name": "Aktivieren Sie Json-Neuladenachrichten",
+                "description": "Ob Debugmeldungen protokolliert werden sollen, wenn eine JSON-Datei neu geladen wird"
+            },
+            "Enable Debug Logs for Items": {
+                "name": "Aktivieren Sie Debug-Protokolle für Elemente",
+                "description": "Ob jedes Element protokolliert werden soll. Wird nur aufgerufen, wenn das Spiel das bestimmte Element lädt\nVom Spiel geladene Gegenstände werden unter ItemLog.log gespeichert und alle Gegenstände, die der Mod ändert, werden auch im Protokoll bepinex protokolliert"
+            },
+            "Enable Debug Logs for Characters": {
+                "name": "Aktivieren Sie Debug-Protokolle für Charaktere",
+                "description": "Ob jeder Charakter protokolliert werden soll. Wird aufgerufen, wenn das Spiel den spezifischen Charakter lädt\nRS=Laufgeschwindigkeit, WS=Gehgeschwindigkeit\nLesen Sie die erweiterte Dokumentation in der Zeichenkonfiguration"
+            },
+            "Enable Debug Logs for Workbench": {
+                "name": "Aktivieren Sie Debug-Protokolle für Workbench",
+                "description": "Ob jedes Mal protokolliert werden soll, wenn ein benutzerdefiniertes Rezept zur Workbench hinzugefügt wird"
+            },
+            "Always Show Key Pickers": {
+                "name": "Key Picker immer anzeigen",
+                "description": "Debug: Hält die verfügbaren Schlüsselauswahlen des Editors für benutzerdefinierte Daten sichtbar, auch wenn dem ausgewählten Eintrag nichts mehr hinzugefügt werden kann"
+            }
+        },
+        "Items": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods. Dieser Abschnitt erfordert das erneute Laden von Speichern"
+            },
+            "Enable Global Stack Size": {
+                "name": "Aktivieren Sie die globale Stapelgröße",
+                "description": "Ob eine globale Stapelgröße für alle Elemente verwendet werden soll."
+            },
+            "Global Stack Resize": {
+                "name": "Globale Stapelgröße ändern",
+                "description": "Zahl, auf die alle Artikelstapelgrößen eingestellt werden sollen."
+            },
+            "Enable Global Max Durability": {
+                "name": "Aktivieren Sie Global Max Durability",
+                "description": "Legt fest, ob für alle Artikel eine globale maximale Haltbarkeit verwendet werden soll."
+            },
+            "Global Max Durability": {
+                "name": "Globale maximale Haltbarkeit",
+                "description": "Zahl für die maximale Haltbarkeit aller Artikel, auf die festgelegt werden soll."
+            },
+            "Load Mod Defaults First": {
+                "name": "Laden Sie zuerst die Mod-Standardeinstellungen",
+                "description": "Ob Sie zuerst die Mod-Standardeinstellungen und dann die Zolleinstellungen laden möchten oder nicht\nMachen Sie sich keine Sorgen über Duplikate, diese werden überschrieben"
+            }
+        },
+        "CustomItems": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Ob die benutzerdefinierten Gegenstände von Customs/CustomItems.json auf das Spiel angewendet werden\nDeaktivieren Sie dies, um die spieleigenen Gegenstandswerte beizubehalten. Der Rest des Abschnitts „Gegenstände“ funktioniert weiterhin"
+            },
+            "Note": {
+                "name": "Hinweis",
+                "description": "Gegenstände werden in Customs/CustomItems.json geschrieben, während das Spiel sie lädt. Der In-Game-Editor ist das Fenster „Benutzerdefinierte Gegenstände“.\n„Load Mod Defaults First“ entscheidet, ob die eigenen Standardeinstellungen des Mods in ModDefaults/CustomItems.json vor Ihrer Datei angewendet werden"
+            }
+        },
+        "Inventories": {
+            "Remove Excess Slots": {
+                "name": "Entfernen Sie überschüssige Slots",
+                "description": "Ob Slots, die außerhalb des von Ihnen festgelegten Inventars liegen, entfernt werden sollen oder nicht. Zum Beispiel haben Sie Ihr Inventar auf 9x9 (81 Slots) eingestellt, aber ein vorheriger Mod hat etwas Größeres gemacht und Sie haben etwa 128 Slots zusätzlich. Wenn Sie diese Option aktivieren, werden diese überschüssigen Slots entfernt und auf 9x9 (81) reduziert."
+            },
+            "Enable Workbench Modification": {
+                "name": "Aktivieren Sie die Workbench-Änderung",
+                "description": "Ermöglicht Workbench-Änderung. Mit der Crafting-Modifikation aktivieren, um Platz für die neue Werkbank zu schaffen"
+            },
+            "Storage X Offset": {
+                "name": "Speicher-X-Offset",
+                "description": "Pixelversatz auf der X-Achse (links negativ/rechts positiv) für den Workbench-Speicher"
+            },
+            "Storage Z Offset": {
+                "name": "Speicher-Z-Versatz",
+                "description": "Pixelversatz auf der Z-Achse (nach oben positiv/nach unten negativ) für den Workbench-Speicher"
+            },
+            "Workbench Right Slots": {
+                "name": "Rechte Werkbankschlitze",
+                "description": "Nummer, die die Steckplätze in der Werkbank rechts bestimmt"
+            },
+            "Workbench Down Slots": {
+                "name": "Werkbank-Down-Slots",
+                "description": "Zahl, die die Steckplätze in der Werkbank nach unten bestimmt"
+            },
+            "Enable Inventory Modification": {
+                "name": "Aktivieren Sie die Bestandsänderung",
+                "description": "Aktivieren Sie die Bestandsänderung"
+            },
+            "Inventory Right Slots": {
+                "name": "Richtige Inventar-Slots",
+                "description": "Nummer, die rechts die Plätze im Inventar bestimmt"
+            },
+            "Inventory Down Slots": {
+                "name": "Inventarabbau-Slots",
+                "description": "Zahl, die die Plätze im Inventar nach unten bestimmt"
+            },
+            "Enable Hotbar Modification": {
+                "name": "Aktivieren Sie die Hotbar-Änderung",
+                "description": "Aktivieren Sie die Hotbar-Änderung\nErfordert ein erneutes Laden des Speicherstands, damit er wirksam wird (Zurück zum Menü > Speicher laden)"
+            },
+            "Hotbar Right Slots": {
+                "name": "Hotbar-Slots rechts",
+                "description": "Nummer, die die Slots in der Hotbar rechts bestimmt.\nErfordert ein erneutes Laden des Speicherstands, damit er wirksam wird (Zurück zum Menü > Speicher laden)"
+            },
+            "Hotbar Down Slots": {
+                "name": "Hotbar Down-Slots",
+                "description": "Nummer, die die Slots in der Hotbar nach unten bestimmt.\nErfordert ein erneutes Laden des Speicherstands, damit er wirksam wird (Zurück zum Menü > Speicher laden)"
+            },
+            "Enable Trader Modification": {
+                "name": "Aktivieren Sie die Händleränderung",
+                "description": "Aktivieren Sie die Händleränderung"
+            },
+            "Trader Right Slots": {
+                "name": "Trader Right-Slots",
+                "description": "Nummer, die die Slots in Traders auf der rechten Seite bestimmt."
+            },
+            "Trader Down Slots": {
+                "name": "Trader-Down-Slots",
+                "description": "Zahl, die die Slots in Traders nach unten bestimmt."
+            },
+            "TraderInventory Window X Offset": {
+                "name": "TraderInventory-Fenster X-Offset",
+                "description": "Pixelversatz auf der X-Achse (links negativ/rechts positiv) für das Händlerinventurfenster"
+            },
+            "TraderInventory Window Z Offset": {
+                "name": "Z-Versatz des TraderInventory-Fensters",
+                "description": "Pixelversatz auf der Z-Achse (nach oben positiv/nach unten negativ) für das Händlerinventurfenster"
+            },
+            "TraderSell Window X Offset": {
+                "name": "TraderSell-Fenster-X-Offset",
+                "description": "Pixelversatz auf der X-Achse (links negativ/rechts positiv) für das Verkaufsfenster"
+            },
+            "TraderSell Window Z Offset": {
+                "name": "TraderSell-Fenster-Z-Versatz",
+                "description": "Pixelversatz auf der Z-Achse (nach oben positiv/nach unten negativ) für das Verkaufsfenster"
+            },
+            "TraderBuy Window X Offset": {
+                "name": "TraderBuy-Fenster X-Versatz",
+                "description": "Pixelversatz auf der X-Achse (links negativ/rechts positiv) für das Kauffenster"
+            },
+            "TraderBuy Window Z Offset": {
+                "name": "TraderBuy Fenster-Z-Versatz",
+                "description": "Pixelversatz auf der Z-Achse (nach oben positiv/nach unten negativ) für das Kauffenster"
+            },
+            "TraderClose Button X Offset": {
+                "name": "TraderClose-Schaltfläche X-Versatz",
+                "description": "Pixelversatz auf der X-Achse (links negativ/rechts positiv) für die Schaltfläche „Schließen“."
+            },
+            "TraderClose Button Z Offset": {
+                "name": "TraderClose-Button Z-Offset",
+                "description": "Pixelversatz auf der Z-Achse (nach oben positiv/nach unten negativ) für die Schaltfläche „Schließen“."
+            },
+            "Enable Crafting Modification": {
+                "name": "Aktivieren Sie die Herstellungsmodifikation",
+                "description": "Aktivieren Sie die Herstellungsmodifikation"
+            },
+            "Crafting Window X Offset": {
+                "name": "Herstellungsfenster X-Versatz",
+                "description": "Pixelversatz auf der X-Achse (links negativ/rechts positiv) für das Workbench-Crafting-Fenster"
+            },
+            "Crafting Window Z Offset": {
+                "name": "Z-Versatz des Herstellungsfensters",
+                "description": "Pixelversatz auf der Z-Achse (nach oben positiv/nach unten negativ) für das Workbench-Crafting-Fenster"
+            },
+            "Crafting Window Right Slots": {
+                "name": "Rechte Fensterschlitze herstellen",
+                "description": "Nummer, die die Slots im Handwerksfenster rechts bestimmt."
+            },
+            "Crafting Window Down Slots": {
+                "name": "Fensterschlitze herstellen",
+                "description": "Zahl, die die Slots im Crafting-Fenster nach unten bestimmt."
+            }
+        },
+        "Crafting": {
+            "Enable Free Crafting": {
+                "name": "Aktivieren Sie das kostenlose Basteln",
+                "description": "Alle Herstellungsrezepte kosten bei Aktivierung nichts."
+            },
+            "Enable Crafting Recipes Modification": {
+                "name": "Aktivieren Sie die Änderung von Handwerksrezepten",
+                "description": "Aktivieren Sie die Herstellungsmodifikation"
+            },
+            "Load Mod Defaults First": {
+                "name": "Laden Sie zuerst die Mod-Standardeinstellungen",
+                "description": "Ob Sie zuerst die Mod-Standardeinstellungen und dann die Zolleinstellungen laden möchten oder nicht\nMachen Sie sich keine Sorgen über Duplikate, diese werden überschrieben"
+            },
+            "Try to load unused items": {
+                "name": "Versuchen Sie, unbenutzte Artikel zu laden",
+                "description": "Versuchen Sie trotzdem, unbenutzte Artikel zu laden\nWARNUNG: Dies führt höchstwahrscheinlich zum Bruch Ihrer Werkbank. Die Verwendung erfolgt auf eigene Gefahr"
+            },
+            "Note1": {
+                "name": "Hinweis1",
+                "description": "Dieser Abschnitt ist für benutzerdefinierte Rezepte zuständig. Wenn Sie sich in Kapitel 2 befinden, denken Sie daran, dass einige Rezepte möglicherweise beim zweiten Öffnen geladen werden. Dies liegt an der Art und Weise, wie das Spiel Gegenstände lädt"
+            },
+            "Note2": {
+                "name": "Hinweis2",
+                "description": "givesamount funktioniert nur für einige Elemente, ich bin mir nicht sicher, was dies bedingt."
+            }
+        },
+        "Characters": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods. Sie können die Zeichen in Customs/CustomCharacters.json bearbeiten."
+            },
+            "Note": {
+                "name": "Hinweis",
+                "description": "Starten Sie einmal einen Speichervorgang, um die Konfiguration zu generieren\nFügen Sie nicht mehr Angriffe hinzu, als standardmäßig hinzugefügt wurden. Dadurch wird die Schadensänderung abgebrochen, da es zu einem Indexierungsfehler kommt\nBarricadeDamage kann nicht geladen werden, wenn der Wert 0 ist\nWenn ein Charakter einen Barrikadenschaden hat, mein Plugin ihn aber nicht lesen kann, wird ihm 0 zugewiesen\nWenn also beim Barrikadenschaden etwas schief geht, wird dadurch sichergestellt, dass so etwas wie ein Hund immer noch in der Lage ist, Barrikaden Schaden zuzufügen"
+            }
+        },
+        "Effects": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Abschnitt aktivieren"
+            },
+            "Note": {
+                "name": "Hinweis",
+                "description": "Effekte werden in Ihrer benutzerdefinierten Konfiguration gespeichert, sobald Sie sie erhalten"
+            },
+            "Effect Type": {
+                "name": "Effekttyp",
+                "description": "Effekttyp, der mit den Schaltflächen unten angewendet oder entfernt werden soll. Jeder CharacterEffectType Enum-Name funktioniert, z.B. speed, strength, nightVision, poison, bleeding, invulnerability"
+            },
+            "Effect Duration": {
+                "name": "Effektdauer",
+                "description": "Dauer des Effekts in Sekunden, 0 bedeutet dauerhaft"
+            },
+            "Effect Modifier": {
+                "name": "Effektmodifikator",
+                "description": "Modifikator des Effekts. Was er bewirkt, hängt vom Effekttyp ab, z. B. Geschwindigkeit 2 bedeutet doppelte Geschwindigkeit"
+            },
+            "Effect Interval": {
+                "name": "Wirkungsintervall",
+                "description": "Intervall des Effekts in Sekunden, das von Effekten wie Gift und Blutung verwendet wird"
+            },
+            "Apply Effect": {
+                "name": "Effekt anwenden",
+                "description": "Auf true setzen, um den oben angegebenen Effekt auf den Player anzuwenden, wird nach der Anwendung wieder auf false zurückgesetzt"
+            },
+            "Remove Effect": {
+                "name": "Effekt entfernen",
+                "description": "Auf true setzen, um den oben angegebenen Effekttyp vom Player zu entfernen, wird nach dem Entfernen wieder auf false zurückgesetzt"
+            },
+            "Remove All Effects": {
+                "name": "Alle Effekte entfernen",
+                "description": "Auf true setzen, um alle Effekte vom Player zu entfernen, wird nach dem Entfernen wieder auf false zurückgesetzt"
+            }
+        },
+        "Player": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods. Dieser Abschnitt erfordert keinen Neustart"
+            },
+            "Player FoV": {
+                "name": "Sichtfeld des Spielers",
+                "description": "Legen Sie das FoV Ihrer Spieler fest (370 empfohlen, stellen Sie es auf 720 ein, wenn Sie immer alles sehen möchten)"
+            },
+            "Player FoV at Night Only": {
+                "name": "Spieler-Sichtfeld nur nachts",
+                "description": "Wenn diese Option aktiviert ist, wird das oben genannte Player FoV nur nachts angewendet\nDas Standard-FoV des Spiels wird tagsüber verwendet, sodass Sie bei Tageslicht normale Sicht haben und das weite FoV nur im Dunkeln"
+            },
+            "Player Sight Distance": {
+                "name": "Sichtweite des Spielers",
+                "description": "Stellen Sie die Sicht der Spieler ein, betrifft nur die normale Sicht"
+            },
+            "Player Eagle Eye Distance": {
+                "name": "Spieler-Eagle-Eye-Distanz",
+                "description": "Stellen Sie die Sicht der Spieler ein, wirkt sich nur auf die Weitsicht aus"
+            },
+            "Cant Get Interrupted": {
+                "name": "Kann nicht unterbrochen werden",
+                "description": "Wenn die Einstellung auf true eingestellt ist, können Sie nicht betäubt werden, die Farbe Ihres Cursors wird zurückgesetzt, aber denken Sie daran, dass Sie immer noch aufgeladen sind, es wird nur nicht angezeigt"
+            },
+            "Max Stamina": {
+                "name": "Maximale Ausdauer",
+                "description": "Stellen Sie Ihre maximale Ausdauer ein"
+            },
+            "Stamina Drain Value": {
+                "name": "Ausdauerentzugswert",
+                "description": "Menge an Ausdauer, die beim Laufen pro Tick entzogen wird. Menge an Ausdauer, die Sie beim Laufen verlieren. Wenn Sie diesen Wert erhöhen, wird Ihre Ausdauer pro Tick stärker verbraucht, wenn Sie ihn senken, wird Ihre Ausdauer pro Tick weniger verbraucht."
+            },
+            "Stamina Regen Value": {
+                "name": "Wert der Ausdauerregeneration",
+                "description": "Menge der pro Tick regenerierten Ausdauer. Die Menge an Ausdauer, die Sie jedes Mal gewinnen, wenn sich Ihre Ausdauer regeneriert. Wenn Sie diesen Wert erhöhen, regeneriert sich Ihre Ausdauer pro Tick stärker, wenn Sie ihn senken, regeneriert sich Ihre Ausdauer weniger pro Tick."
+            },
+            "Infinite Stamina": {
+                "name": "Unendliche Ausdauer",
+                "description": "Bei jedem Update wird Ihre Ausdauer maximiert"
+            },
+            "Infinite Stamina Effect": {
+                "name": "Unendlicher Ausdauereffekt",
+                "description": "Ob der unendliche Ausdauereffekt gezeichnet werden soll"
+            },
+            "Max Health": {
+                "name": "Maximale Gesundheit",
+                "description": "Legen Sie Ihre maximale Gesundheit fest"
+            },
+            "Health Regen Interval": {
+                "name": "Gesundheitsregenerationsintervall",
+                "description": "Intervall in Sekunden zwischen Ticks zur Gesundheitsregeneration"
+            },
+            "Health Regen Value": {
+                "name": "Wert der Gesundheitsregeneration",
+                "description": "Menge an Gesundheit, die pro Tick regeneriert wird"
+            },
+            "Health Regen Modifier": {
+                "name": "Modifikator für Gesundheitsregeneration",
+                "description": "Multiplikator für den Gesundheitsregenerationswert"
+            },
+            "Enable Godmode": {
+                "name": "Aktivieren Sie den Gottmodus",
+                "description": "Macht Sie unverwundbar und maximiert bei jedem Update Ihre Gesundheit"
+            },
+            "Enable Noclip": {
+                "name": "Noclip aktivieren",
+                "description": "Lässt Sie durch Wände gehen"
+            },
+            "Invisible": {
+                "name": "Unsichtbar",
+                "description": "Macht dich für Kreaturen unsichtbar. Sie hören auf, dich anzugreifen und ignorieren dich. Umschaltbar mit dem Hotkey im Abschnitt „Hotkeys“."
+            },
+            "Can see behind walls": {
+                "name": "Kann hinter Mauern sehen",
+                "description": "Ihre Sicht wird nicht mehr durch Wände blockiert, Sie können Kreaturen und Objekte dahinter sehen"
+            },
+            "Walk Speed": {
+                "name": "Gehgeschwindigkeit",
+                "description": "Stellen Sie Ihre Gehgeschwindigkeit ein"
+            },
+            "Run Speed": {
+                "name": "Laufgeschwindigkeit",
+                "description": "Stellen Sie Ihre Laufgeschwindigkeit ein"
+            },
+            "Run Speed Modifier": {
+                "name": "Laufgeschwindigkeitsmodifikator",
+                "description": "Multipliziert Ihre Laufgeschwindigkeit mit diesem Wert"
+            }
+        },
+        "Skills": {
+            "Enable modification of skills": {
+                "name": "Ermöglichen Sie die Änderung von Fähigkeiten",
+                "description": "Aktiviert diesen Abschnitt des Mods"
+            },
+            "README": {
+                "name": "README",
+                "description": "Dieser Abschnitt ist für Fertigkeiten zuständig. Wenn Sie die oben genannten aktivieren, deaktivieren Sie auch alle Fertigkeiten im Spiel. Sie müssen die gewünschten Fertigkeiten aktivieren"
+            }
+        },
+        "Skills - Tier 1 - Positive": {
+            "Enable Eagle Eye": {
+                "name": "Aktivieren Sie Eagle Eye",
+                "description": "Aktiviert die Fähigkeit, die Sie weiter sehen lässt"
+            },
+            "Enable Moth": {
+                "name": "Aktivieren Sie Motte",
+                "description": "Aktiviert die Fertigkeit, mit der Sie heilen können, indem Sie neben elektrischem Licht stehen"
+            },
+            "Enable Navigator": {
+                "name": "Navigator aktivieren",
+                "description": "Aktiviert die Fähigkeit, mit der Sie Ihren aktuellen Standort auf der Karte erfahren können"
+            },
+            "Enable Mushroom Healing": {
+                "name": "Aktivieren Sie die Pilzheilung",
+                "description": "Aktiviert die Fertigkeit, mit der Sie durch den Verzehr von Pilzen heilen können"
+            }
+        },
+        "Skills - Tier 2 - Positive": {
+            "Enable Acid Blood": {
+                "name": "Aktivieren Sie Säureblut",
+                "description": "Aktiviert die Fertigkeit, die dafür sorgt, dass Ihr Blut Feinden Schaden zufügt"
+            },
+            "Enable Third Eye": {
+                "name": "Aktivieren Sie das Dritte Auge",
+                "description": "Aktiviert die Fähigkeit, mit der Sie etwa eine Minute lang alles um sich herum sehen können"
+            },
+            "Enable Runner": {
+                "name": "Läufer aktivieren",
+                "description": "Aktiviert die Fähigkeit, mit der Sie für kurze Zeit laufen können, ohne Ihre Ausdauer zu verlieren"
+            }
+        },
+        "Skills - Tier 3 - Positive": {
+            "Enable Careful Step": {
+                "name": "Aktivieren Sie „Vorsichtiger Schritt“.",
+                "description": "Aktiviert die Fähigkeit, die verhindert, dass Sie einmal am Tag Fallen auslösen"
+            },
+            "Enable Appetite": {
+                "name": "Aktivieren Sie Appetit",
+                "description": "Aktiviert die Fertigkeit, mit der Sie durch den Verzehr von Holz Ihre Gesundheit wiederherstellen können"
+            },
+            "Enable Scream": {
+                "name": "Aktivieren Sie Scream",
+                "description": "Aktiviert die Fertigkeit, mit der Sie einmal am Tag Feinde in der Nähe verscheuchen können"
+            }
+        },
+        "Skills - Tier 4 - Positive": {
+            "Enable Adrenaline": {
+                "name": "Aktivieren Sie Adrenalin",
+                "description": "Aktiviert die Fertigkeit, mit der Sie doppelten Nahkampfschaden verursachen, wenn Sie dem Tod nahe sind"
+            },
+            "Enable Vitality": {
+                "name": "Aktivieren Sie Vitalität",
+                "description": "Aktiviert die Fähigkeit, die Ihre Vitalität steigert"
+            },
+            "Enable Chameleon": {
+                "name": "Chameleon aktivieren",
+                "description": "Aktiviert die Fertigkeit, mit der Sie für Feinde unsichtbar werden, wenn Sie still stehen"
+            }
+        },
+        "Skills - Tier 1 - Negative": {
+            "Enable Shadows": {
+                "name": "Aktivieren Sie Schatten",
+                "description": "Aktiviert die negative Eigenschaft: Der nächtliche Aufenthalt in dunklen Bereichen kann gefährlich sein"
+            }
+        },
+        "Skills - Tier 2 - Negative": {
+            "Enable Poison Vulnerability": {
+                "name": "Aktivieren Sie die Poison-Sicherheitslücke",
+                "description": "Aktiviert die negative Eigenschaft: Erhöhte Anfälligkeit für Gift"
+            },
+            "Enable Fearful": {
+                "name": "Aktivieren Sie „Ängstlich“.",
+                "description": "Aktiviert die negative Eigenschaft: Die Sicht wird schlechter, wenn man Schaden erleidet"
+            },
+            "Enable Weak Lungs": {
+                "name": "Aktivieren Sie schwache Lungen",
+                "description": "Ermöglicht die negative Eigenschaft: Längere Erholung nach Erschöpfung"
+            },
+            "Enable Weakness": {
+                "name": "Schwäche aktivieren",
+                "description": "Aktiviert die negative Eigenschaft: Verursache weniger Schaden, wenn die Ausdauer niedrig ist"
+            }
+        },
+        "Skills - Tier 3 - Negative": {
+            "Enable Weak Regeneration": {
+                "name": "Aktivieren Sie die schwache Regeneration",
+                "description": "Aktiviert die negative Eigenschaft: Heilgegenstände sind weniger effektiv"
+            },
+            "Enable Shaky Hands": {
+                "name": "Aktivieren Sie Shaky Hands",
+                "description": "Aktiviert die negative Eigenschaft: Verminderte Genauigkeit"
+            }
+        },
+        "Time": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods. Dieser Abschnitt erfordert keinen Neustart"
+            },
+            "Daytime Flow": {
+                "name": "Tagesfluss",
+                "description": "Legen Sie das Tageszeitintervall in Sekunden fest, also wie viele Sekunden gewartet werden soll, bevor die Uhrzeit aktualisiert wird.\nBei niedrigeren Werten vergeht die Zeit schneller, bei höheren Werten verlangsamt sich die Zeit.\nSeien Sie vorsichtig: Bei sehr hohen Werten wird die Aktualisierung dieser Option sehr langsam, bei höheren Werten verlangsamt sich die Aktualisierung."
+            },
+            "Nighttime Flow": {
+                "name": "Nachtfluss",
+                "description": "Legen Sie das Nachtzeitintervall in Sekunden fest, also wie viele Sekunden gewartet werden soll, bevor die Uhrzeit aktualisiert wird.\nBei niedrigeren Werten vergeht die Zeit schneller, bei höheren Werten verlangsamt sich die Zeit.\nSeien Sie vorsichtig: Bei sehr hohen Werten wird diese Option sehr langsam aktualisiert, bei höheren Werten wird die Zeitaktualisierung langsamer, einschließlich der Berechnung des Beginns der Nacht."
+            },
+            "Set Time": {
+                "name": "Zeit einstellen",
+                "description": "Aktivieren Sie dies, um die Konfiguration für die Tageszeit unten zu verwenden"
+            },
+            "Set Current Time": {
+                "name": "Stellen Sie die aktuelle Uhrzeit ein",
+                "description": "(1) ist der Tag (8:01), (900) ist (18:00), (1440) ist das Ende der Nacht (stellen Sie ihn auf 1439 ein und deaktivieren Sie dann die eingestellte Zeit)."
+            },
+            "Stop Time": {
+                "name": "Stoppen Sie die Zeit",
+                "description": "Lässt die Zeit nicht länger werden"
+            },
+            "Reset Well": {
+                "name": "Gut zurücksetzen",
+                "description": "Ob ständig gut zurückgesetzt werden soll oder nicht"
+            }
+        },
+        "Generator": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods. Dieser Abschnitt erfordert keinen Neustart"
+            },
+            "Generator Modifier": {
+                "name": "Generatormodifikator",
+                "description": "2x ist doppelt so schnell, 1x ist so schnell wie normal, 0,5x ist halb so schnell"
+            },
+            "Generator Infinite Fuel": {
+                "name": "Generator Unendlicher Kraftstoff",
+                "description": "Aktivieren Sie diese Option, damit der Generator über unbegrenzten Kraftstoff verfügt"
+            }
+        },
+        "Camera": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods. Dieser Abschnitt erfordert keinen Neustart"
+            },
+            "Camera Zoom Factor": {
+                "name": "Zoomfaktor der Kamera",
+                "description": "Ändert den Zoomfaktor der Kamera, bei niedrigeren Werten wird herausgezoomt, bei höheren Werten wird hineingezoomt"
+            },
+            "Disable Post FX": {
+                "name": "Deaktivieren Sie Post FX",
+                "description": "Deaktiviert Postprocess FX für die Kamera"
+            },
+            "Disable Vignette": {
+                "name": "Vignette deaktivieren",
+                "description": "Deaktiviert die Vignette um Ihr Sichtfeld"
+            }
+        },
+        "Cheats": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods. Dieser Abschnitt erfordert keinen Neustart"
+            },
+            "Give Item with Name": {
+                "name": "Geben Sie dem Artikel einen Namen",
+                "description": "Gibt diese Element-ID an, wenn der unten stehende Schalter aktiviert wird"
+            },
+            "Give Item Amount": {
+                "name": "Geben Sie den Artikelbetrag an",
+                "description": "Gibt den oben genannten Artikel mit dieser angegebenen Menge zurück"
+            },
+            "Give Item Button": {
+                "name": "Schaltfläche „Artikel geben“.",
+                "description": ""
+            },
+            "Spawn Character with Name": {
+                "name": "Spawn-Charakter mit Namen",
+                "description": "Spawnt diesen Charaktertyp (Feind) um den Spieler herum, wenn der untenstehende Schalter aktiviert wird"
+            },
+            "Spawn Character": {
+                "name": "Spawn-Charakter",
+                "description": "Auf true setzen, um den oben angegebenen Charakter zu spawnen, wird nach dem Spawnen wieder auf false zurückgesetzt"
+            }
+        },
+        "UI": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods. Dieser Abschnitt erfordert keinen Neustart"
+            },
+            "Disable UI/HUD": {
+                "name": "Deaktivieren Sie die Benutzeroberfläche/HUD",
+                "description": "Deaktiviert alle HUD/UI"
+            },
+            "Disable Healthbar": {
+                "name": "Deaktivieren Sie die Gesundheitsleiste",
+                "description": "Deaktiviert die Gesundheitsleiste für das Eintauchen"
+            },
+            "Disable Lives": {
+                "name": "Leben deaktivieren",
+                "description": "Deaktiviert die Leben zum Eintauchen"
+            },
+            "Disable Staminabar": {
+                "name": "Deaktivieren Sie die Ausdauerleiste",
+                "description": "Deaktiviert die Ausdauerleiste für das Eintauchen"
+            },
+            "Disable Skillbar (current effects)": {
+                "name": "Skillbar deaktivieren (aktuelle Effekte)",
+                "description": "Deaktiviert die Fertigkeitsleiste (aktuelle Effekte) für das Eintauchen"
+            }
+        },
+        "Enemies": {
+            "Disable Night Floor Gore (Requires Save Reload)": {
+                "name": "Deaktivieren Sie Night Floor Gore (erfordert Speichern erneut laden)",
+                "description": "Deaktiviert das Bodenblut, das nachts erscheint und Sie tötet, wenn Sie sich nicht in einem Unterschlupf befinden. Erfordert Speichern und erneutes Laden"
+            },
+            "Creature Spawn Chance During Nighttime": {
+                "name": "Chance auf das Spawnen von Kreaturen während der Nacht",
+                "description": "Multiplikator dafür, wie oft der Spawner der Nachtkreatur tickt. 2 Ticks doppelt so oft, 0,5 halb so oft. 1 ist die Standardeinstellung"
+            },
+            "Creature Spawn Chance During Daytime": {
+                "name": "Chance auf das Spawnen von Kreaturen tagsüber",
+                "description": "Multiplikator für die Wahrscheinlichkeit, dass eine Kreatur am Tag erscheint. Bei 2 ist die Wahrscheinlichkeit, dass ein Spawnpunkt jeden Tag erscheint, doppelt so hoch, bei 0,5 halb so wahrscheinlich. 1 ist die Standardeinstellung"
+            },
+            "Creature Enemy Multiplier During Nighttime": {
+                "name": "Kreaturen-Feind-Multiplikator während der Nacht",
+                "description": "Vervielfacht die Anzahl der Feinde in jedem Nachtszenario. 2 verdoppelt die Anzahl der Feinde, die nachts spawnen können, 0,5 halbiert sie. 1 ist die Standardeinstellung"
+            },
+            "Creature Enemy Multiplier During Daytime": {
+                "name": "Kreaturen-Feind-Multiplikator tagsüber",
+                "description": "Vervielfacht die Anzahl der Kreaturen, die jeden Tag im Biom erscheinen. 2 verdoppelt die Tageskreaturen, 0,5 halbiert sie. 1 ist die Standardeinstellung"
+            },
+            "Creatures always know where player is": {
+                "name": "Kreaturen wissen immer, wo sich der Spieler befindet",
+                "description": "Wenn diese Option aktiviert ist, weiß jede Kreatur immer genau, wo sich der Spieler befindet, und jagt ihn unermüdlich, sogar durch Wände hindurch"
+            }
+        },
+        "Hotkeys": {
+            "Toggle Godmode": {
+                "name": "Gottmodus umschalten",
+                "description": ""
+            },
+            "Toggle Noclip": {
+                "name": "Noclip umschalten",
+                "description": ""
+            },
+            "Toggle Infinite Stamina": {
+                "name": "Schalten Sie „Unendliche Ausdauer“ um",
+                "description": ""
+            },
+            "Toggle Time Stop": {
+                "name": "Zeitstopp umschalten",
+                "description": ""
+            },
+            "Toggle HUD/UI": {
+                "name": "HUD/UI umschalten",
+                "description": ""
+            },
+            "Toggle Free Crafting": {
+                "name": "Kostenloses Basteln umschalten",
+                "description": ""
+            },
+            "Open Customizer UI": {
+                "name": "Öffnen Sie die Customizer-Benutzeroberfläche",
+                "description": ""
+            },
+            "Open Item Spawner": {
+                "name": "Öffne den Item-Spawner",
+                "description": ""
+            },
+            "Open Enemy Spawner": {
+                "name": "Öffnen Sie den Feind-Spawner",
+                "description": ""
+            },
+            "Open Effect Manager": {
+                "name": "Öffnen Sie den Effektmanager",
+                "description": ""
+            },
+            "Open Custom Data": {
+                "name": "Öffnen Sie benutzerdefinierte Daten",
+                "description": ""
+            },
+            "Open UI Manager": {
+                "name": "Öffnen Sie den UI-Manager",
+                "description": ""
+            },
+            "Save Cursor Position": {
+                "name": "Cursorposition speichern",
+                "description": ""
+            },
+            "Open Inventory Editor": {
+                "name": "Öffnen Sie den Inventareditor",
+                "description": ""
+            },
+            "Toggle Invisible": {
+                "name": "Unsichtbar umschalten",
+                "description": ""
+            }
+        },
+        "RandomInventories": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods. Sie können das RandomInventories in Customs/CustomRandomInventories.json bearbeiten."
+            },
+            "Note": {
+                "name": "Hinweis",
+                "description": "Starten Sie einmal einen Speichervorgang, um die Konfiguration zu generieren\nIn diesem Abschnitt wird auch festgelegt, welche Gegenstände Händler haben\nNeue Objekte werden beim Laden hinzugefügt, z. Wolfman wird erst hinzugefügt, wenn das Spiel sein zufälliges Inventar lädt\nZusätzlicher Hinweis: Änderungen werden erst beim nächsten Erscheinen dieses Inventartyps sichtbar. Ich empfehle, einen neuen Speichervorgang mit einer Zeitskalierung von 0,01 zu starten, um NightTrader und WolfMan Trades zu generieren"
+            }
+        },
+        "Loot": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods, Sie können die Beute in Customs/CustomLoot.json bearbeiten."
+            },
+            "Note": {
+                "name": "Hinweis",
+                "description": "Starten Sie einmal einen Speichervorgang, um die Konfiguration zu generieren\nIn diesem Abschnitt wird festgelegt, welche Gegenstände den Beutetabellen der Inventare hinzugefügt werden. Setzen Sie „Ersetzen“ auf true, um die Gegenstände aus dem Basisspiel zu entfernen."
+            },
+            "Enable Mushroom Respawn": {
+                "name": "Pilz-Respawn aktivieren",
+                "description": "Wenn diese Option aktiviert ist, erscheinen Pilze wieder, nachdem sie verzehrt oder geerntet wurden\nDer Timer ist in Spielminuten angegeben und bleibt über alle Speicherungen hinweg bestehen"
+            },
+            "Mushroom Respawn Time": {
+                "name": "Pilz-Respawn-Zeit",
+                "description": "Minuten bevor ein verbrauchter Pilz im Spiel an seiner ursprünglichen Position wieder erscheint\n1440 = ein vollständiger Spieltag\nWird nur verwendet, wenn Pro Tag deaktiviert ist"
+            },
+            "Mushroom Respawn Per Day": {
+                "name": "Pilz-Respawn pro Tag",
+                "description": "Wenn diese Option aktiviert ist, erscheinen Pilze einmal pro Tag (zu Beginn des neuen Tages) statt nach einem Timer\nÜberschreibt die Respawn-Zeit-Einstellung"
+            },
+            "Enable Loot Respawn": {
+                "name": "Beute-Respawn aktivieren",
+                "description": "Wenn diese Option aktiviert ist, erscheinen geleerte Container (Schubladen, Schränke usw.) mit frischer Beute wieder\nDer Timer ist in Spielminuten angegeben und bleibt über alle Speicherungen hinweg bestehen"
+            },
+            "Loot Respawn Time": {
+                "name": "Beute-Respawn-Zeit",
+                "description": "Minuten im Spiel, bevor ein geleerter Container mit frischer Beute wieder erscheint\n1440 = ein vollständiger Spieltag\nWird nur verwendet, wenn Pro Tag deaktiviert ist"
+            },
+            "Loot Respawn Per Day": {
+                "name": "Beute-Respawn pro Tag",
+                "description": "Wenn diese Option aktiviert ist, erscheinen geleerte Container einmal pro Tag (zu Beginn des neuen Tages) statt nach einem Timer wieder\nÜberschreibt die Respawn-Zeit-Einstellung"
+            }
+        },
+        "Defenses": {
+            "Enable Section": {
+                "name": "Abschnitt aktivieren",
+                "description": "Aktivieren Sie diesen Abschnitt des Mods, er wirkt sich auf Barrikaden (Fenster und Türen) und Fallen aus\nFür die meisten Optionen hier ist kein erneutes Laden erforderlich. Ausnahmen sind in den jeweiligen Beschreibungen aufgeführt"
+            },
+            "Enable Debug Logs": {
+                "name": "Aktivieren Sie Debug-Protokolle",
+                "description": "Protokolliert ursprüngliche und geänderte Werte für Barrikaden und Fallen. Dies ist nützlich, um die Funktionsfähigkeit des Abschnitts zu überprüfen"
+            },
+            "BearTrap Recovery": {
+                "name": "BearTrap-Wiederherstellung",
+                "description": "Aktiviert die Option unten"
+            },
+            "BearTrap Recover Items": {
+                "name": "BearTrap stellt Gegenstände wieder her",
+                "description": "false = Bärenfalle entwaffnen ergibt eine Bärenfalle\ntrue = Entschärfen der Bärenfalle ergibt 3 Schrott"
+            },
+            "ChainTrap Recovery": {
+                "name": "ChainTrap-Wiederherstellung",
+                "description": "Aktiviert die Option unten"
+            },
+            "ChainTrap Recover Items": {
+                "name": "ChainTrap stellt Elemente wieder her",
+                "description": "false = Kettenfalle entschärfen ergibt eine Kettenfalle\ntrue = Kettenfalle entschärfen ergibt 2 Altmetall"
+            },
+            "Barricade Health Modification": {
+                "name": "Barrikade-Gesundheitsmodifikation",
+                "description": "Aktiviert den Barrikaden-Gesundheitsmultiplikator unten\nGilt beim nächsten Speichern für neue und bestehende Barrikaden"
+            },
+            "Barricade Health Multiplier": {
+                "name": "Barrikade-Gesundheitsmultiplikator",
+                "description": "Vervielfacht die maximale Gesundheit von Barrikaden (Fenstern und Türen), wenn diese verbarrikadiert sind\n1 = Standard, 2 = doppelte Gesundheit, 0,5 = halbe Gesundheit\nGilt nur für neue oder bestehende Barrikaden beim nächsten Speichern"
+            },
+            "Enable Barricade Healing": {
+                "name": "Aktiviere Barrikadenheilung",
+                "description": "Heilt beschädigte Barrikaden (Fenster und Türen) im Laufe der Zeit, gilt für alle verbarrikadierten Fenster und Türen"
+            },
+            "Barricade Heal Interval": {
+                "name": "Barrikade-Heilungsintervall",
+                "description": "Sekunden zwischen jedem Barrikade-Heilungs-Tick"
+            },
+            "Barricade Heal Percent": {
+                "name": "Barrikade-Heilungsprozentsatz",
+                "description": "Wie viele Prozent der maximalen Barrikadengesundheit werden pro Tick geheilt?"
+            },
+            "Only Player Can Damage Barricades": {
+                "name": "Nur der Spieler kann Barrikaden beschädigen",
+                "description": "Wenn diese Option aktiviert ist, können Feinde keine Barrikaden (Fenster und Türen) beschädigen.\nNur der Spieler kann ihnen Schaden zufügen, Explosionen werden ebenfalls geblockt"
+            },
+            "Enable BearTrap Damage Modification": {
+                "name": "Aktivieren Sie die BearTrap-Schadensmodifikation",
+                "description": "Aktiviert die unten beschriebene Überschreibung des Schadens der Bärenfalle\nWenn aktiviert, wird der Schadenswert auf Bärenfallen (und mutierte Fallen) angewendet, 0 = 0 Schaden"
+            },
+            "BearTrap Damage": {
+                "name": "BearTrap-Schaden",
+                "description": "Schaden, der von Bärenfallen (und mutierten Fallen) verursacht wird, wenn sie ausgelöst werden\nGilt nur, wenn die Schadensmodifikation oben aktiviert ist"
+            },
+            "BearTrap Auto Recharge": {
+                "name": "Automatisches Aufladen von BearTrap",
+                "description": "Wenn diese Option aktiviert ist, setzt sich eine ausgelöste Bärenfalle (oder mutierte Falle) nach der konfigurierten Zeit selbst zurück, sodass sie erneut fangen kann\nDie Falle bleibt in ihrem ausgelösten Zustand in der Welt, bis sie sich wieder auflädt"
+            },
+            "BearTrap Recharge Time": {
+                "name": "BearTrap-Aufladezeit",
+                "description": "Sekunden bevor eine ausgelöste Bärenfalle sich selbst zurücksetzt und erneut fangen kann"
+            },
+            "Enable ChainTrap Damage Modification": {
+                "name": "Aktivieren Sie die ChainTrap-Schadensmodifikation",
+                "description": "Aktiviert die unten beschriebene Kettenfalle-Schadensüberschreibung\nWenn aktiviert, wird der Schadenswert auf Kettenfallen angewendet, 0 = 0 Schaden"
+            },
+            "ChainTrap Damage": {
+                "name": "ChainTrap-Schaden",
+                "description": "Schaden, der durch Kettenfallen verursacht wird, wenn sie ausgelöst werden\nGilt nur, wenn die Schadensmodifikation oben aktiviert ist"
+            },
+            "ChainTrap Auto Recharge": {
+                "name": "Automatisches Aufladen von ChainTrap",
+                "description": "Wenn diese Option aktiviert ist, wird eine ausgelöste Kettenfalle nach der konfigurierten Zeit wieder an derselben Stelle platziert, damit sie erneut einfangen kann\nDie Falle verschwindet wie Vanille, wenn sie ausgelöst wird, und lässt nur die Kette auf ihrem Opfer zurück, und der Respawn funktioniert über das Speichern und Laden hinweg"
+            },
+            "ChainTrap Recharge Time": {
+                "name": "ChainTrap-Aufladezeit",
+                "description": "Sekunden bevor eine ausgelöste Kettenfalle sich selbst zurücksetzt und erneut fangen kann"
+            }
+        }
+    },
+    "strings": {
+        " Disable": " Deaktivieren",
+        " Re-apply on loss": " Bei Verlust erneut beantragen",
+        "!Mod": "!Mod",
+        "(empty)": "(leer)",
+        "+ Slot": "+ Slot",
+        "- Slot": "- Slot",
+        "Active": "Aktiv",
+        "Add": "Hinzufügen",
+        "Add Attack": "Angriff hinzufügen",
+        "Add Item": "Artikel hinzufügen",
+        "Add Key": "Schlüssel hinzufügen",
+        "Add List": "Liste hinzufügen",
+        "Add Object": "Objekt hinzufügen",
+        "Add Preset": "Voreinstellung hinzufügen",
+        "Add Requirement": "Anforderung hinzufügen",
+        "Added key": "Schlüssel hinzugefügt",
+        "Added key {0}": "Schlüssel {0} hinzugefügt",
+        "Added key, edit its value on the new row": "Schlüssel hinzugefügt, bearbeiten Sie seinen Wert in der neuen Zeile",
+        "Added preset {0}, add items to it": "Voreinstellung {0} hinzugefügt, Elemente hinzufügen",
+        "All windows reset to default": "Alle Fenster werden auf die Standardeinstellungen zurückgesetzt",
+        "Amount": "Menge",
+        "Amount must be a number": "Der Betrag muss eine Zahl sein",
+        "Amount must be a positive number": "Der Betrag muss eine positive Zahl sein",
+        "Amount must be at least 1": "Der Betrag muss mindestens 1 betragen",
+        "Applied {0}": "Angewendet {0}",
+        "Apply": "Anwenden",
+        "Attack {0}": "Angriff {0}",
+        "Attacks is not an array": "Attacks ist kein Array",
+        "Available keys ({0}):": "Verfügbare Schlüssel ({0}):",
+        "Available keys: nothing left to add": "Verfügbare Schlüssel: nichts mehr hinzuzufügen",
+        "Back": "Zurück",
+        "Barricade": "Barrikade",
+        "Barricades": "Barrikaden",
+        "Beartraps": "Bärenfallen",
+        "Camera": "Kamera",
+        "Camera & UI": "Kamera und Benutzeroberfläche",
+        "Chaintraps": "Kettenfallen",
+        "Chance": "Chance",
+        "Change": "Veränderung",
+        "Change Time": "Zeit ändern",
+        "Changes apply with the Save button in the editor": "Änderungen werden mit der Schaltfläche „Speichern“ im Editor übernommen",
+        "Character ID": "Charakter-ID",
+        "Character spawner not available": "Charakter-Spawner nicht verfügbar",
+        "Cheats": "Betrüger",
+        "Clear": "Leeren",
+        "Cleared slot": "Freier Slot",
+        "Click an item to pick it": "Klicken Sie auf ein Element, um es auszuwählen",
+        "Click the ? button next to any setting to see its description here.": "Klicken Sie auf das ? Klicken Sie auf die Schaltfläche neben einer Einstellung, um deren Beschreibung hier anzuzeigen.",
+        "Close": "Schließen",
+        "Could not find a free spot for {0}": "Für {0} konnte kein freier Platz gefunden werden",
+        "Could not spawn {0} at the saved position": "{0} konnte nicht an der gespeicherten Position erscheinen",
+        "Crafting": "Handwerk",
+        "Custom Character Effects": "Benutzerdefinierte Charaktereffekte",
+        "Custom Characters": "Benutzerdefinierte Charaktere",
+        "Custom Crafting Recipes": "Individuelle Bastelrezepte",
+        "Custom Data": "Benutzerdefinierte Daten",
+        "Custom Data Editor": "Benutzerdefinierter Dateneditor",
+        "Custom Data Files": "Benutzerdefinierte Datendateien",
+        "Custom Items": "Benutzerdefinierte Artikel",
+        "Custom Loot": "Benutzerdefinierte Beute",
+        "Custom Random Inventories": "Benutzerdefinierte Zufallsbestände",
+        "Customizer": "Anpasser",
+        "DarkwoodCustomizer": "DarkwoodCustomizer",
+        "Defenses": "Verteidigungen",
+        "Delete Selected": "Ausgewählte löschen",
+        "Deleted selected key": "Ausgewählter Schlüssel gelöscht",
+        "Disabled {0} for {1}": "Deaktiviert {0} für {1}",
+        "Down": "Runter",
+        "Dur": "Dauer",
+        "Durability": "Haltbarkeit",
+        "Duration": "Dauer",
+        "Edit slot {0}": "Slot bearbeiten {0}",
+        "Edit...": "Bearbeiten...",
+        "Editing {0} / {1}{2}": "Bearbeiten {0} / {1}{2}",
+        "Editing: {0}": "Bearbeitung: {0}",
+        "Effect Manager": "Effektmanager",
+        "Effect Manager:\nApplies and removes effects on the player. Duration 0 keeps the effect forever, what the modifier does depends on the effect type, the interval is used by effects that tick over time. The ? buttons next to each field explain them, the game ID of the effect is the type name.\nDisable keeps an effect off the player, Re-apply on loss puts it back with the values from this row whenever the game drops it, for example on death or sleep. Both are saved in your custom character effects config under the effect type.\nEffects are saved to your custom config as you get them.": "Effektmanager:\nWendet Effekte auf den Spieler an und entfernt sie. Dauer 0 hält den Effekt für immer aufrecht. Was der Modifikator bewirkt, hängt vom Effekttyp ab. Das Intervall wird von Effekten verwendet, die über die Zeit ticken. Der ? Schaltflächen neben jedem Feld erklären sie, die Spiel-ID des Effekts ist der Typname.\n„Deaktivieren“ hält einen Effekt vom Spieler fern, „Bei Verlust erneut anwenden“ setzt ihn mit den Werten aus dieser Zeile zurück, wann immer das Spiel ihn fallen lässt, zum Beispiel bei Tod oder Schlaf. Beide werden in Ihrer benutzerdefinierten Charaktereffektkonfiguration unter dem Effekttyp gespeichert.\nEffekte werden in Ihrer benutzerdefinierten Konfiguration gespeichert, sobald Sie sie erhalten.",
+        "Effects are applied to the player. Duration 0 means permanent. Active effects are marked in green.": "Effekte werden auf den Player angewendet. Dauer 0 bedeutet dauerhaft. Aktive Effekte sind grün markiert.",
+        "Empty": "Leer",
+        "Enabled {0} for {1}": "Aktiviert {0} für {1}",
+        "Enemies": "Feinde",
+        "Enemy Spawner": "Gegner-Erzeuger",
+        "Error applying effect: {0}": "Fehler beim Anwenden des Effekts: {0}",
+        "Error removing effect: {0}": "Fehler beim Entfernen des Effekts: {0}",
+        "Error removing effects: {0}": "Fehler beim Entfernen von Effekten: {0}",
+        "Error resetting {0}: {1}": "Fehler beim Zurücksetzen von {0}: {1}",
+        "Error saving: {0}": "Fehler beim Speichern: {0}",
+        "Error: {0}": "Fehler: {0}",
+        "Gave {0} of {1}x {2}, ran out of room": "Gab {0} von {1}x {2}, kein Platz mehr",
+        "Gave {0}x {1}": "Gab {0}x {1}",
+        "Gave {0}x {1} (unstackable, {2} slots)": "Gab {0}x {1} (nicht stapelbar, {2} Steckplätze)",
+        "General": "Allgemein",
+        "Generator": "Generator",
+        "Give Item": "Gegenstand geben",
+        "Health": "Gesundheit",
+        "Hotbar": "Schnellleiste",
+        "Hotkeys": "Tastenkürzel",
+        "Int": "Int.",
+        "Interval": "Intervall",
+        "Invalid numbers for {0}": "Ungültige Zahlen für {0}",
+        "Inventories": "Vorräte",
+        "Inventory Editor: Container": "Inventar-Editor: Container",
+        "Inventory Editor: Hotbar": "Inventar-Editor: Hotbar",
+        "Inventory Editor: Item Quickpick": "Inventar-Editor: Artikel-Schnellauswahl",
+        "Inventory Editor: Player": "Inventar-Editor: Spieler",
+        "Item": "Gegenstand",
+        "Item ID": "Gegenstands-ID",
+        "Item Quickpick": "Gegenstands-Schnellauswahl",
+        "Item Spawner": "Gegenstands-Erzeuger",
+        "Item {0}": "Artikel {0}",
+        "Items & Crafting": "Gegenstände und Handwerk",
+        "Items database not available yet": "Artikeldatenbank noch nicht verfügbar",
+        "Key already exists": "Der Schlüssel ist bereits vorhanden",
+        "Loot": "Beute",
+        "Max": "Max",
+        "Menus": "Menüs",
+        "Min": "Min",
+        "Mod": "Mod",
+        "Modifier": "Modifikator",
+        "Mushrooms": "Pilze",
+        "No character ID given": "Keine Charakter-ID angegeben",
+        "No config sections found": "Keine Konfigurationsabschnitte gefunden",
+        "No container is open. Open a drawer, cabinet, corpse or trader and press F8.": "Kein Behälter ist geöffnet. Öffne eine Schublade, einen Schrank, eine Leiche oder einen Händler und drücke F8.",
+        "No description available.": "Keine Beschreibung verfügbar.",
+        "No item ID given": "Keine Artikel-ID angegeben",
+        "No item ID matches the search.": "Keine Artikel-ID stimmt mit der Suche überein.",
+        "No item IDs known yet. Load a save once so the mod can read the game's item list.": "Noch keine Artikel-IDs bekannt. Laden Sie einmal einen Speicherstand, damit der Mod die Artikelliste des Spiels lesen kann.",
+        "No room for {0}x {1} and it could not be dropped": "Kein Platz für {0}x {1} und es konnte nicht gelöscht werden",
+        "No saved position yet": "Noch keine gespeicherte Position",
+        "No saved position yet, press the Save Cursor Position key (default Shift + F4) or Save now first": "Noch keine gespeicherte Position, drücken Sie zuerst die Taste „Cursorposition speichern“ (Standardeinstellung Shift + F4) oder „Jetzt speichern“.",
+        "Open": "Öffnen",
+        "Open Container": "Offener Container",
+        "Pick": "Wählen",
+        "Pick a sound for {0}": "Wählen Sie einen Ton für {0}",
+        "Pick an item ID for {0}": "Wählen Sie eine Artikel-ID für {0}",
+        "Pick an item ID to add": "Wählen Sie eine Artikel-ID zum Hinzufügen aus",
+        "Pick an item first": "Wählen Sie zuerst einen Artikel aus",
+        "Picked {0}": "Ausgewählt {0}",
+        "Player": "Spieler",
+        "Player Effect Manager": "Spieler-Effekt-Manager",
+        "Player Inventory": "Spielerinventar",
+        "Player effects not available yet": "Spielereffekte sind noch nicht verfügbar",
+        "Player not available": "Spieler nicht verfügbar",
+        "Player not available yet": "Spieler noch nicht verfügbar",
+        "Player or items database not available yet": "Spieler- oder Gegenstandsdatenbank noch nicht verfügbar",
+        "Plugin not loaded yet": "Plugin noch nicht geladen",
+        "Position and size per window. Drag title bars to move, drag the bottom-right corner to resize.": "Position und Größe pro Fenster. Ziehen Sie die Titelleisten, um sie zu verschieben, und ziehen Sie die untere rechte Ecke, um die Größe zu ändern.",
+        "Positioning": "Positionierung",
+        "Preset {0}": "Voreingestellt {0}",
+        "Press keys...{0} (Esc cancels)": "Tasten drücken...{0} (Esc bricht ab)",
+        "Quick spawn (click a name)": "Schnelles Erzeugen (Namen anklicken)",
+        "Reload": "Neu laden",
+        "Remove": "Entfernen",
+        "Remove All": "Alle entfernen",
+        "Removed all effects": "Alle Effekte entfernt",
+        "Removed preset {0}": "Voreinstellung {0} entfernt",
+        "Removed {0}": "Entfernt {0}",
+        "Reset": "Zurücksetzen",
+        "Reset All": "Alles zurücksetzen",
+        "Reset {0} to its default value": "Setzen Sie {0} auf den Standardwert zurück",
+        "Save": "Speichern",
+        "Save Cursor Position": "Cursorposition speichern",
+        "Save now": "Jetzt speichern",
+        "Saved cursor position {0}, {1}": "Gespeicherte Cursorposition {0}, {1}",
+        "Saved position is outside the world": "Gespeicherte Position liegt außerhalb der Welt",
+        "Saved position: {0}, {1}": "Gespeicherte Position: {0}, {1}",
+        "Saved {0}": "Gespeichert {0}",
+        "Search": "Suchen",
+        "Select a file in the Custom Data window": "Wählen Sie im Fenster „Benutzerdefinierte Daten“ eine Datei aus",
+        "Select a file to edit in the editor window": "Wählen Sie im Editorfenster eine Datei zum Bearbeiten aus",
+        "Select a key on the left": "Wählen Sie links eine Taste aus",
+        "Select a slot in one of the inventory windows first": "Wählen Sie zunächst einen Platz in einem der Inventarfenster aus",
+        "Set": "Festlegen",
+        "Set slot to {0} x{1}": "Slot auf {0} x{1} setzen",
+        "Set to quickpicked item": "Auf „Schnellauswahl“ setzen",
+        "Skills": "Fähigkeiten",
+        "Slot {0}": "Slot {0}",
+        "Slots": "Slots",
+        "Slots: {0}": "Slots: {0}",
+        "Sound set to {0}": "Ton auf {0} eingestellt",
+        "Spawn": "Erzeugen",
+        "Spawn Chances": "Spawn-Chancen",
+        "Spawn Multiplier": "Spawn-Multiplikator",
+        "Spawn on saved position": "Am gespeicherten Ort erzeugen",
+        "Spawned {0}": "Gespawnt {0}",
+        "Spawned {0} at saved position": "{0} an der gespeicherten Position erzeugt",
+        "Speed": "Geschwindigkeit",
+        "Stack Sizes": "Stapelgrößen",
+        "Stamina": "Ausdauer",
+        "Stats": "Statistiken",
+        "The value was removed": "Der Wert wurde entfernt",
+        "This is a single value, edit it from the property list": "Dies ist ein einzelner Wert. Bearbeiten Sie ihn in der Eigenschaftenliste",
+        "Time": "Zeit",
+        "Time Flow": "Zeitfluss",
+        "Toggles": "Schaltet um",
+        "UI": "Benutzeroberfläche",
+        "UI Manager": "UI-Manager",
+        "Unknown character: {0}": "Unbekanntes Zeichen: {0}",
+        "Unknown item: {0}": "Unbekannter Artikel: {0}",
+        "Up": "Auf",
+        "items is not an array": "items ist kein Array",
+        "presets is not an object": "Presets sind kein Objekt",
+        "requirements is not an object": "Anforderungen sind kein Objekt",
+        "{0} has no Character component, cannot spawn it this way": "{0} hat keine Charakterkomponente und kann auf diese Weise nicht erzeugt werden",
+        "{0} items": "{0} Elemente",
+        "{0} settings": "{0} Einstellungen",
+        "{0}:\n{1}": "{0}:\n{1}",
+        "Detect from game": "Vom Spiel erkennen"
+    },
+    "descriptions": {
+        "items": {
+            "name": "Der Anzeigename des Gegenstands im Spiel.",
+            "description": "Eine kurze Beschreibung des Artikels.",
+            "iconType": "Für das Symbol des Artikels ist eine Artikel-ID erforderlich.",
+            "fireMode": "Der Feuermodus einer Waffe: semi, burst, fullauto/auto, or single.",
+            "hasAmmo": "Ob der Gegenstand Munition benötigt.",
+            "canBeReloaded": "Ob der Artikel nachgeladen werden kann.",
+            "ammoReloadType": "Der Neuladetyp: magazine lädt den gesamten Clip neu, single verwendet ein Element pro Aufzählungszeichen.",
+            "ammoType": "Die Art der Munition, die der Gegenstand verwendet, erfordert eine Gegenstands-ID.",
+            "hasDurability": "Ob der Artikel haltbar ist.",
+            "maxDurability": "Die maximale Haltbarkeit des Artikels.",
+            "ignoreDurabilityInValue": "Ob beim Verkauf des Artikels die Haltbarkeit außer Acht gelassen wird.",
+            "repairable": "Ob der Artikel repariert werden kann.",
+            "flamethrowerdrag": "Der Widerstand des starren Körpers des Flammenwerfers gilt nur für Flammenwerfer.",
+            "flamethrowercontactDamage": "Der Kontaktschaden der Flamme des Flammenwerfers gilt nur für Flammenwerfer.",
+            "flamethrowerBurnDamage": "Der Brandschaden pro Impuls des Flammenwerfers gilt nur für Flammenwerfer.",
+            "damage": "Der Schadensausstoß des Gegenstands.",
+            "clipSize": "Die maximale Munitionskapazität der Waffe.",
+            "value": "Der Verkaufspreis des Artikels.",
+            "maxAmount": "Die maximale Stapelmenge des Artikels.",
+            "stackable": "Ob der Artikel im Inventar gestapelt werden kann.",
+            "isStackable": "Ob der Artikel im Inventar gestapelt werden kann.",
+            "ExpValue": "Die Menge an Erfahrung, die bei der Verwendung des Gegenstands gesammelt wird.",
+            "IsExpItem": "Ob der Artikel zum Kochen verwendet werden kann.",
+            "InfiniteAmmo": "Bei true geht dem Gegenstand nie die Munition aus.",
+            "InfiniteDurability": "Bei true verliert der Artikel nie an Haltbarkeit.",
+            "drainDurabilityOnShot": "Ob das Brennen die Haltbarkeit beeinträchtigt.",
+            "drainAmmoOnShot": "Ob das Schießen Munition verbraucht.",
+            "aimDontSlow": "Ob das Zielen den Spieler nicht verlangsamt.",
+            "aimFOV": "Das Sichtfeld beim Zielen.",
+            "fireRate": "Die Feuerrate der Waffe.",
+            "requirements": "Die zur Reparatur des Artikels erforderlichen Artikel, Format: { \"itemId\": amount }. Der Betrag ist der Haltbarkeitsbetrag für Artikel mit Haltbarkeit, ansonsten die Artikelanzahl.",
+            "rottenItem": "Die Gegenstands-ID, in die der Gegenstand verrottet, wird von Pilzen verwendet.",
+            "rottenItemMaxAmount": "Die maximale Stapelmenge des faulen Gegenstands.",
+            "rottenItemStackable": "Ob der verrottete Gegenstand gestapelt werden kann.",
+            "rottenItemValue": "Der Verkaufspreis des verrotteten Artikels.",
+            "rottenItemExpValue": "Die durch den faulen Gegenstand verliehene Erfahrung.",
+            "rottenItemIsExpItem": "Ob der verrottete Gegenstand zum Kochen verwendet werden kann.",
+            "activateSound": "Der Ton, der abgespielt wird, wenn das Element aktiviert wird.",
+            "addsHotbarSlot": "Ob das Element einen Hotbar-Slot hinzufügt.",
+            "addsInventorySlot": "Ob der Artikel einen Inventarplatz hinzufügt.",
+            "addSlotAmount": "Die Anzahl der hinzugefügten Slots, wenn der Gegenstand aufgenommen wird.",
+            "addsPoisonImmunity": "Ob der Gegenstand Giftimmunität gewährt.",
+            "aimFinishedFrame": "Der Animationsrahmen, bei dem das Zielen endet.",
+            "aimReturnSound": "Der Ton wird abgespielt, wenn der Spieler aufhört zu zielen.",
+            "aimSound": "Der Ton wird abgespielt, wenn der Spieler mit dem Zielen beginnt.",
+            "aniLibrary": "Die vom Element verwendete Animationsbibliothek.",
+            "armorValue": "Der Rüstungswert des Gegenstands.",
+            "attack2Sound": "Der Ton wurde beim zweiten Angriff abgespielt.",
+            "attackDoesNotInterrupt": "Ob der Angriff den Spieler nicht unterbricht.",
+            "attackSound": "Der Ton wird beim Angriff abgespielt.",
+            "attackSoundRange": "Die Reichweite, in der das Angriffsgeräusch zu hören ist.",
+            "barricadeDamageDurabilityDrain": "Die Haltbarkeit verringert sich, wenn Barrikadenschaden verursacht wird.",
+            "burstAmount": "Die Anzahl der Schüsse in einem Schuss.",
+            "canAttackFrame": "Der Animationsrahmen, bei dem der Angriff stattfinden kann.",
+            "canBeAimed": "Ob der Gegenstand gezielt werden kann.",
+            "canBePlaced": "Ob der Artikel in der Welt platziert werden kann.",
+            "canCutInHalf": "Ob der Gegenstand Feinde halbieren kann.",
+            "canResumeAim": "Ob das Zielen nach dem Loslassen der Zieltaste fortgesetzt werden kann.",
+            "damageDurabilityDrain": "Die Haltbarkeit verringert sich, wenn Schaden verursacht wird.",
+            "deactivateSound": "Der Ton, der abgespielt wird, wenn das Element deaktiviert ist.",
+            "destroySound": "Der Ton wird abgespielt, wenn der Gegenstand zerstört wird.",
+            "dontRemoveOnUse": "Ob der Artikel bei Verwendung nicht aus dem Inventar entfernt wird.",
+            "dropOnReleaseAim": "Ob der Gegenstand fallen gelassen wird, wenn der Spieler die Zieltaste loslässt.",
+            "durabilityDrain": "Die Haltbarkeit verringert sich pro Gebrauch.",
+            "durabilityRegeneration": "Die Haltbarkeit regeneriert sich im Laufe der Zeit.",
+            "emptyClipSound": "Der Ton wird abgespielt, wenn der Clip leer ist.",
+            "examinable": "Ob der Artikel besichtigt werden kann.",
+            "getSound": "Der Ton wird abgespielt, wenn der Gegenstand aufgenommen wird.",
+            "givesLife": "Ob die Verwendung des Gegenstands die Gesundheit wiederherstellt.",
+            "givesSkillSlot": "Ob der Gegenstand einen Fertigkeitsplatz bietet.",
+            "hideSound": "Der Ton, der abgespielt wird, wenn das Element ausgeblendet ist.",
+            "isAmmo": "Ob es sich bei dem Gegenstand um Munition handelt.",
+            "isArmor": "Ob es sich bei dem Gegenstand um eine Rüstung handelt.",
+            "isFirearm": "Ob es sich bei dem Gegenstand um eine Schusswaffe handelt.",
+            "isFlashlight": "Ob es sich bei dem Artikel um eine Taschenlampe handelt.",
+            "isImportantItem": "Ob der Wolf den Gegenstand nicht stiehlt.",
+            "isMap": "Ob es sich bei dem Element um eine Karte handelt.",
+            "isMelee": "Ob es sich bei dem Gegenstand um eine Nahkampfwaffe handelt.",
+            "isNaturalLight": "Ob der Artikel natürliches Licht ausstrahlt.",
+            "isRepairKit": "Ob es sich bei dem Artikel um ein Reparaturset handelt.",
+            "isThrowable": "Ob der Gegenstand geworfen werden kann.",
+            "isWorkbenchUpgrade": "Ob es sich bei dem Artikel um ein Workbench-Upgrade handelt.",
+            "maxAim": "Die maximale Zielentfernung.",
+            "minAim": "Die minimale Zielentfernung.",
+            "needsToBeOnHotbar": "Ob sich das Element zur Verwendung in der Hotbar befinden muss.",
+            "nightVision": "Ob der Artikel Nachtsicht gewährt.",
+            "noMuzzleFlash": "Ob die Waffe kein Mündungsfeuer hat.",
+            "notUseableWhenAiming": "Ob der Gegenstand beim Zielen nicht verwendet werden kann.",
+            "onBrokenText": "Die Meldung wird angezeigt, wenn der Artikel kaputt geht.",
+            "placeOnUse": "Ob der Gegenstand bei Verwendung in der Welt platziert wird.",
+            "projectileAmount": "Die Anzahl der pro Schuss abgefeuerten Projektile.",
+            "protectsFromShadows": "Ob der Gegenstand den Spieler vor Schatten schützt.",
+            "recoilAmount": "Der Rückstoß der Waffe.",
+            "recoverableAfterThrown": "Ob der Gegenstand nach dem Werfen wiederhergestellt werden kann.",
+            "regeneratesWhenInactive": "Ob sich die Haltbarkeit regeneriert, während der Artikel nicht verwendet wird.",
+            "reloadSound": "Der Ton wurde beim Nachladen abgespielt.",
+            "specialBarricadeDamage": "Der Barrikadenschaden des Spezialangriffs.",
+            "specialBarricadeDamageDurabilityDrain": "Die Haltbarkeit verringert sich, wenn besonderer Barrikadenschaden verursacht wird.",
+            "specialDamage": "Der Schaden des Spezialangriffs.",
+            "specialDamageDurabilityDrain": "Die Haltbarkeit verringert sich, wenn Spezialschaden verursacht wird.",
+            "spillsLiquid": "Ob der Gegenstand beim Zielen Flüssigkeit verschüttet.",
+            "stacksDurability": "Ob die Haltbarkeit mit der Stapelmenge stapelbar ist.",
+            "staminaAttackDrain": "Die Ausdauer wird pro Angriff verbraucht.",
+            "staminaSpecialAttackDrain": "Die Ausdauer wird pro Spezialangriff verbraucht.",
+            "takesDamageOnPlayerHit": "Ob der Gegenstand Schaden erleidet, wenn der Spieler getroffen wird.",
+            "zoom": "Die Zoomstufe beim Zielen."
+        },
+        "characters": {
+            "Health": "Die maximale Gesundheit des Charakters.",
+            "WalkSpeed": "Die Gehgeschwindigkeit des Charakters.",
+            "RunSpeed": "Die Laufgeschwindigkeit des Charakters.",
+            "Attacks": "Die Liste der Angriffe, die der Charakter verwenden kann."
+        },
+        "attacks": {
+            "AttackName(ReadOnly)": "Der interne Name des Angriffs, schreibgeschützt, er stammt vom spieleigenen Angriffssensor.",
+            "AttackIsRanged(ReadOnly)": "Ob es sich bei dem Angriff um einen Fernkampfangriff handelt, ist schreibgeschützt.",
+            "Damage": "Der Schaden, den der Angriff dem Spieler zufügt.",
+            "BarricadeDamage": "Der Schaden, den der Angriff an Barrikaden und Türen verursacht."
+        },
+        "effects": {
+            "duration": "Wie lange die Wirkung anhält, 0 bedeutet dauerhaft.",
+            "modifier": "Die Stärke des Effekts. Die meisten Effekte verwenden standardmäßig 1.",
+            "interval": "Wie oft der Effekt angewendet wird, wird von Schaden-über-Zeit-Effekten verwendet.",
+            "stopsBleeding": "Ob die Wirkung die Blutung stoppt.",
+            "stopsPoison": "Ob die Wirkung des Giftes stoppt.",
+            "hasPoisonOverlay": "Ob der Effekt die Giftüberlagerung zeigt.",
+            "activateSound": "Der Ton, der abgespielt wird, wenn der Effekt aktiviert wird.",
+            "startDelay": "Die Verzögerung, bevor der Effekt beginnt."
+        },
+        "recipes": {
+            "enabled": "Ob dieser Eintrag überhaupt angewendet wird. Fehlen bedeutet aktiviert.",
+            "replace": "Ob das spieleigene Rezept für diesen Gegenstand durch dieses ersetzt wird. Fehlen bedeutet ersetzt. Setzen Sie es auf false, um dieses Rezept stattdessen neben dem Rezept des Spiels hinzuzufügen.",
+            "requiredlevel": "Die zum Herstellen des Gegenstands erforderliche Handwerksstufe.",
+            "resource": "Der durch das Rezept hergestellte Artikel.",
+            "givesamount": "Die Menge der produzierten Ressource.",
+            "requirements": "Die zur Herstellung der Ressource benötigten Gegenstände und Mengen, Format: { \"itemId\": amount }.",
+            "item": "Die als Zutat verwendete Artikel-ID.",
+            "amount": "Wie viele Artikel werden benötigt? Dezimalwerte funktionieren für Artikel mit Haltbarkeit, wie z. B. Benzin."
+        },
+        "randomInventories": {
+            "presets": "Die Liste der zufälligen Inventarvoreinstellungen.",
+            "type": "Der Gegenstandstyp, der spawnen kann.",
+            "amountMin": "Die Mindestmenge des Gegenstands, die erscheinen kann.",
+            "amountMax": "Die maximale Menge des Gegenstands, die spawnen kann.",
+            "chance": "Die Chance, dass der Gegenstand erscheint, von 0 bis 1."
+        },
+        "loot": {
+            "enabled": "Ob benutzerdefinierte Beute für die Entität aktiv ist.",
+            "replace": "Ob die Standardbeute der Entität ersetzt wird, andernfalls füllt benutzerdefinierte Beute die leeren Plätze.",
+            "items": "Die Liste der Elemente, die die Entität löschen kann.",
+            "item": "Die Artikel-ID, die gelöscht werden kann.",
+            "minAmount": "Die Mindestmenge des Gegenstands, die fallen gelassen werden kann.",
+            "maxAmount": "Die maximale Menge des Gegenstands, die fallen gelassen werden kann.",
+            "chance": "Die Wahrscheinlichkeit, dass der Gegenstand fällt, von 0 auf 1."
+        }
+    }
+}

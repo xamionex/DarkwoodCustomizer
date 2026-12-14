@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -47,6 +47,7 @@ internal class Plugin : BaseUnityPlugin
         Path.Combine(Paths.ConfigPath, PluginInfo.PluginGuid, "ModDefaults");
 
     private static ConfigEntry<string> _modVersion;
+    public static ConfigEntry<string> ModLanguage;
     public static ConfigEntry<bool> LogDebug;
     public static ConfigEntry<bool> LogWorkbench;
     public static ConfigEntry<bool> AlwaysShowKeyPickers;
@@ -557,6 +558,7 @@ internal class Plugin : BaseUnityPlugin
     {
         Log = Logger;
         Instance = this;
+        Localization.Initialize();
 
         var logItemsPath = Path.Combine(Paths.ConfigPath, "ItemLog.log");
         if (File.Exists(logItemsPath))
@@ -784,653 +786,269 @@ internal class Plugin : BaseUnityPlugin
         CustomUiPatch.DrawUi();
     }
 
+    private ConfigEntry<T> BindLocalized<T>(string section, string key, T defaultValue,
+        ConfigurationManagerAttributes attributes = null, AcceptableValueBase acceptableValues = null)
+    {
+        attributes ??= new ConfigurationManagerAttributes();
+        Localization.ApplyConfigAttributes(attributes, section, key);
+        return Config.Bind(section, key, defaultValue,
+            new ConfigDescription(Localization.EnglishConfigDescription(section, key), acceptableValues, attributes));
+    }
+
     private void BepinexBindings()
     {
         // ReSharper disable RedundantAssignment
         var i = 255;
         // Base Plugin
-        Config.Bind("!Mod", "Thank you", "<3",
-            new ConfigDescription(
-                "Thank you for downloading my mod, every config is explained in it's description above it.\nIf a config doesn't have comments above it, it's probably an old config that was in a previous version.\nAdditionally the wiki can be found on the github for help using the custom x (json) features.",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        _modVersion = Config.Bind("!Mod", "Version", PluginInfo.PluginVersion,
-            new ConfigDescription("The mods' version, read only value for you", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        LogDebug = Config.Bind("!Mod", "Enable Debug Logs", true,
-            new ConfigDescription("Whether to log debug messages, includes player information on load/change for now.",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        Config.Bind("!Mod", "Enable Json Reload Messages", false,
-            new ConfigDescription("Whether to log debug messages for when a json file is reloaded", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        Config.Bind("!Mod", "Enable Debug Logs for Items", false,
-            new ConfigDescription(
-                "Whether to log every item, only called when the game is loading the specific item\nItems loaded by the game are saved to ItemLog.log and any items the mod changes are also logged to the bepinex log",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        Config.Bind("!Mod", "Enable Debug Logs for Characters", false,
-            new ConfigDescription(
-                "Whether to log every character, called when the game is load the specific character\nRS=Run Speed, WS=Walk Speed\nRead the extended documentation in the Characters config",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        LogWorkbench = Config.Bind("!Mod", "Enable Debug Logs for Workbench", false,
-            new ConfigDescription("Whether to log every time a custom recipe is added to the workbench", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        AlwaysShowKeyPickers = Config.Bind("!Mod", "Always Show Key Pickers", false,
-            new ConfigDescription(
-                "Debug, keeps the available keys pickers of the Custom Data editor visible even when there is nothing left to add to the selected entry",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        BindLocalized("!Mod", "Thank you", "<3", new ConfigurationManagerAttributes { Order = i -= 1 });
+        _modVersion = BindLocalized("!Mod", "Version", PluginInfo.PluginVersion, new ConfigurationManagerAttributes { Order = i -= 1 });
+        ModLanguage = BindLocalized("!Mod", "Language", Localization.AutoLanguageValue,
+            new ConfigurationManagerAttributes { Order = i -= 1 },
+            new AcceptableValueList<string>(Localization.LanguageOptions));
+        ModLanguage.SettingChanged += (_, _) => Localization.Reload();
+        LogDebug = BindLocalized("!Mod", "Enable Debug Logs", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BindLocalized("!Mod", "Enable Json Reload Messages", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BindLocalized("!Mod", "Enable Debug Logs for Items", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BindLocalized("!Mod", "Enable Debug Logs for Characters", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        LogWorkbench = BindLocalized("!Mod", "Enable Debug Logs for Workbench", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        AlwaysShowKeyPickers = BindLocalized("!Mod", "Always Show Key Pickers", false, new ConfigurationManagerAttributes { Order = i -= 1 });
         _modVersion.Value = PluginInfo.PluginVersion;
         Config.Save();
 
         // Items
-        ItemsModification = Config.Bind("Items", "Enable Section", true,
-            new ConfigDescription("Enable this section of the mod, This section does require save reloads", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        UseGlobalStackSize = Config.Bind("Items", "Enable Global Stack Size", false,
-            new ConfigDescription("Whether to use a global stack size for all items.", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        StackResize = Config.Bind("Items", "Global Stack Resize", 50,
-            new ConfigDescription("Number for all item stack sizes to be set to.", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        UseGlobalMaxDurability = Config.Bind("Items", "Enable Global Max Durability", false,
-            new ConfigDescription("Whether to use a global max durability for all items.", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        MaxDurability = Config.Bind("Items", "Global Max Durability", 100,
-            new ConfigDescription("Number for all item max durability to be set to.", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        ItemsModification = BindLocalized("Items", "Enable Section", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        UseGlobalStackSize = BindLocalized("Items", "Enable Global Stack Size", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        StackResize = BindLocalized("Items", "Global Stack Resize", 50, new ConfigurationManagerAttributes { Order = i -= 1 });
+        UseGlobalMaxDurability = BindLocalized("Items", "Enable Global Max Durability", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        MaxDurability = BindLocalized("Items", "Global Max Durability", 100, new ConfigurationManagerAttributes { Order = i -= 1 });
         CustomItems = (JObject)GetJsonConfig(CustomItemsPath, new JObject());
-        CustomItemsUseDefaults = Config.Bind("Items", "Load Mod Defaults First", true,
-            new ConfigDescription(
-                "Whether or not to load mod defaults first and then customs you have\nDon't worry about duplicates, they will be overwritten",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        CustomItemsUseDefaults = BindLocalized("Items", "Load Mod Defaults First", true, new ConfigurationManagerAttributes { Order = i -= 1 });
         // Custom items loading has its own section so it can be toggled separately from the items section
-        CustomItemsModification = Config.Bind("CustomItems", "Enable Section", true,
-            new ConfigDescription(
-                "Whether the custom items from Customs/CustomItems.json are applied to the game\nDisable this to keep the game's own item values, the rest of the Items section still works",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        Config.Bind("CustomItems", "Note", "ReadMePlease",
-            new ConfigDescription(
-                "Items are written into Customs/CustomItems.json as the game loads them, the in-game editor is the Custom Items window\nLoad Mod Defaults First decides whether the mod's own defaults in ModDefaults/CustomItems.json are applied before your file",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        CustomItemsModification = BindLocalized("CustomItems", "Enable Section", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BindLocalized("CustomItems", "Note", "ReadMePlease", new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Inventories
-        RemoveExcess = Config.Bind("Inventories", "Remove Excess Slots", true,
-            new ConfigDescription(
-                "Whether or not to remove slots that are outside the inventory you set. For example, you set your inventory to 9x9 (81 slots) but you had a previous mod do something bigger and you have something like 128 slots extra enabling this option will remove those excess slots and bring it down to 9x9 (81)",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        RemoveExcess = BindLocalized("Inventories", "Remove Excess Slots", true, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Workbench
-        WorkbenchInventoryModification = Config.Bind("Inventories", "Enable Workbench Modification", false,
-            new ConfigDescription(
-                "Enables Workbench Modification. Enable with Crafting modification to make space for the new workbench",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        StorageXOffset = Config.Bind("Inventories", "Storage X Offset", 150f,
-            new ConfigDescription(
-                "Pixels offset on the X axis (left negative/right positive) for the workbench storage", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        StorageZOffset = Config.Bind("Inventories", "Storage Z Offset", -100f,
-            new ConfigDescription("Pixels offset on the Z axis (up positive/down negative) for the workbench storage",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        RightSlots = Config.Bind("Inventories", "Workbench Right Slots", 12,
-            new ConfigDescription("Number that determines slots in workbench to the right", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        DownSlots = Config.Bind("Inventories", "Workbench Down Slots", 9,
-            new ConfigDescription("Number that determines slots in workbench downward", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        WorkbenchInventoryModification = BindLocalized("Inventories", "Enable Workbench Modification", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        StorageXOffset = BindLocalized("Inventories", "Storage X Offset", 150f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        StorageZOffset = BindLocalized("Inventories", "Storage Z Offset", -100f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        RightSlots = BindLocalized("Inventories", "Workbench Right Slots", 12, new ConfigurationManagerAttributes { Order = i -= 1 });
+        DownSlots = BindLocalized("Inventories", "Workbench Down Slots", 9, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Inventory
-        InventorySlots = Config.Bind("Inventories", "Enable Inventory Modification", false,
-            new ConfigDescription("Enable Inventory Modification", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        InventoryRightSlots = Config.Bind("Inventories", "Inventory Right Slots", 2,
-            new ConfigDescription("Number that determines slots in inventory to the right", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        InventoryDownSlots = Config.Bind("Inventories", "Inventory Down Slots", 9,
-            new ConfigDescription("Number that determines slots in inventory downward", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        InventorySlots = BindLocalized("Inventories", "Enable Inventory Modification", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        InventoryRightSlots = BindLocalized("Inventories", "Inventory Right Slots", 2, new ConfigurationManagerAttributes { Order = i -= 1 });
+        InventoryDownSlots = BindLocalized("Inventories", "Inventory Down Slots", 9, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Hotbar
-        HotbarSlots = Config.Bind("Inventories", "Enable Hotbar Modification", false,
-            new ConfigDescription(
-                "Enable Hotbar Modification\nRequires reload of save to take effect (Return to Menu > Load Save)", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        HotbarRightSlots = Config.Bind("Inventories", "Hotbar Right Slots", 1,
-            new ConfigDescription(
-                "Number that determines slots in Hotbar to the right.\nRequires reload of save to take effect (Return to Menu > Load Save)",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        HotbarDownSlots = Config.Bind("Inventories", "Hotbar Down Slots", 6,
-            new ConfigDescription(
-                "Number that determines slots in Hotbar downward.\nRequires reload of save to take effect (Return to Menu > Load Save)",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        HotbarSlots = BindLocalized("Inventories", "Enable Hotbar Modification", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        HotbarRightSlots = BindLocalized("Inventories", "Hotbar Right Slots", 1, new ConfigurationManagerAttributes { Order = i -= 1 });
+        HotbarDownSlots = BindLocalized("Inventories", "Hotbar Down Slots", 6, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Trader
-        TraderSlots = Config.Bind("Inventories", "Enable Trader Modification", false,
-            new ConfigDescription("Enable Traders Modification", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TraderRightSlots = Config.Bind("Inventories", "Trader Right Slots", 6,
-            new ConfigDescription("Number that determines slots in Traders to the right.", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TraderDownSlots = Config.Bind("Inventories", "Trader Down Slots", 7,
-            new ConfigDescription("Number that determines slots in Traders downward.", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TraderInventoryXOffset = Config.Bind("Inventories", "TraderInventory Window X Offset", 0f,
-            new ConfigDescription(
-                "Pixels offset on the X axis (left negative/right positive) for the trader inventory window", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TraderInventoryZOffset = Config.Bind("Inventories", "TraderInventory Window Z Offset", 0f,
-            new ConfigDescription(
-                "Pixels offset on the Z axis (up positive/down negative) for the trader inventory window", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TraderSellXOffset = Config.Bind("Inventories", "TraderSell Window X Offset", 0f,
-            new ConfigDescription("Pixels offset on the X axis (left negative/right positive) for the sell window",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TraderSellZOffset = Config.Bind("Inventories", "TraderSell Window Z Offset", 0f,
-            new ConfigDescription("Pixels offset on the Z axis (up positive/down negative) for the sell window", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TraderBuyXOffset = Config.Bind("Inventories", "TraderBuy Window X Offset", 0f,
-            new ConfigDescription("Pixels offset on the X axis (left negative/right positive) for the buy window", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TraderBuyZOffset = Config.Bind("Inventories", "TraderBuy Window Z Offset", 0f,
-            new ConfigDescription("Pixels offset on the Z axis (up positive/down negative) for the buy window", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TraderCloseXOffset = Config.Bind("Inventories", "TraderClose Button X Offset", 0f,
-            new ConfigDescription("Pixels offset on the X axis (left negative/right positive) for the close button",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TraderCloseZOffset = Config.Bind("Inventories", "TraderClose Button Z Offset", 0f,
-            new ConfigDescription("Pixels offset on the Z axis (up positive/down negative) for the close button", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        TraderSlots = BindLocalized("Inventories", "Enable Trader Modification", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TraderRightSlots = BindLocalized("Inventories", "Trader Right Slots", 6, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TraderDownSlots = BindLocalized("Inventories", "Trader Down Slots", 7, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TraderInventoryXOffset = BindLocalized("Inventories", "TraderInventory Window X Offset", 0f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TraderInventoryZOffset = BindLocalized("Inventories", "TraderInventory Window Z Offset", 0f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TraderSellXOffset = BindLocalized("Inventories", "TraderSell Window X Offset", 0f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TraderSellZOffset = BindLocalized("Inventories", "TraderSell Window Z Offset", 0f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TraderBuyXOffset = BindLocalized("Inventories", "TraderBuy Window X Offset", 0f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TraderBuyZOffset = BindLocalized("Inventories", "TraderBuy Window Z Offset", 0f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TraderCloseXOffset = BindLocalized("Inventories", "TraderClose Button X Offset", 0f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TraderCloseZOffset = BindLocalized("Inventories", "TraderClose Button Z Offset", 0f, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Crafting
-        CraftingModification = Config.Bind("Inventories", "Enable Crafting Modification", true,
-            new ConfigDescription("Enable Crafting Modification", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CraftingXOffset = Config.Bind("Inventories", "Crafting Window X Offset", 1000f,
-            new ConfigDescription(
-                "Pixels offset on the X axis (left negative/right positive) for the workbench crafting window", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CraftingZOffset = Config.Bind("Inventories", "Crafting Window Z Offset", -100f,
-            new ConfigDescription(
-                "Pixels offset on the Z axis (up positive/down negative) for the workbench crafting window", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CraftingRightSlots = Config.Bind("Inventories", "Crafting Window Right Slots", 7,
-            new ConfigDescription("Number that determines slots in Crafting window to the right.", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CraftingDownSlots = Config.Bind("Inventories", "Crafting Window Down Slots", 7,
-            new ConfigDescription("Number that determines slots in Crafting window downward.", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        FreeCrafting = Config.Bind("Crafting", "Enable Free Crafting", false,
-            new ConfigDescription("All crafting recipes cost nothing when enabled.", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        CraftingModification = BindLocalized("Inventories", "Enable Crafting Modification", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CraftingXOffset = BindLocalized("Inventories", "Crafting Window X Offset", 1000f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CraftingZOffset = BindLocalized("Inventories", "Crafting Window Z Offset", -100f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CraftingRightSlots = BindLocalized("Inventories", "Crafting Window Right Slots", 7, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CraftingDownSlots = BindLocalized("Inventories", "Crafting Window Down Slots", 7, new ConfigurationManagerAttributes { Order = i -= 1 });
+        FreeCrafting = BindLocalized("Crafting", "Enable Free Crafting", false, new ConfigurationManagerAttributes { Order = i -= 1 });
         CustomCraftingRecipes = (JObject)GetJsonConfig(CustomCraftingRecipesPath, new JObject());
-        CraftingRecipesModification = Config.Bind("Crafting", "Enable Crafting Recipes Modification", true,
-            new ConfigDescription("Enable Crafting Modification", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CustomCraftingRecipesUseDefaults = Config.Bind("Crafting", "Load Mod Defaults First", true,
-            new ConfigDescription(
-                "Whether or not to load mod defaults first and then customs you have\nDon't worry about duplicates, they will be overwritten",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CraftingUnusedContinue = Config.Bind("Crafting", "Try to load unused items", false,
-            new ConfigDescription(
-                "Try to load unused items anyway\nWARNING: This will most likely result in your workbench breaking, use at your own risk",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        Config.Bind("Crafting", "Note1", "okay",
-            new ConfigDescription(
-                "This section is responsible for custom recipes. If you're in chapter 2 keep in mind that some recipes might load on 2nd opening, it's because of how the game loads items",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        Config.Bind("Crafting", "Note2", "okay",
-            new ConfigDescription("givesamount only works for some items, not sure what dictates this.", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        CraftingRecipesModification = BindLocalized("Crafting", "Enable Crafting Recipes Modification", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CustomCraftingRecipesUseDefaults = BindLocalized("Crafting", "Load Mod Defaults First", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CraftingUnusedContinue = BindLocalized("Crafting", "Try to load unused items", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BindLocalized("Crafting", "Note1", "okay", new ConfigurationManagerAttributes { Order = i -= 1 });
+        BindLocalized("Crafting", "Note2", "okay", new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Character
-        CharacterModification = Config.Bind("Characters", "Enable Section", false,
-            new ConfigDescription(
-                "Enable this section of the mod, you can edit the characters in Customs/CustomCharacters.json", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        Config.Bind("Characters", "Note", "ReadMePlease",
-            new ConfigDescription(
-                "Launch a save once to generate the config\nDo not add more attacks than what was added by default, it'll cancel the damage modification since it'll cause an indexing error\nBarricadeDamage is restricted from being loaded when the value is 0\nin the case of a character having barricadedamage but my plugin cant read it, it will assign 0\nso if anything goes wrong with barricadedamage this makes sure something like a dog will still be able to deal damage to barricades",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        CharacterModification = BindLocalized("Characters", "Enable Section", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BindLocalized("Characters", "Note", "ReadMePlease", new ConfigurationManagerAttributes { Order = i -= 1 });
         CustomCharacters = (JObject)GetJsonConfig(CustomCharactersPath, new JObject());
 
         // Character Effects
-        CharacterEffectsModification = Config.Bind("Effects", "Enable Section", true,
-            new ConfigDescription("Enable Section", null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        Config.Bind("Effects", "Note", "ReadMePlease",
-            new ConfigDescription("Effects will be saved to your custom config as you get them", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        CharacterEffectsModification = BindLocalized("Effects", "Enable Section", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BindLocalized("Effects", "Note", "ReadMePlease", new ConfigurationManagerAttributes { Order = i -= 1 });
         CharacterEffects = (JObject)GetJsonConfig(CharacterEffectsPath, new JObject());
-        EffectManagerEffectType = Config.Bind("Effects", "Effect Type", "speed",
-            new ConfigDescription(
-                "Effect type to apply or remove with the buttons below. Any CharacterEffectType enum name works, e.g. speed, strength, nightVision, poison, bleeding, invulnerability",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        EffectManagerEffectDuration = Config.Bind("Effects", "Effect Duration", 60f,
-            new ConfigDescription("Duration of the effect in seconds, 0 means permanent", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        EffectManagerEffectModifier = Config.Bind("Effects", "Effect Modifier", 1f,
-            new ConfigDescription(
-                "Modifier of the effect, what it does depends on the effect type, e.g. speed 2 means double speed",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        EffectManagerEffectInterval = Config.Bind("Effects", "Effect Interval", 0f,
-            new ConfigDescription("Interval of the effect in seconds, used by effects like poison and bleed", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        EffectManagerApplyEffect = Config.Bind("Effects", "Apply Effect", false,
-            new ConfigDescription(
-                "Set to true to apply the effect specified above to the player, resets back to false after applying",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        EffectManagerRemoveEffect = Config.Bind("Effects", "Remove Effect", false,
-            new ConfigDescription(
-                "Set to true to remove the effect type specified above from the player, resets back to false after removing",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        EffectManagerRemoveAllEffects = Config.Bind("Effects", "Remove All Effects", false,
-            new ConfigDescription(
-                "Set to true to remove all effects from the player, resets back to false after removing", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        EffectManagerEffectType = BindLocalized("Effects", "Effect Type", "speed", new ConfigurationManagerAttributes { Order = i -= 1 });
+        EffectManagerEffectDuration = BindLocalized("Effects", "Effect Duration", 60f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        EffectManagerEffectModifier = BindLocalized("Effects", "Effect Modifier", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        EffectManagerEffectInterval = BindLocalized("Effects", "Effect Interval", 0f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        EffectManagerApplyEffect = BindLocalized("Effects", "Apply Effect", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        EffectManagerRemoveEffect = BindLocalized("Effects", "Remove Effect", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        EffectManagerRemoveAllEffects = BindLocalized("Effects", "Remove All Effects", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Player
-        PlayerModification = Config.Bind("Player", "Enable Section", false,
-            new ConfigDescription("Enable this section of the mod, This section does not require restarts", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerFOV = Config.Bind("Player", "Player FoV", 90f,
-            new ConfigDescription(
-                "Set your players' FoV (370 recommended, set to 720 if you want to always see everything)", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerFOVNightOnly = Config.Bind("Player", "Player FoV at Night Only", false,
-            new ConfigDescription(
-                "When enabled, the Player FoV above is only applied during the night\nThe game's default FoV is used during the day, so you get normal vision in daylight and the wide FoV only in the dark",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerSight = Config.Bind("Player", "Player Sight Distance", 3.4f,
-            new ConfigDescription("Set players' sight, affects normal sight only", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerFarSight = Config.Bind("Player", "Player Eagle Eye Distance", 5.2f,
-            new ConfigDescription("Set players' sight, affects farsight only", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerCantGetInterrupted = Config.Bind("Player", "Cant Get Interrupted", false,
-            new ConfigDescription(
-                "If set to true you can't get stunned, your cursor will reset color but remember that you're still charged, it just doesn't show it",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        PlayerModification = BindLocalized("Player", "Enable Section", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerFOV = BindLocalized("Player", "Player FoV", 90f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerFOVNightOnly = BindLocalized("Player", "Player FoV at Night Only", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerSight = BindLocalized("Player", "Player Sight Distance", 3.4f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerFarSight = BindLocalized("Player", "Player Eagle Eye Distance", 5.2f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerCantGetInterrupted = BindLocalized("Player", "Cant Get Interrupted", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Player Stamina
-        PlayerMaxStamina = Config.Bind("Player", "Max Stamina", 100f,
-            new ConfigDescription("Set your max stamina", null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerStaminaRunDrain = Config.Bind("Player", "Stamina Drain Value", 8.5f,
-            new ConfigDescription(
-                "Amount of stamina drained per tick when running. Amount of stamina you will lose when running. Raising this value will make your stamina drain more per tick, lowering it will make your stamina drain less per tick.",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerStaminaRegen = Config.Bind("Player", "Stamina Regen Value", 30f,
-            new ConfigDescription(
-                "Amount of stamina regenerated per tick. Amount of stamina you will gain each time your stamina regenerates. Raising this value will make your stamina regenerate more per tick, lowering it will make your stamina regenerate less per tick.",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerInfiniteStamina = Config.Bind("Player", "Infinite Stamina", false,
-            new ConfigDescription("On every update makes your stamina maximized", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerInfiniteStaminaEffect = Config.Bind("Player", "Infinite Stamina Effect", false,
-            new ConfigDescription("Whether to draw the infinite stamina effect", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        PlayerMaxStamina = BindLocalized("Player", "Max Stamina", 100f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerStaminaRunDrain = BindLocalized("Player", "Stamina Drain Value", 8.5f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerStaminaRegen = BindLocalized("Player", "Stamina Regen Value", 30f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerInfiniteStamina = BindLocalized("Player", "Infinite Stamina", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerInfiniteStaminaEffect = BindLocalized("Player", "Infinite Stamina Effect", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Player Health
-        PlayerMaxHealth = Config.Bind("Player", "Max Health", 100f,
-            new ConfigDescription("Set your max health", null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerHealthRegenInterval = Config.Bind("Player", "Health Regen Interval", 5f,
-            new ConfigDescription("Interval in seconds between health regeneration ticks", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerHealthRegenValue = Config.Bind("Player", "Health Regen Value", 0f,
-            new ConfigDescription("Amount of health regenerated per tick", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerHealthRegenModifier = Config.Bind("Player", "Health Regen Modifier", 1f,
-            new ConfigDescription("Multiplier for health regen value", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerGodmode = Config.Bind("Player", "Enable Godmode", false,
-            new ConfigDescription("Makes you invulnerable and on every update makes your health maximized", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerNoclip = Config.Bind("Player", "Enable Noclip", false,
-            new ConfigDescription("Lets you pass through walls", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerInvisible = Config.Bind("Player", "Invisible", false,
-            new ConfigDescription(
-                "Makes you invisible to creatures, they will stop attacking you and ignore you. Toggleable with the hotkey in the Hotkeys section",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerSeeBehindWalls = Config.Bind("Player", "Can see behind walls", false,
-            new ConfigDescription(
-                "Your vision no longer gets blocked by walls, you can see creatures and objects behind them", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        PlayerMaxHealth = BindLocalized("Player", "Max Health", 100f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerHealthRegenInterval = BindLocalized("Player", "Health Regen Interval", 5f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerHealthRegenValue = BindLocalized("Player", "Health Regen Value", 0f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerHealthRegenModifier = BindLocalized("Player", "Health Regen Modifier", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerGodmode = BindLocalized("Player", "Enable Godmode", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerNoclip = BindLocalized("Player", "Enable Noclip", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerInvisible = BindLocalized("Player", "Invisible", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerSeeBehindWalls = BindLocalized("Player", "Can see behind walls", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Player Speed
-        PlayerWalkSpeed = Config.Bind("Player", "Walk Speed", 7.5f,
-            new ConfigDescription("Set your walk speed", null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerRunSpeed = Config.Bind("Player", "Run Speed", 15f,
-            new ConfigDescription("Set your run speed", null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        PlayerRunSpeedModifier = Config.Bind("Player", "Run Speed Modifier", 1f,
-            new ConfigDescription("Multiplies your run speed by this value", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        PlayerWalkSpeed = BindLocalized("Player", "Walk Speed", 7.5f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerRunSpeed = BindLocalized("Player", "Run Speed", 15f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        PlayerRunSpeedModifier = BindLocalized("Player", "Run Speed Modifier", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Player Skills
-        PlayerSkillsModification = Config.Bind("Skills", "Enable modification of skills", false,
-            new ConfigDescription("Enables this section of the mod", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        Config.Bind("Skills", "README", "VERY IMPORTANT READ HOVER TEXT",
-            new ConfigDescription(
-                "This section is responsible for skills, by enabling the above you also disable all skills in the game, you need to enable the ones you want",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        PlayerSkillsModification = BindLocalized("Skills", "Enable modification of skills", false, new ConfigurationManagerAttributes { Order = i-- });
+        BindLocalized("Skills", "README", "VERY IMPORTANT READ HOVER TEXT", new ConfigurationManagerAttributes { Order = i -= 1 });
 
-        PlayerSkillEagleEye = Config.Bind("Skills - Tier 1 - Positive", "Enable Eagle Eye", false,
-            new ConfigDescription("Enables the skill that lets you see farther", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillMoth = Config.Bind("Skills - Tier 1 - Positive", "Enable Moth", false,
-            new ConfigDescription("Enables the skill that lets you heal by standing next to electric light", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillNavigator = Config.Bind("Skills - Tier 1 - Positive", "Enable Navigator", false,
-            new ConfigDescription("Enables the skill that lets you learn your current location on the map", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillMushroomHealing = Config.Bind("Skills - Tier 1 - Positive", "Enable Mushroom Healing", false,
-            new ConfigDescription("Enables the skill that lets you heal by eating mushrooms", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillAcidBlood = Config.Bind("Skills - Tier 2 - Positive", "Enable Acid Blood", false,
-            new ConfigDescription("Enables the skill that makes your blood hurt enemies", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillThirdEye = Config.Bind("Skills - Tier 2 - Positive", "Enable Third Eye", false,
-            new ConfigDescription("Enables the skill that lets you see all around you for about a minute", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillRunner = Config.Bind("Skills - Tier 2 - Positive", "Enable Runner", false,
-            new ConfigDescription("Enables the skill that lets you run without losing stamina for a short time", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillCarefulStep = Config.Bind("Skills - Tier 3 - Positive", "Enable Careful Step", false,
-            new ConfigDescription("Enables the skill that prevents you from triggering traps once a day", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillAppetite = Config.Bind("Skills - Tier 3 - Positive", "Enable Appetite", false,
-            new ConfigDescription("Enables the skill that lets you restore health by eating wood", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillScream = Config.Bind("Skills - Tier 3 - Positive", "Enable Scream", false,
-            new ConfigDescription("Enables the skill that lets you scare off nearby enemies once a day", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillAdrenaline = Config.Bind("Skills - Tier 4 - Positive", "Enable Adrenaline", false,
-            new ConfigDescription("Enables the skill that makes you deal double melee damage when close to death", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillVitality = Config.Bind("Skills - Tier 4 - Positive", "Enable Vitality", false,
-            new ConfigDescription("Enables the skill that increases your vitality", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillChameleon = Config.Bind("Skills - Tier 4 - Positive", "Enable Chameleon", false,
-            new ConfigDescription("Enables the skill that lets you become invisible to enemies when staying still",
-                null, new ConfigurationManagerAttributes { Order = i-- }));
+        PlayerSkillEagleEye = BindLocalized("Skills - Tier 1 - Positive", "Enable Eagle Eye", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillMoth = BindLocalized("Skills - Tier 1 - Positive", "Enable Moth", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillNavigator = BindLocalized("Skills - Tier 1 - Positive", "Enable Navigator", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillMushroomHealing = BindLocalized("Skills - Tier 1 - Positive", "Enable Mushroom Healing", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillAcidBlood = BindLocalized("Skills - Tier 2 - Positive", "Enable Acid Blood", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillThirdEye = BindLocalized("Skills - Tier 2 - Positive", "Enable Third Eye", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillRunner = BindLocalized("Skills - Tier 2 - Positive", "Enable Runner", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillCarefulStep = BindLocalized("Skills - Tier 3 - Positive", "Enable Careful Step", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillAppetite = BindLocalized("Skills - Tier 3 - Positive", "Enable Appetite", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillScream = BindLocalized("Skills - Tier 3 - Positive", "Enable Scream", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillAdrenaline = BindLocalized("Skills - Tier 4 - Positive", "Enable Adrenaline", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillVitality = BindLocalized("Skills - Tier 4 - Positive", "Enable Vitality", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillChameleon = BindLocalized("Skills - Tier 4 - Positive", "Enable Chameleon", false, new ConfigurationManagerAttributes { Order = i-- });
 
-        PlayerSkillShadows = Config.Bind("Skills - Tier 1 - Negative", "Enable Shadows", false,
-            new ConfigDescription("Enables the negative trait: Staying in dark areas at night can be dangerous", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillPoisonVulnerability = Config.Bind("Skills - Tier 2 - Negative", "Enable Poison Vulnerability", false,
-            new ConfigDescription("Enables the negative trait: Increased vulnerability to poison", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillFearful = Config.Bind("Skills - Tier 2 - Negative", "Enable Fearful", false,
-            new ConfigDescription("Enables the negative trait: Sight gets worse when receiving damage", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillWeakLungs = Config.Bind("Skills - Tier 2 - Negative", "Enable Weak Lungs", false,
-            new ConfigDescription("Enables the negative trait: Longer recovery after exhausting yourself", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillWeakness = Config.Bind("Skills - Tier 2 - Negative", "Enable Weakness", false,
-            new ConfigDescription("Enables the negative trait: Deal less damage when stamina is low", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillWeakRegeneration = Config.Bind("Skills - Tier 3 - Negative", "Enable Weak Regeneration", false,
-            new ConfigDescription("Enables the negative trait: Healing items are less effective", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
-        PlayerSkillShakyHands = Config.Bind("Skills - Tier 3 - Negative", "Enable Shaky Hands", false,
-            new ConfigDescription("Enables the negative trait: Decreased accuracy", null,
-                new ConfigurationManagerAttributes { Order = i-- }));
+        PlayerSkillShadows = BindLocalized("Skills - Tier 1 - Negative", "Enable Shadows", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillPoisonVulnerability = BindLocalized("Skills - Tier 2 - Negative", "Enable Poison Vulnerability", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillFearful = BindLocalized("Skills - Tier 2 - Negative", "Enable Fearful", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillWeakLungs = BindLocalized("Skills - Tier 2 - Negative", "Enable Weak Lungs", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillWeakness = BindLocalized("Skills - Tier 2 - Negative", "Enable Weakness", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillWeakRegeneration = BindLocalized("Skills - Tier 3 - Negative", "Enable Weak Regeneration", false, new ConfigurationManagerAttributes { Order = i-- });
+        PlayerSkillShakyHands = BindLocalized("Skills - Tier 3 - Negative", "Enable Shaky Hands", false, new ConfigurationManagerAttributes { Order = i-- });
 
         // Time
-        TimeModification = Config.Bind("Time", "Enable Section", false,
-            new ConfigDescription("Enable this section of the mod, This section does not require restarts", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        DaytimeFlow = Config.Bind("Time", "Daytime Flow", 1f,
-            new ConfigDescription(
-                "Set the day time interval in seconds, aka how many seconds to wait before updating the time.\nLower values make time pass faster, higher values make time pass slower.\nBe cautious: very high values make this option update very slowly, higher values make time update slower.",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        NighttimeFlow = Config.Bind("Time", "Nighttime Flow", 0.75f,
-            new ConfigDescription(
-                "Set the night time interval in seconds, aka how many seconds to wait before updating the time.\nLower values make time pass faster, higher values make time pass slower.\nBe cautious: very high values make this option update very slowly, higher values make time update slower, which includes calculating when the night starts.",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        UseCurrentTime = Config.Bind("Time", "Set Time", false,
-            new ConfigDescription("Enable this to use the config for time of day below", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CurrentTime = Config.Bind("Time", "Set Current Time", 1,
-            new ConfigDescription(
-                "(1) is day (8:01), (900) is (18:00), (1440) is end of night (set it to 1439 and then disable set time)",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        TimeStop = Config.Bind("Time", "Stop Time", false,
-            new ConfigDescription("Doesn't let time get any higher", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        ResetWell = Config.Bind("Time", "Reset Well", false,
-            new ConfigDescription("Whether or not to reset well constantly", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        TimeModification = BindLocalized("Time", "Enable Section", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        DaytimeFlow = BindLocalized("Time", "Daytime Flow", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        NighttimeFlow = BindLocalized("Time", "Nighttime Flow", 0.75f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        UseCurrentTime = BindLocalized("Time", "Set Time", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CurrentTime = BindLocalized("Time", "Set Current Time", 1, new ConfigurationManagerAttributes { Order = i -= 1 });
+        TimeStop = BindLocalized("Time", "Stop Time", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        ResetWell = BindLocalized("Time", "Reset Well", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Generator
-        GeneratorModification = Config.Bind("Generator", "Enable Section", false,
-            new ConfigDescription("Enable this section of the mod, This section does not require restarts", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        GeneratorModifier = Config.Bind("Generator", "Generator Modifier", 1f,
-            new ConfigDescription("2x is twice as fast drainage, 1x is as fast as normal, 0.5x is half as fast", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        GeneratorInfiniteFuel = Config.Bind("Generator", "Generator Infinite Fuel", false,
-            new ConfigDescription("Enable this to make the generator have infinite fuel", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        GeneratorModification = BindLocalized("Generator", "Enable Section", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        GeneratorModifier = BindLocalized("Generator", "Generator Modifier", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        GeneratorInfiniteFuel = BindLocalized("Generator", "Generator Infinite Fuel", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Camera
-        CameraModification = Config.Bind("Camera", "Enable Section", false,
-            new ConfigDescription("Enable this section of the mod, This section does not require restarts", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CameraFoV = Config.Bind("Camera", "Camera Zoom Factor", 1f,
-            new ConfigDescription(
-                "Changes the zoom factor of the camera, lower values is zoomed out, higher values is zoomed in", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CameraDisablePostFX = Config.Bind("Camera", "Disable Post FX", false,
-            new ConfigDescription("Disables Postprocess FX for the camera", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CameraDisableVignette = Config.Bind("Camera", "Disable Vignette", false,
-            new ConfigDescription("Disables the vignette around your vision", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        CameraModification = BindLocalized("Camera", "Enable Section", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CameraFoV = BindLocalized("Camera", "Camera Zoom Factor", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CameraDisablePostFX = BindLocalized("Camera", "Disable Post FX", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CameraDisableVignette = BindLocalized("Camera", "Disable Vignette", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Cheats
-        Cheats = Config.Bind("Cheats", "Enable Section", false,
-            new ConfigDescription("Enable this section of the mod, This section does not require restarts", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CheatsGiveItemName = Config.Bind("Cheats", "Give Item with Name", "",
-            new ConfigDescription("Gives this item ID when enabling the below toggle", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CheatsGiveItemAmount = Config.Bind("Cheats", "Give Item Amount", 1,
-            new ConfigDescription("Gives the above item with this specified amount", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        Cheats = BindLocalized("Cheats", "Enable Section", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CheatsGiveItemName = BindLocalized("Cheats", "Give Item with Name", "", new ConfigurationManagerAttributes { Order = i -= 1 });
+        CheatsGiveItemAmount = BindLocalized("Cheats", "Give Item Amount", 1, new ConfigurationManagerAttributes { Order = i -= 1 });
         CheatsGiveItemKeybind =
-            Config.Bind("Cheats", "Give Item Button", new KeyboardShortcut(KeyCode.G, KeyCode.LeftControl));
-        CheatsSpawnCharacterName = Config.Bind("Cheats", "Spawn Character with Name", "",
-            new ConfigDescription("Spawns this character (enemy) type around the player when enabling the below toggle",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CheatsSpawnCharacter = Config.Bind("Cheats", "Spawn Character", false,
-            new ConfigDescription(
-                "Set to true to spawn the character specified above, resets back to false after spawning", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+            BindLocalized("Cheats", "Give Item Button", new KeyboardShortcut(KeyCode.G, KeyCode.LeftControl));
+        CheatsSpawnCharacterName = BindLocalized("Cheats", "Spawn Character with Name", "", new ConfigurationManagerAttributes { Order = i -= 1 });
+        CheatsSpawnCharacter = BindLocalized("Cheats", "Spawn Character", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // UI
-        UIModification = Config.Bind("UI", "Enable Section", false,
-            new ConfigDescription("Enable this section of the mod, This section does not require restarts", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        UIDisabled = Config.Bind("UI", "Disable UI/HUD", false,
-            new ConfigDescription("Disables all HUD/UI", null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        UIDisabledHealthBar = Config.Bind("UI", "Disable Healthbar", false,
-            new ConfigDescription("Disables the healthbar for immersion", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        UIDisabledLives = Config.Bind("UI", "Disable Lives", false,
-            new ConfigDescription("Disables the lives for immersion", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        UIDisabledStaminaBar = Config.Bind("UI", "Disable Staminabar", false,
-            new ConfigDescription("Disables the stamina bar for immersion", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        UIDisabledSkillbar = Config.Bind("UI", "Disable Skillbar (current effects)", false,
-            new ConfigDescription("Disables the skill bar (current effects) for immersion", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        UIModification = BindLocalized("UI", "Enable Section", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        UIDisabled = BindLocalized("UI", "Disable UI/HUD", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        UIDisabledHealthBar = BindLocalized("UI", "Disable Healthbar", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        UIDisabledLives = BindLocalized("UI", "Disable Lives", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        UIDisabledStaminaBar = BindLocalized("UI", "Disable Staminabar", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        UIDisabledSkillbar = BindLocalized("UI", "Disable Skillbar (current effects)", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Enemies
-        DisableWormSpawn = Config.Bind("Enemies", "Disable Night Floor Gore (Requires Save Reload)", false,
-            new ConfigDescription(
-                "Disables the floor gore that spawns and kills you at night if not in a shelter. Requires Save Reload",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CreatureSpawnChanceNight = Config.Bind("Enemies", "Creature Spawn Chance During Nighttime", 1f,
-            new ConfigDescription(
-                "Multiplier for how often the night creature spawner ticks. 2 ticks twice as often, 0.5 half as often. 1 is the default",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CreatureSpawnChanceDay = Config.Bind("Enemies", "Creature Spawn Chance During Daytime", 1f,
-            new ConfigDescription(
-                "Multiplier for the day creature spawn chance roll. 2 makes each day spawn point twice as likely to spawn, 0.5 half as likely. 1 is the default",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CreatureEnemyMultiplierNight = Config.Bind("Enemies", "Creature Enemy Multiplier During Nighttime", 1f,
-            new ConfigDescription(
-                "Multiplies the amount of enemies in each night scenario. 2 doubles the enemies that can spawn during the night, 0.5 halves it. 1 is the default",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CreatureEnemyMultiplierDay = Config.Bind("Enemies", "Creature Enemy Multiplier During Daytime", 1f,
-            new ConfigDescription(
-                "Multiplies the amount of creatures each day biome spawns. 2 doubles the day creatures, 0.5 halves it. 1 is the default",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        CreaturesKnowPlayerPosition = Config.Bind("Enemies", "Creatures always know where player is", false,
-            new ConfigDescription(
-                "When enabled, every creature always knows exactly where the player is and relentlessly hunts them down, even through walls",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        DisableWormSpawn = BindLocalized("Enemies", "Disable Night Floor Gore (Requires Save Reload)", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CreatureSpawnChanceNight = BindLocalized("Enemies", "Creature Spawn Chance During Nighttime", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CreatureSpawnChanceDay = BindLocalized("Enemies", "Creature Spawn Chance During Daytime", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CreatureEnemyMultiplierNight = BindLocalized("Enemies", "Creature Enemy Multiplier During Nighttime", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CreatureEnemyMultiplierDay = BindLocalized("Enemies", "Creature Enemy Multiplier During Daytime", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        CreaturesKnowPlayerPosition = BindLocalized("Enemies", "Creatures always know where player is", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Keybinds
-        KeybindGodmode = Config.Bind("Hotkeys", "Toggle Godmode", new KeyboardShortcut(KeyCode.G, KeyCode.LeftShift));
-        KeybindNoclip = Config.Bind("Hotkeys", "Toggle Noclip", new KeyboardShortcut(KeyCode.N, KeyCode.LeftShift));
-        KeybindStamina = Config.Bind("Hotkeys", "Toggle Infinite Stamina",
-            new KeyboardShortcut(KeyCode.H, KeyCode.LeftShift));
-        KeybindTime = Config.Bind("Hotkeys", "Toggle Time Stop", new KeyboardShortcut(KeyCode.T, KeyCode.LeftShift));
-        KeybindHud = Config.Bind("Hotkeys", "Toggle HUD/UI", new KeyboardShortcut(KeyCode.P));
-        KeybindFreeCrafting = Config.Bind("Hotkeys", "Toggle Free Crafting",
-            new KeyboardShortcut(KeyCode.F, KeyCode.LeftControl));
-        KeybindCustomUi = Config.Bind("Hotkeys", "Open Customizer UI", new KeyboardShortcut(KeyCode.F2));
-        KeybindItemSpawner = Config.Bind("Hotkeys", "Open Item Spawner", new KeyboardShortcut(KeyCode.F3));
-        KeybindEnemySpawner = Config.Bind("Hotkeys", "Open Enemy Spawner", new KeyboardShortcut(KeyCode.F4));
-        KeybindEffectManager = Config.Bind("Hotkeys", "Open Effect Manager", new KeyboardShortcut(KeyCode.F5));
-        KeybindCustomData = Config.Bind("Hotkeys", "Open Custom Data", new KeyboardShortcut(KeyCode.F6));
-        KeybindUiManager = Config.Bind("Hotkeys", "Open UI Manager", new KeyboardShortcut(KeyCode.F7));
-        KeybindSaveCursorPos = Config.Bind("Hotkeys", "Save Cursor Position",
-            new KeyboardShortcut(KeyCode.F4, KeyCode.LeftShift));
-        KeybindInventoryEditor = Config.Bind("Hotkeys", "Open Inventory Editor", new KeyboardShortcut(KeyCode.F8));
+        KeybindGodmode = BindLocalized("Hotkeys", "Toggle Godmode", new KeyboardShortcut(KeyCode.G, KeyCode.LeftShift));
+        KeybindNoclip = BindLocalized("Hotkeys", "Toggle Noclip", new KeyboardShortcut(KeyCode.N, KeyCode.LeftShift));
+        KeybindStamina = BindLocalized("Hotkeys", "Toggle Infinite Stamina", new KeyboardShortcut(KeyCode.H, KeyCode.LeftShift));
+        KeybindTime = BindLocalized("Hotkeys", "Toggle Time Stop", new KeyboardShortcut(KeyCode.T, KeyCode.LeftShift));
+        KeybindHud = BindLocalized("Hotkeys", "Toggle HUD/UI", new KeyboardShortcut(KeyCode.P));
+        KeybindFreeCrafting = BindLocalized("Hotkeys", "Toggle Free Crafting", new KeyboardShortcut(KeyCode.F, KeyCode.LeftControl));
+        KeybindCustomUi = BindLocalized("Hotkeys", "Open Customizer UI", new KeyboardShortcut(KeyCode.F2));
+        KeybindItemSpawner = BindLocalized("Hotkeys", "Open Item Spawner", new KeyboardShortcut(KeyCode.F3));
+        KeybindEnemySpawner = BindLocalized("Hotkeys", "Open Enemy Spawner", new KeyboardShortcut(KeyCode.F4));
+        KeybindEffectManager = BindLocalized("Hotkeys", "Open Effect Manager", new KeyboardShortcut(KeyCode.F5));
+        KeybindCustomData = BindLocalized("Hotkeys", "Open Custom Data", new KeyboardShortcut(KeyCode.F6));
+        KeybindUiManager = BindLocalized("Hotkeys", "Open UI Manager", new KeyboardShortcut(KeyCode.F7));
+        KeybindSaveCursorPos = BindLocalized("Hotkeys", "Save Cursor Position", new KeyboardShortcut(KeyCode.F4, KeyCode.LeftShift));
+        KeybindInventoryEditor = BindLocalized("Hotkeys", "Open Inventory Editor", new KeyboardShortcut(KeyCode.F8));
         KeybindInvisible =
-            Config.Bind("Hotkeys", "Toggle Invisible", new KeyboardShortcut(KeyCode.I, KeyCode.LeftShift));
+            BindLocalized("Hotkeys", "Toggle Invisible", new KeyboardShortcut(KeyCode.I, KeyCode.LeftShift));
 
         // CustomRandomInventories
-        RandomInventoriesModification = Config.Bind("RandomInventories", "Enable Section", false,
-            new ConfigDescription(
-                "Enable this section of the mod, you can edit the RandomInventories in Customs/CustomRandomInventories.json",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        Config.Bind("RandomInventories", "Note", "ReadMePlease",
-            new ConfigDescription(
-                "Launch a save once to generate the config\nThis section also dictates the items traders have\nNew objects will be added when they load, ex. wolfman wont be added until the game loads their randominventory\nAdditional Note: You won't see changes until the next appearance of that type of inventory, I recommend starting a new save with 0.01 time scaling to generate NightTrader and WolfMan trades",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        RandomInventoriesModification = BindLocalized("RandomInventories", "Enable Section", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BindLocalized("RandomInventories", "Note", "ReadMePlease", new ConfigurationManagerAttributes { Order = i -= 1 });
         CustomRandomInventories = (JObject)GetJsonConfig(CustomRandomInventoriesPath, new JObject());
 
         // CustomLoot
-        LootModification = Config.Bind("Loot", "Enable Section", false,
-            new ConfigDescription("Enable this section of the mod, you can edit the Loot in Customs/CustomLoot.json",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        Config.Bind("Loot", "Note", "ReadMePlease",
-            new ConfigDescription(
-                "Launch a save once to generate the config\nThis section dictates which items will be added to the loot tables of inventories, set replace to true to remove the base game items.",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        LootModification = BindLocalized("Loot", "Enable Section", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BindLocalized("Loot", "Note", "ReadMePlease", new ConfigurationManagerAttributes { Order = i -= 1 });
         CustomLoot = (JObject)GetJsonConfig(CustomLootPath, new JObject());
-        MushroomRespawn = Config.Bind("Loot", "Enable Mushroom Respawn", false,
-            new ConfigDescription(
-                "When enabled, mushrooms respawn after being consumed or harvested\nThe timer is in in-game minutes and persists across saves",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        MushroomRespawnTime = Config.Bind("Loot", "Mushroom Respawn Time", 1440f,
-            new ConfigDescription(
-                "In-game minutes before a consumed mushroom respawns at its original position\n1440 = one full in-game day\nOnly used when Per Day is disabled",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        MushroomRespawnPerDay = Config.Bind("Loot", "Mushroom Respawn Per Day", false,
-            new ConfigDescription(
-                "When enabled, mushrooms respawn once per day (at the start of the new day) instead of on a timer\nOverrides the Respawn Time setting",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        LootRespawn = Config.Bind("Loot", "Enable Loot Respawn", false,
-            new ConfigDescription(
-                "When enabled, emptied containers (drawers, cabinets, etc.) respawn with fresh loot\nThe timer is in in-game minutes and persists across saves",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        LootRespawnTime = Config.Bind("Loot", "Loot Respawn Time", 1440f,
-            new ConfigDescription(
-                "In-game minutes before an emptied container respawns with fresh loot\n1440 = one full in-game day\nOnly used when Per Day is disabled",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        LootRespawnPerDay = Config.Bind("Loot", "Loot Respawn Per Day", false,
-            new ConfigDescription(
-                "When enabled, emptied containers respawn once per day (at the start of the new day) instead of on a timer\nOverrides the Respawn Time setting",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
+        MushroomRespawn = BindLocalized("Loot", "Enable Mushroom Respawn", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        MushroomRespawnTime = BindLocalized("Loot", "Mushroom Respawn Time", 1440f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        MushroomRespawnPerDay = BindLocalized("Loot", "Mushroom Respawn Per Day", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        LootRespawn = BindLocalized("Loot", "Enable Loot Respawn", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        LootRespawnTime = BindLocalized("Loot", "Loot Respawn Time", 1440f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        LootRespawnPerDay = BindLocalized("Loot", "Loot Respawn Per Day", false, new ConfigurationManagerAttributes { Order = i -= 1 });
 
         // Defenses
-        DefensesModification = Config.Bind("Defenses", "Enable Section", false,
-            new ConfigDescription(
-                "Enable this section of the mod, affects barricades (windows and doors) and traps\nMost options here do not require a save reload, exceptions are noted in their descriptions",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        DefensesLogging = Config.Bind("Defenses", "Enable Debug Logs", false,
-            new ConfigDescription(
-                "Logs original and modified values for barricades and traps, useful to verify the section works", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BearTrapRecovery = Config.Bind("Defenses", "BearTrap Recovery", true,
-            new ConfigDescription("Enables the option below", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BearTrapRecoverySwitch = Config.Bind("Defenses", "BearTrap Recover Items", true,
-            new ConfigDescription(
-                "false = beartrap disarm gives a beartrap\ntrue = beartrap disarm gives 3 scrap metal", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        ChainTrapRecovery = Config.Bind("Defenses", "ChainTrap Recovery", true,
-            new ConfigDescription("Enables the option below", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        ChainTrapRecoverySwitch = Config.Bind("Defenses", "ChainTrap Recover Items", true,
-            new ConfigDescription(
-                "false = chaintrap disarm gives a chaintrap\ntrue = chaintrap disarm gives 2 scrap metal", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BarricadeHealthModification = Config.Bind("Defenses", "Barricade Health Modification", false,
-            new ConfigDescription(
-                "Enables the barricade health multiplier below\nApplies to new barricades and existing ones on the next save load",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BarricadeHealthMultiplier = Config.Bind("Defenses", "Barricade Health Multiplier", 1f,
-            new ConfigDescription(
-                "Multiplies the max health of barricades (windows and doors) when they are barricaded\n1 = default, 2 = double health, 0.5 = half health\nOnly applies to new barricades or existing ones on the next save load",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BarricadeHealing = Config.Bind("Defenses", "Enable Barricade Healing", false,
-            new ConfigDescription(
-                "Heals damaged barricades (windows and doors) over time, applies to all barricaded windows and doors",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BarricadeHealInterval = Config.Bind("Defenses", "Barricade Heal Interval", 5f,
-            new ConfigDescription("Seconds between each barricade heal tick", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BarricadeHealPercent = Config.Bind("Defenses", "Barricade Heal Percent", 5f,
-            new ConfigDescription("How many percent of the max barricade health is healed per tick", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        OnlyPlayerCanDamageBarricades = Config.Bind("Defenses", "Only Player Can Damage Barricades", false,
-            new ConfigDescription(
-                "When enabled, enemies cannot damage barricades (windows and doors)\nOnly the player can damage them, explosions are also blocked",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BearTrapDamageModification = Config.Bind("Defenses", "Enable BearTrap Damage Modification", false,
-            new ConfigDescription(
-                "Enables the beartrap damage override below\nWhen enabled, the damage value is applied to beartraps (and mutated traps), 0 = 0 damage",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BearTrapDamage = Config.Bind("Defenses", "BearTrap Damage", 0,
-            new ConfigDescription(
-                "Damage dealt by beartraps (and mutated traps) when they trigger\nOnly applies when the damage modification is enabled above",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BearTrapAutoRecharge = Config.Bind("Defenses", "BearTrap Auto Recharge", false,
-            new ConfigDescription(
-                "When enabled, a triggered beartrap (or mutated trap) resets itself after the configured time so it can trap again\nThe trap stays in the world in its triggered state until it recharges",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        BearTrapRechargeTime = Config.Bind("Defenses", "BearTrap Recharge Time", 30f,
-            new ConfigDescription("Seconds before a triggered beartrap resets itself and can trap again", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
-        ChainTrapDamageModification = Config.Bind("Defenses", "Enable ChainTrap Damage Modification", false,
-            new ConfigDescription(
-                "Enables the chaintrap damage override below\nWhen enabled, the damage value is applied to chaintraps, 0 = 0 damage",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        ChainTrapDamage = Config.Bind("Defenses", "ChainTrap Damage", 0,
-            new ConfigDescription(
-                "Damage dealt by chaintraps when they trigger\nOnly applies when the damage modification is enabled above",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        ChainTrapAutoRecharge = Config.Bind("Defenses", "ChainTrap Auto Recharge", false,
-            new ConfigDescription(
-                "When enabled, a triggered chaintrap is placed back at the same spot after the configured time so it can trap again\nThe trap disappears like vanilla when it triggers, leaving only the chain on its victim, and the respawn works across saving and loading",
-                null, new ConfigurationManagerAttributes { Order = i -= 1 }));
-        ChainTrapRechargeTime = Config.Bind("Defenses", "ChainTrap Recharge Time", 30f,
-            new ConfigDescription("Seconds before a triggered chaintrap resets itself and can trap again", null,
-                new ConfigurationManagerAttributes { Order = i -= 1 }));
+        DefensesModification = BindLocalized("Defenses", "Enable Section", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        DefensesLogging = BindLocalized("Defenses", "Enable Debug Logs", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BearTrapRecovery = BindLocalized("Defenses", "BearTrap Recovery", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BearTrapRecoverySwitch = BindLocalized("Defenses", "BearTrap Recover Items", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        ChainTrapRecovery = BindLocalized("Defenses", "ChainTrap Recovery", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        ChainTrapRecoverySwitch = BindLocalized("Defenses", "ChainTrap Recover Items", true, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BarricadeHealthModification = BindLocalized("Defenses", "Barricade Health Modification", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BarricadeHealthMultiplier = BindLocalized("Defenses", "Barricade Health Multiplier", 1f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BarricadeHealing = BindLocalized("Defenses", "Enable Barricade Healing", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BarricadeHealInterval = BindLocalized("Defenses", "Barricade Heal Interval", 5f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BarricadeHealPercent = BindLocalized("Defenses", "Barricade Heal Percent", 5f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        OnlyPlayerCanDamageBarricades = BindLocalized("Defenses", "Only Player Can Damage Barricades", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BearTrapDamageModification = BindLocalized("Defenses", "Enable BearTrap Damage Modification", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BearTrapDamage = BindLocalized("Defenses", "BearTrap Damage", 0, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BearTrapAutoRecharge = BindLocalized("Defenses", "BearTrap Auto Recharge", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        BearTrapRechargeTime = BindLocalized("Defenses", "BearTrap Recharge Time", 30f, new ConfigurationManagerAttributes { Order = i -= 1 });
+        ChainTrapDamageModification = BindLocalized("Defenses", "Enable ChainTrap Damage Modification", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        ChainTrapDamage = BindLocalized("Defenses", "ChainTrap Damage", 0, new ConfigurationManagerAttributes { Order = i -= 1 });
+        ChainTrapAutoRecharge = BindLocalized("Defenses", "ChainTrap Auto Recharge", false, new ConfigurationManagerAttributes { Order = i -= 1 });
+        ChainTrapRechargeTime = BindLocalized("Defenses", "ChainTrap Recharge Time", 30f, new ConfigurationManagerAttributes { Order = i -= 1 });
         // ReSharper restore RedundantAssignment
+        Localization.Reload();
     }
 
     private static void MakeDefaults()
@@ -1468,6 +1086,7 @@ internal class Plugin : BaseUnityPlugin
         {
             case $"{PluginInfo.PluginGuid}.cfg":
                 Config.Reload();
+                Localization.Reload();
                 GeneratorPatch.RefreshGenerator = true;
                 PlayerPatch.RefreshPlayer = true;
                 EnemiesPatch.RefreshNightSpawnChance();

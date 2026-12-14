@@ -1,0 +1,1185 @@
+{
+    "language": "Türkçe",
+    "sections": {
+        "!Mod": "!Mod",
+        "Items": "Öğeler",
+        "CustomItems": "Özel Eşyalar",
+        "Inventories": "Envanterler",
+        "Crafting": "Üretim",
+        "Characters": "Karakterler",
+        "Effects": "Efektler",
+        "Player": "Oyuncu",
+        "Skills": "Beceriler",
+        "Skills - Tier 1 - Positive": "Beceriler - Kademe 1 - Olumlu",
+        "Skills - Tier 2 - Positive": "Beceriler - Kademe 2 - Olumlu",
+        "Skills - Tier 3 - Positive": "Beceriler - Kademe 3 - Olumlu",
+        "Skills - Tier 4 - Positive": "Beceriler - Kademe 4 - Olumlu",
+        "Skills - Tier 1 - Negative": "Beceriler - Kademe 1 - Negatif",
+        "Skills - Tier 2 - Negative": "Beceriler - Kademe 2 - Negatif",
+        "Skills - Tier 3 - Negative": "Beceriler - Kademe 3 - Negatif",
+        "Time": "Zaman",
+        "Generator": "Jeneratör",
+        "Camera": "Kamera",
+        "Cheats": "Hileler",
+        "UI": "Arayüz",
+        "Enemies": "Düşmanlar",
+        "Hotkeys": "Kısayol tuşları",
+        "RandomInventories": "Rastgele Envanterler",
+        "Loot": "Yağma",
+        "Defenses": "Savunmalar"
+    },
+    "config": {
+        "!Mod": {
+            "Thank you": {
+                "name": "teşekkür ederim",
+                "description": "Modumu indirdiğiniz için teşekkür ederim, her yapılandırma yukarıdaki açıklamasında açıklanmıştır.\nBir yapılandırmanın üzerinde yorum yoksa, bu muhtemelen önceki sürümde bulunan eski bir yapılandırmadır.\nEk olarak, özel x (json) özelliklerini kullanma konusunda yardım almak için wiki'yi github'da bulabilirsiniz."
+            },
+            "Version": {
+                "name": "Sürüm",
+                "description": "Modların sürümü, sizin için salt okunur değer"
+            },
+            "Language": {
+                "name": "Dil",
+                "description": "Mod arayüzü ve yapılandırma açıklamaları için kullanılan dil. İlk seçenek dili oyundan algılar."
+            },
+            "Enable Debug Logs": {
+                "name": "Hata Ayıklama Günlüklerini Etkinleştir",
+                "description": "Hata ayıklama mesajlarının günlüğe kaydedilip kaydedilmeyeceği, şimdilik yükleme/değişimle ilgili oyuncu bilgilerini içerir."
+            },
+            "Enable Json Reload Messages": {
+                "name": "Json Yeniden Yükleme Mesajlarını Etkinleştir",
+                "description": "Bir json dosyası yeniden yüklendiğinde hata ayıklama mesajlarının günlüğe kaydedilip kaydedilmeyeceği"
+            },
+            "Enable Debug Logs for Items": {
+                "name": "Öğeler için Hata Ayıklama Günlüklerini Etkinleştir",
+                "description": "Her öğenin günlüğe kaydedilip kaydedilmeyeceği, yalnızca oyun belirli bir öğeyi yüklerken çağrılır\nOyun tarafından yüklenen öğeler ItemLog.log klasörüne kaydedilir ve modun değiştirdiği öğeler de bepinex günlüğüne kaydedilir."
+            },
+            "Enable Debug Logs for Characters": {
+                "name": "Karakterler için Hata Ayıklama Günlüklerini Etkinleştir",
+                "description": "Oyun belirli bir karakteri yüklerken çağrılan her karakterin günlüğe kaydedilip kaydedilmeyeceği\nRS=Koşma Hızı, WS=Yürüme Hızı\nKarakterler yapılandırmasındaki genişletilmiş belgeleri okuyun"
+            },
+            "Enable Debug Logs for Workbench": {
+                "name": "Workbench için Hata Ayıklama Günlüklerini Etkinleştir",
+                "description": "Çalışma tezgahına her özel tarifin eklendiğinde günlüğe kaydedilip kaydedilmeyeceği"
+            },
+            "Always Show Key Pickers": {
+                "name": "Her Zaman Anahtar Toplayıcıları Göster",
+                "description": "Hata ayıklama, seçilen girişe eklenecek hiçbir şey kalmadığında bile Özel Veri düzenleyicisinin mevcut anahtar seçicilerini görünür tutar"
+            }
+        },
+        "Items": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, Bu bölüm kaydetme işleminin yeniden yüklenmesini gerektirir"
+            },
+            "Enable Global Stack Size": {
+                "name": "Global Yığın Boyutunu Etkinleştir",
+                "description": "Tüm öğeler için genel yığın boyutunun kullanılıp kullanılmayacağı."
+            },
+            "Global Stack Resize": {
+                "name": "Genel Yığın Yeniden Boyutlandırma",
+                "description": "Ayarlanacak tüm öğe yığını boyutlarının sayısı."
+            },
+            "Enable Global Max Durability": {
+                "name": "Küresel Maksimum Dayanıklılığı Etkinleştir",
+                "description": "Tüm öğeler için genel maksimum dayanıklılık kullanılıp kullanılmayacağı."
+            },
+            "Global Max Durability": {
+                "name": "Küresel Maksimum Dayanıklılık",
+                "description": "Ayarlanacak tüm öğelerin maksimum dayanıklılığının sayısı."
+            },
+            "Load Mod Defaults First": {
+                "name": "Önce Mod Varsayılanlarını Yükle",
+                "description": "Önce mod varsayılanlarını, sonra sahip olduğunuz gelenekleri yükleyip yüklemeyeceğiniz\nKopyalar konusunda endişelenmeyin; bunların üzerine yazılacaktır"
+            }
+        },
+        "CustomItems": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Customs/CustomItems.json'deki özel öğelerin oyuna uygulanıp uygulanmayacağı\nOyunun kendi eşya değerlerini korumak için bunu devre dışı bırakın, Eşyalar bölümünün geri kalanı çalışmaya devam eder"
+            },
+            "Note": {
+                "name": "Not",
+                "description": "Öğeler oyun yükledikçe Customs/CustomItems.json içine yazılır, oyun içi düzenleyici Özel Öğeler penceresidir\nÖnce Mod Varsayılanlarını Yükle, ModDefaults/CustomItems.json içindeki modun kendi varsayılanlarının dosyanızdan önce uygulanıp uygulanmayacağına karar verir"
+            }
+        },
+        "Inventories": {
+            "Remove Excess Slots": {
+                "name": "Fazla Yuvaları Kaldır",
+                "description": "Belirlediğiniz envanterin dışındaki slotların kaldırılıp kaldırılmayacağı. Örneğin, envanterinizi 9x9'a (81 yuva) ayarladınız ancak daha önceki bir modun daha büyük bir şey yapmasını sağladınız ve ekstra 128 yuva gibi bir şeyiniz var, bu seçeneği etkinleştirmek bu fazla yuvaları kaldıracak ve 9x9'a (81) indirecektir."
+            },
+            "Enable Workbench Modification": {
+                "name": "Çalışma Tezgahı Değişikliğini Etkinleştir",
+                "description": "Tezgah Modifikasyonunu etkinleştirir. Yeni çalışma tezgahına yer açmak için Crafting değişikliğiyle etkinleştirin"
+            },
+            "Storage X Offset": {
+                "name": "Depolama X Ofseti",
+                "description": "Tezgah depolaması için X eksenindeki pikseller (sol negatif/sağ pozitif)"
+            },
+            "Storage Z Offset": {
+                "name": "Depolama Z Ofseti",
+                "description": "Tezgah depolaması için Z eksenindeki piksel ofseti (yukarı pozitif/aşağı negatif)"
+            },
+            "Workbench Right Slots": {
+                "name": "Tezgah Sağ Yuvaları",
+                "description": "Tezgahın sağındaki yuvaları belirleyen sayı"
+            },
+            "Workbench Down Slots": {
+                "name": "Tezgah Aşağı Yuvaları",
+                "description": "Tezgahtaki yuvaları aşağıya doğru belirleyen sayı"
+            },
+            "Enable Inventory Modification": {
+                "name": "Envanter Değişikliğini Etkinleştir",
+                "description": "Envanter Değişikliğini Etkinleştir"
+            },
+            "Inventory Right Slots": {
+                "name": "Envanter Hakkı Yuvaları",
+                "description": "Sağdaki envanterdeki yuvaları belirleyen sayı"
+            },
+            "Inventory Down Slots": {
+                "name": "Envanter Aşağı Yuvaları",
+                "description": "Envanterdeki slotları aşağıya doğru belirleyen sayı"
+            },
+            "Enable Hotbar Modification": {
+                "name": "Hotbar Değişikliğini Etkinleştir",
+                "description": "Hotbar Değişikliğini Etkinleştir\nEtkinleşmesi için kaydetmenin yeniden yüklenmesi gerekir (Menüye Dön > Yük Kaydetme)"
+            },
+            "Hotbar Right Slots": {
+                "name": "Hotbar Sağ Yuvaları",
+                "description": "Hotbar'da sağdaki yuvaları belirleyen sayı.\nEtkinleşmesi için kaydetmenin yeniden yüklenmesi gerekir (Menüye Dön > Yük Kaydetme)"
+            },
+            "Hotbar Down Slots": {
+                "name": "Hotbar Aşağı Yuvaları",
+                "description": "Hotbar'daki yuvaları aşağıya doğru belirleyen sayı.\nEtkinleşmesi için kaydetmenin yeniden yüklenmesi gerekir (Menüye Dön > Yük Kaydetme)"
+            },
+            "Enable Trader Modification": {
+                "name": "Yatırımcı Değişikliğini Etkinleştir",
+                "description": "Yatırımcı Değişikliğini Etkinleştir"
+            },
+            "Trader Right Slots": {
+                "name": "Yatırımcı Hakkı Slotları",
+                "description": "Sağdaki Yatırımcılardaki slotları belirleyen sayı."
+            },
+            "Trader Down Slots": {
+                "name": "Trader Down Slotları",
+                "description": "Yatırımcılardaki slotları aşağıya doğru belirleyen sayı."
+            },
+            "TraderInventory Window X Offset": {
+                "name": "TraderEnvanter Penceresi X Dengesi",
+                "description": "Tüccar envanter penceresi için X eksenindeki pikseller (sol negatif/sağ pozitif)"
+            },
+            "TraderInventory Window Z Offset": {
+                "name": "TraderEnvanter Penceresi Z Dengesi",
+                "description": "Tüccar envanter penceresi için Z eksenindeki pikseller (yukarı pozitif/aşağı negatif)"
+            },
+            "TraderSell Window X Offset": {
+                "name": "TraderSatış Penceresi X Dengesi",
+                "description": "Satış penceresi için X eksenindeki piksel uzaklığı (sol negatif/sağ pozitif)"
+            },
+            "TraderSell Window Z Offset": {
+                "name": "TraderSatış Penceresi Z Dengesi",
+                "description": "Satış penceresi için Z eksenindeki pikseller (yukarı pozitif/aşağı negatif)"
+            },
+            "TraderBuy Window X Offset": {
+                "name": "TraderBuy Pencere X Dengesi",
+                "description": "Satın alma penceresi için X eksenindeki pikseller (sol negatif/sağ pozitif)"
+            },
+            "TraderBuy Window Z Offset": {
+                "name": "TraderBuy Penceresi Z Ofseti",
+                "description": "Satın alma penceresi için Z eksenindeki pikseller (yukarı pozitif/aşağı negatif)"
+            },
+            "TraderClose Button X Offset": {
+                "name": "TraderClose Düğmesi X Ofseti",
+                "description": "Kapat düğmesi için X eksenindeki piksel uzaklığı (sol negatif/sağ pozitif)"
+            },
+            "TraderClose Button Z Offset": {
+                "name": "TraderKapat Düğmesi Z Ofseti",
+                "description": "Kapat düğmesi için Z eksenindeki piksel uzaklığı (yukarı pozitif/aşağı negatif)"
+            },
+            "Enable Crafting Modification": {
+                "name": "Üretim Değişikliğini Etkinleştir",
+                "description": "Üretim Değişikliğini Etkinleştir"
+            },
+            "Crafting Window X Offset": {
+                "name": "Pencere X Uzaklığını Oluşturma",
+                "description": "Tezgah hazırlama penceresi için X eksenindeki piksel uzaklığı (sol negatif/sağ pozitif)"
+            },
+            "Crafting Window Z Offset": {
+                "name": "Pencere Z Uzaklığı Oluşturma",
+                "description": "Tezgah hazırlama penceresi için Z eksenindeki piksel uzaklığı (yukarı pozitif/aşağı negatif)"
+            },
+            "Crafting Window Right Slots": {
+                "name": "Pencere Sağ Yuvalarını Hazırlamak",
+                "description": "Sağdaki Üretim penceresindeki yuvaları belirleyen sayı."
+            },
+            "Crafting Window Down Slots": {
+                "name": "Pencere Aşağı Yuvaları Hazırlamak",
+                "description": "Üretim penceresindeki yuvaları aşağıya doğru belirleyen sayı."
+            }
+        },
+        "Crafting": {
+            "Enable Free Crafting": {
+                "name": "Ücretsiz Üretimi Etkinleştir",
+                "description": "Etkinleştirildiğinde tüm üretim tariflerinin hiçbir maliyeti yoktur."
+            },
+            "Enable Crafting Recipes Modification": {
+                "name": "Üretim Tariflerinde Değişiklik Yapılmasını Etkinleştir",
+                "description": "Üretim Değişikliğini Etkinleştir"
+            },
+            "Load Mod Defaults First": {
+                "name": "Önce Mod Varsayılanlarını Yükle",
+                "description": "Önce mod varsayılanlarını, sonra sahip olduğunuz gelenekleri yükleyip yüklemeyeceğiniz\nKopyalar konusunda endişelenmeyin; bunların üzerine yazılacaktır"
+            },
+            "Try to load unused items": {
+                "name": "Kullanılmayan öğeleri yüklemeyi deneyin",
+                "description": "Kullanılmayan öğeleri yine de yüklemeyi deneyin\nUYARI: Bu büyük olasılıkla çalışma tezgahınızın kırılmasıyla sonuçlanacaktır; riski size ait olmak üzere kullanın"
+            },
+            "Note1": {
+                "name": "Not1",
+                "description": "Bu bölüm özel tariflerden sorumludur. 2. bölümdeyseniz bazı tariflerin 2. açılışta yüklenebileceğini unutmayın, bunun nedeni oyunun öğeleri yükleme şeklidir."
+            },
+            "Note2": {
+                "name": "Not2",
+                "description": "givesamount yalnızca bazı öğeler için çalışır, bunu neyin gerektirdiğinden emin değilim."
+            }
+        },
+        "Characters": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, Customs/CustomCharacters.json içindeki karakterleri düzenleyebilirsiniz."
+            },
+            "Note": {
+                "name": "Not",
+                "description": "Yapılandırmayı oluşturmak için kaydetme işlemini bir kez başlatın\nVarsayılan olarak eklenenden daha fazla saldırı eklemeyin; bu, indeksleme hatasına neden olacağından hasar değişikliğini iptal edecektir.\nDeğer 0 olduğunda BarricadeDamage'nin yüklenmesi kısıtlanır\nbarikat hasarına sahip bir karakter olması durumunda ancak eklentim bunu okuyamazsa, 0 atayacaktır\nyani barikat hasarında herhangi bir sorun yaşanırsa bu, köpek gibi bir şeyin barikatlara hala zarar verebileceğini garanti eder"
+            }
+        },
+        "Effects": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Bölümü Etkinleştir"
+            },
+            "Note": {
+                "name": "Not",
+                "description": "Efektler, siz onları alırken özel yapılandırmanıza kaydedilecektir"
+            },
+            "Effect Type": {
+                "name": "Efekt Türü",
+                "description": "Aşağıdaki düğmelerle uygulanacak veya kaldırılacak efekt türü. Herhangi bir CharacterEffectType numaralandırma adı işe yarar, ör. speed, strength, nightVision, poison, bleeding, invulnerability"
+            },
+            "Effect Duration": {
+                "name": "Etki Süresi",
+                "description": "Etkinin saniye cinsinden süresi, 0 kalıcı anlamına gelir"
+            },
+            "Effect Modifier": {
+                "name": "Efekt Değiştirici",
+                "description": "Efekt değiştiricinin ne yaptığı efekt türüne bağlıdır; ör. hız 2 çift hız anlamına gelir"
+            },
+            "Effect Interval": {
+                "name": "Efekt Aralığı",
+                "description": "Zehir ve kanama gibi etkiler tarafından kullanılan saniye cinsinden etki aralığı"
+            },
+            "Apply Effect": {
+                "name": "Efekt Uygula",
+                "description": "Yukarıda belirtilen efekti oynatıcıya uygulamak için true olarak ayarlayın, uygulandıktan sonra tekrar false olarak sıfırlanır"
+            },
+            "Remove Effect": {
+                "name": "Efekti Kaldır",
+                "description": "Yukarıda belirtilen efekt türünü oynatıcıdan kaldırmak için true olarak ayarlayın, kaldırdıktan sonra tekrar false olarak sıfırlanır"
+            },
+            "Remove All Effects": {
+                "name": "Tüm Efektleri Kaldır",
+                "description": "Müzikçalardan tüm efektleri kaldırmak için true olarak ayarlayın, kaldırdıktan sonra tekrar false olarak sıfırlayın"
+            }
+        },
+        "Player": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, Bu bölüm yeniden başlatma gerektirmez"
+            },
+            "Player FoV": {
+                "name": "Oyuncu Görüşü",
+                "description": "Oyuncularınızın görüş alanını ayarlayın (370 önerilir, her zaman her şeyi görmek istiyorsanız 720'ye ayarlayın)"
+            },
+            "Player FoV at Night Only": {
+                "name": "Yalnızca Geceleri Oyuncu Görüş Alanı",
+                "description": "Etkinleştirildiğinde, yukarıdaki Oyuncu Görüşü yalnızca gece boyunca uygulanır\nOyunun varsayılan FoV'si gün boyunca kullanılır, böylece gün ışığında normal görüşe ve yalnızca karanlıkta geniş FoV'ye sahip olursunuz."
+            },
+            "Player Sight Distance": {
+                "name": "Oyuncu Görüş Mesafesi",
+                "description": "Oyuncuların görüşünü ayarlayın, yalnızca normal görüşü etkiler"
+            },
+            "Player Eagle Eye Distance": {
+                "name": "Oyuncu Kartal Göz Mesafesi",
+                "description": "Oyuncuların görüşünü ayarlayın, yalnızca uzak görüşü etkiler"
+            },
+            "Cant Get Interrupted": {
+                "name": "Kesintiye Ulaşamıyorum",
+                "description": "true olarak ayarlanırsa şaşkına dönemezsiniz, imlecinizin rengi sıfırlanır ancak hâlâ şarjlı olduğunuzu unutmayın, sadece bunu göstermez"
+            },
+            "Max Stamina": {
+                "name": "Maksimum Dayanıklılık",
+                "description": "Maksimum dayanıklılığınızı ayarlayın"
+            },
+            "Stamina Drain Value": {
+                "name": "Dayanıklılık Boşalması Değeri",
+                "description": "Koşarken tıklama başına tüketilen dayanıklılık miktarı. Koşarken kaybedeceğiniz dayanıklılık miktarı. Bu değeri yükseltmek, dayanıklılığınızın tıklama başına daha fazla tükenmesine neden olur, düşürmek ise, tıklama başına dayanıklılığınızın tükenmesine neden olur."
+            },
+            "Stamina Regen Value": {
+                "name": "Dayanıklılık Yenilenme Değeri",
+                "description": "Tıklama başına yenilenen dayanıklılık miktarı. Dayanıklılığınız her yenilendiğinde kazanacağınız dayanıklılık miktarı. Bu değeri yükseltmek dayanıklılığınızın tıklama başına daha fazla yenilenmesini sağlar, düşürmek ise dayanıklılığınızın tıklama başına daha az yenilenmesini sağlar."
+            },
+            "Infinite Stamina": {
+                "name": "Sonsuz Dayanıklılık",
+                "description": "Her güncellemede dayanıklılığınız en üst düzeye çıkarılır"
+            },
+            "Infinite Stamina Effect": {
+                "name": "Sonsuz Dayanıklılık Etkisi",
+                "description": "Sonsuz dayanıklılık efektinin çizilip çizilmeyeceği"
+            },
+            "Max Health": {
+                "name": "Maksimum Sağlık",
+                "description": "Maksimum sağlığınızı ayarlayın"
+            },
+            "Health Regen Interval": {
+                "name": "Sağlık Yenilenme Aralığı",
+                "description": "Sağlık yenileme işaretleri arasındaki saniye cinsinden aralık"
+            },
+            "Health Regen Value": {
+                "name": "Sağlık Yenilenme Değeri",
+                "description": "Tik başına yenilenen sağlık miktarı"
+            },
+            "Health Regen Modifier": {
+                "name": "Sağlık Yenileme Değiştirici",
+                "description": "Sağlık yenileme değeri çarpanı"
+            },
+            "Enable Godmode": {
+                "name": "Tanrı Modu'nu etkinleştir",
+                "description": "Sizi yenilmez kılar ve her güncellemede sağlığınızı en üst düzeye çıkarır"
+            },
+            "Enable Noclip": {
+                "name": "Noclip'i etkinleştir",
+                "description": "Duvarlardan geçmenizi sağlar"
+            },
+            "Invisible": {
+                "name": "Görünmez",
+                "description": "Sizi yaratıklara karşı görünmez kılar, size saldırmayı bırakırlar ve sizi görmezden gelirler. Kısayol Tuşları bölümündeki kısayol tuşuyla değiştirilebilir"
+            },
+            "Can see behind walls": {
+                "name": "Duvarların arkasını görebilir",
+                "description": "Görüşünüz artık duvarlar tarafından engellenmiyor, arkalarındaki yaratıkları ve nesneleri görebiliyorsunuz"
+            },
+            "Walk Speed": {
+                "name": "Yürüyüş Hızı",
+                "description": "Yürüyüş hızınızı ayarlayın"
+            },
+            "Run Speed": {
+                "name": "Koşu Hızı",
+                "description": "Koşu hızınızı ayarlayın"
+            },
+            "Run Speed Modifier": {
+                "name": "Çalıştırma Hızı Değiştirici",
+                "description": "Koşu hızınızı bu değerle çarpar"
+            }
+        },
+        "Skills": {
+            "Enable modification of skills": {
+                "name": "Becerilerin değiştirilmesini etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirir"
+            },
+            "README": {
+                "name": "BENİOKU",
+                "description": "Bu bölüm becerilerden sorumludur, yukarıdakileri etkinleştirerek oyundaki tüm becerileri de devre dışı bırakmış olursunuz, istediklerinizi etkinleştirmeniz gerekir."
+            }
+        },
+        "Skills - Tier 1 - Positive": {
+            "Enable Eagle Eye": {
+                "name": "Kartal Gözünü Etkinleştir",
+                "description": "Daha uzağı görmenizi sağlayan beceriyi etkinleştirir"
+            },
+            "Enable Moth": {
+                "name": "Güveyi Etkinleştir",
+                "description": "Elektrik ışığının yanında durarak iyileşmenizi sağlayan beceriyi etkinleştirir"
+            },
+            "Enable Navigator": {
+                "name": "Gezgini Etkinleştir",
+                "description": "Haritada mevcut konumunuzu öğrenmenizi sağlayan beceriyi etkinleştirir"
+            },
+            "Enable Mushroom Healing": {
+                "name": "Mantar Şifasını Etkinleştir",
+                "description": "Mantar yiyerek iyileşmenizi sağlayan beceriyi etkinleştirir"
+            }
+        },
+        "Skills - Tier 2 - Positive": {
+            "Enable Acid Blood": {
+                "name": "Asit Kanını Etkinleştir",
+                "description": "Düşmanlarınızın kanını acıtacak beceriyi etkinleştirir"
+            },
+            "Enable Third Eye": {
+                "name": "Üçüncü Gözü Etkinleştir",
+                "description": "Yaklaşık bir dakika boyunca etrafınızı görmenizi sağlayan beceriyi etkinleştirir"
+            },
+            "Enable Runner": {
+                "name": "Runner'ı Etkinleştir",
+                "description": "Kısa süreliğine dayanıklılığınızı kaybetmeden koşmanızı sağlayan beceriyi etkinleştirir"
+            }
+        },
+        "Skills - Tier 3 - Positive": {
+            "Enable Careful Step": {
+                "name": "Dikkatli Adımı Etkinleştir",
+                "description": "Günde bir kez tuzakları tetiklemenizi önleyen beceriyi etkinleştirir"
+            },
+            "Enable Appetite": {
+                "name": "İştahı Etkinleştir",
+                "description": "Odun yiyerek sağlığınıza kavuşmanızı sağlayan beceriyi etkinleştirir"
+            },
+            "Enable Scream": {
+                "name": "Çığlığı Etkinleştir",
+                "description": "Yakındaki düşmanları günde bir kez korkutmanızı sağlayan beceriyi etkinleştirir"
+            }
+        },
+        "Skills - Tier 4 - Positive": {
+            "Enable Adrenaline": {
+                "name": "Adrenalini Etkinleştir",
+                "description": "Ölüme yaklaştığınızda iki kat yakın dövüş hasarı vermenizi sağlayan beceriyi etkinleştirir"
+            },
+            "Enable Vitality": {
+                "name": "Canlılığı Etkinleştir",
+                "description": "Canlılığınızı artıran beceriyi etkinleştirir"
+            },
+            "Enable Chameleon": {
+                "name": "Bukalemun'u etkinleştir",
+                "description": "Hareketsiz kaldığınızda düşmanlara görünmez olmanızı sağlayan beceriyi etkinleştirir"
+            }
+        },
+        "Skills - Tier 1 - Negative": {
+            "Enable Shadows": {
+                "name": "Gölgeleri Etkinleştir",
+                "description": "Olumsuz özelliği etkinleştirir: Geceleri karanlık alanlarda kalmak tehlikeli olabilir"
+            }
+        },
+        "Skills - Tier 2 - Negative": {
+            "Enable Poison Vulnerability": {
+                "name": "Zehir Güvenlik Açığı Etkinleştir",
+                "description": "Negatif özelliği etkinleştirir: Zehirlenmeye karşı artan hassasiyet"
+            },
+            "Enable Fearful": {
+                "name": "Fearful'u Etkinleştir",
+                "description": "Negatif özelliği etkinleştirir: Hasar alındığında görüş kötüleşir"
+            },
+            "Enable Weak Lungs": {
+                "name": "Zayıf Akciğerleri Etkinleştir",
+                "description": "Negatif özelliği etkinleştirir: Kendinizi yorduktan sonra daha uzun iyileşme"
+            },
+            "Enable Weakness": {
+                "name": "Zayıflığı Etkinleştir",
+                "description": "Negatif özelliği etkinleştirir: Dayanıklılık düşük olduğunda daha az hasar verin"
+            }
+        },
+        "Skills - Tier 3 - Negative": {
+            "Enable Weak Regeneration": {
+                "name": "Zayıf Yenilenmeyi Etkinleştir",
+                "description": "Negatif özelliği etkinleştirir: İyileştirici öğeler daha az etkilidir"
+            },
+            "Enable Shaky Hands": {
+                "name": "Titreyen Elleri Etkinleştir",
+                "description": "Negatif özelliği etkinleştirir: Azalan doğruluk"
+            }
+        },
+        "Time": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, Bu bölüm yeniden başlatma gerektirmez"
+            },
+            "Daytime Flow": {
+                "name": "Gündüz Akışı",
+                "description": "Gün zaman aralığını saniye cinsinden, yani saati güncellemeden önce kaç saniye bekleneceğini ayarlayın.\nDüşük değerler zamanın daha hızlı geçmesini, yüksek değerler ise zamanın daha yavaş geçmesini sağlar.\nDikkatli olun: çok yüksek değerler bu seçeneğin güncellenmesini çok yavaş hale getirir, daha yüksek değerler ise zaman güncellemesini yavaşlatır."
+            },
+            "Nighttime Flow": {
+                "name": "Gece Akışı",
+                "description": "Gece saat aralığını saniye cinsinden, yani saati güncellemeden önce kaç saniye bekleneceğini ayarlayın.\nDüşük değerler zamanın daha hızlı geçmesini, yüksek değerler ise zamanın daha yavaş geçmesini sağlar.\nDikkatli olun: çok yüksek değerler bu seçeneğin güncellenmesini çok yavaş hale getirir, daha yüksek değerler ise zaman güncellemesini yavaşlatır; buna gecenin ne zaman başlayacağının hesaplanması da dahildir."
+            },
+            "Set Time": {
+                "name": "Zamanı Ayarla",
+                "description": "Aşağıdaki günün saatine göre yapılandırmayı kullanmak için bunu etkinleştirin"
+            },
+            "Set Current Time": {
+                "name": "Geçerli Saati Ayarla",
+                "description": "(1) gündüzdür (8:01), (900) (18:00), (1440) gecenin sonudur (1439'a ayarlayın ve ardından ayarlanan zamanı devre dışı bırakın)"
+            },
+            "Stop Time": {
+                "name": "Zamanı Durdur",
+                "description": "Zamanın daha da yükselmesine izin vermiyor"
+            },
+            "Reset Well": {
+                "name": "Kuyu Sıfırla",
+                "description": "Sürekli olarak iyi bir şekilde sıfırlanıp sıfırlanmayacağı"
+            }
+        },
+        "Generator": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, Bu bölüm yeniden başlatma gerektirmez"
+            },
+            "Generator Modifier": {
+                "name": "Jeneratör Değiştirici",
+                "description": "2x iki kat daha hızlı drenaj, 1x normalin daha hızlı, 0,5x ise yarısı kadar hızlı"
+            },
+            "Generator Infinite Fuel": {
+                "name": "Jeneratör Sonsuz Yakıt",
+                "description": "Jeneratörün sonsuz yakıta sahip olmasını sağlamak için bunu etkinleştirin"
+            }
+        },
+        "Camera": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, Bu bölüm yeniden başlatma gerektirmez"
+            },
+            "Camera Zoom Factor": {
+                "name": "Kamera Yakınlaştırma Faktörü",
+                "description": "Kameranın yakınlaştırma faktörünü değiştirir, düşük değerler uzaklaştırılır, yüksek değerler yakınlaştırılır"
+            },
+            "Disable Post FX": {
+                "name": "Post FX'i devre dışı bırak",
+                "description": "Kamera için Postprocess FX'i devre dışı bırakır"
+            },
+            "Disable Vignette": {
+                "name": "Vignette'i devre dışı bırak",
+                "description": "Görüşünüzün etrafındaki vinyeti devre dışı bırakır"
+            }
+        },
+        "Cheats": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, Bu bölüm yeniden başlatma gerektirmez"
+            },
+            "Give Item with Name": {
+                "name": "Öğeyi Adıyla Ver",
+                "description": "Aşağıdaki geçiş etkinleştirildiğinde bu öğe kimliğini verir"
+            },
+            "Give Item Amount": {
+                "name": "Ürün Tutarını Verin",
+                "description": "Yukarıdaki öğeyi bu belirtilen miktarla verir"
+            },
+            "Give Item Button": {
+                "name": "Öğeyi Ver Düğmesi",
+                "description": ""
+            },
+            "Spawn Character with Name": {
+                "name": "İsimli Karakter Oluşturma",
+                "description": "Aşağıdaki geçiş etkinleştirildiğinde bu karakter (düşman) türünü oynatıcının etrafında ortaya çıkarır"
+            },
+            "Spawn Character": {
+                "name": "Doğma Karakteri",
+                "description": "Yukarıda belirtilen karakteri oluşturmak için true olarak ayarlayın, doğduktan sonra tekrar false olarak sıfırlanır"
+            }
+        },
+        "UI": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, Bu bölüm yeniden başlatma gerektirmez"
+            },
+            "Disable UI/HUD": {
+                "name": "UI/HUD'yi devre dışı bırak",
+                "description": "Tüm HUD/UI'yi devre dışı bırakır"
+            },
+            "Disable Healthbar": {
+                "name": "Healthbar'ı devre dışı bırak",
+                "description": "Daldırma için sağlık çubuğunu devre dışı bırakır"
+            },
+            "Disable Lives": {
+                "name": "Hayatları Devre Dışı Bırak",
+                "description": "Daldırma için hayatları devre dışı bırakır"
+            },
+            "Disable Staminabar": {
+                "name": "Staminabar'ı devre dışı bırak",
+                "description": "Daldırma için dayanıklılık çubuğunu devre dışı bırakır"
+            },
+            "Disable Skillbar (current effects)": {
+                "name": "Skillbar'ı devre dışı bırak (mevcut efektler)",
+                "description": "Sürükleme için beceri çubuğunu (mevcut efektler) devre dışı bırakır"
+            }
+        },
+        "Enemies": {
+            "Disable Night Floor Gore (Requires Save Reload)": {
+                "name": "Night Floor Gore'u devre dışı bırakın (Kaydetmenin Yeniden Yüklenmesi Gerekir)",
+                "description": "Bir barınakta olmasa bile geceleri ortaya çıkan ve sizi öldüren zemin kanını devre dışı bırakır. Kaydetmeyi Yeniden Yüklemeyi gerektirir"
+            },
+            "Creature Spawn Chance During Nighttime": {
+                "name": "Gece Boyunca Yaratık Yumurtlama Şansı",
+                "description": "Gece yaratığı yumurtlama yerinin ne sıklıkta tıkırdadığını gösteren çarpan. 2 tik iki kat daha sık, 0,5 yarısı kadar sıklıkta. 1 varsayılandır"
+            },
+            "Creature Spawn Chance During Daytime": {
+                "name": "Gündüz Yaratık Yumurtlama Şansı",
+                "description": "Yaratığın ortaya çıkma şansının gün içindeki çarpanı. 2, her gün ortaya çıkma noktasını iki kat daha fazla, 0,5 yarısı kadar daha muhtemel hale getirir. 1 varsayılandır"
+            },
+            "Creature Enemy Multiplier During Nighttime": {
+                "name": "Gece Boyunca Yaratık Düşman Çarpanı",
+                "description": "Her gece senaryosunda düşman sayısını katlar. 2 gece boyunca ortaya çıkabilecek düşmanları iki katına çıkarır, 0,5 ise yarıya indirir. 1 varsayılandır"
+            },
+            "Creature Enemy Multiplier During Daytime": {
+                "name": "Gündüz Yaratık Düşman Çarpanı",
+                "description": "Biyomun her gün ortaya çıkardığı yaratık sayısını katlar. 2, gündüz canlılarını ikiye katlar, 0,5 ise yarıya indirir. 1 varsayılandır"
+            },
+            "Creatures always know where player is": {
+                "name": "Yaratıklar her zaman oyuncunun nerede olduğunu bilir",
+                "description": "Etkinleştirildiğinde, her yaratık her zaman oyuncunun tam olarak nerede olduğunu bilir ve duvarların arkasından bile durmaksızın onları avlar."
+            }
+        },
+        "Hotkeys": {
+            "Toggle Godmode": {
+                "name": "Tanrı Modu'nu aç/kapat",
+                "description": ""
+            },
+            "Toggle Noclip": {
+                "name": "Noclip'i değiştir",
+                "description": ""
+            },
+            "Toggle Infinite Stamina": {
+                "name": "Sonsuz Dayanıklılığı Aç/Kapat",
+                "description": ""
+            },
+            "Toggle Time Stop": {
+                "name": "Zaman Durdurmayı Değiştir",
+                "description": ""
+            },
+            "Toggle HUD/UI": {
+                "name": "HUD/UI'yi değiştir",
+                "description": ""
+            },
+            "Toggle Free Crafting": {
+                "name": "Ücretsiz Üretimi Aç / Kapat",
+                "description": ""
+            },
+            "Open Customizer UI": {
+                "name": "Özelleştirici kullanıcı arayüzünü aç",
+                "description": ""
+            },
+            "Open Item Spawner": {
+                "name": "Öğe Oluşturucuyu Aç",
+                "description": ""
+            },
+            "Open Enemy Spawner": {
+                "name": "Düşman Doğma Yerini Aç",
+                "description": ""
+            },
+            "Open Effect Manager": {
+                "name": "Açık Efekt Yöneticisi",
+                "description": ""
+            },
+            "Open Custom Data": {
+                "name": "Özel Verileri Aç",
+                "description": ""
+            },
+            "Open UI Manager": {
+                "name": "Kullanıcı Arayüzü Yöneticisini Aç",
+                "description": ""
+            },
+            "Save Cursor Position": {
+                "name": "İmleç Konumunu Kaydet",
+                "description": ""
+            },
+            "Open Inventory Editor": {
+                "name": "Envanter Düzenleyiciyi Aç",
+                "description": ""
+            },
+            "Toggle Invisible": {
+                "name": "Görünmezliği Aç/Kapat",
+                "description": ""
+            }
+        },
+        "RandomInventories": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, RandomInventories'yi Customs/CustomRandomInventories.json içinde düzenleyebilirsiniz."
+            },
+            "Note": {
+                "name": "Not",
+                "description": "Yapılandırmayı oluşturmak için kaydetme işlemini bir kez başlatın\nBu bölüm aynı zamanda tüccarların sahip olduğu eşyaları da belirtir.\nYeni nesneler yüklendiklerinde eklenecektir, örneğin. Wolfman, oyun rastgele envanterini yükleyene kadar eklenmeyecek\nEk Not: Bu tür envanterin bir sonraki görünümüne kadar değişiklikleri görmezsiniz. NightTrader ve WolfMan işlemleri oluşturmak için 0,01 zaman ölçeklendirmeli yeni bir kaydetmeye başlamanızı öneririm."
+            }
+        },
+        "Loot": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, Loot'u Customs/CustomLoot.json'da düzenleyebilirsiniz."
+            },
+            "Note": {
+                "name": "Not",
+                "description": "Yapılandırmayı oluşturmak için kaydetme işlemini bir kez başlatın\nBu bölüm, envanterlerin ganimet tablolarına hangi öğelerin ekleneceğini belirtir; temel oyun öğelerini kaldırmak için değiştirmeyi true olarak ayarlayın."
+            },
+            "Enable Mushroom Respawn": {
+                "name": "Mantarın Yeniden Doğuşunu Etkinleştir",
+                "description": "Etkinleştirildiğinde mantarlar tüketildikten veya toplandıktan sonra yeniden doğar\nZamanlayıcı oyun içi dakika cinsindendir ve kaydetmeler boyunca devam eder"
+            },
+            "Mushroom Respawn Time": {
+                "name": "Mantar Yeniden Doğma Zamanı",
+                "description": "Tüketilen bir mantarın orijinal konumunda yeniden doğmasından önceki oyun içi dakikalar\n1440 = bir tam oyun içi gün\nYalnızca Günlük Başına devre dışı bırakıldığında kullanılır"
+            },
+            "Mushroom Respawn Per Day": {
+                "name": "Günlük Mantar Yeniden Doğma Sayısı",
+                "description": "Etkinleştirildiğinde, mantarlar zamanlayıcı yerine günde bir kez (yeni günün başlangıcında) yeniden doğar\nYeniden Doğma Süresi ayarını geçersiz kılar"
+            },
+            "Enable Loot Respawn": {
+                "name": "Ganimet Yeniden Doğuşunu Etkinleştir",
+                "description": "Etkinleştirildiğinde, boş kaplar (çekmeceler, dolaplar vb.) yeni ganimetlerle yeniden doğar\nZamanlayıcı oyun içi dakika cinsindendir ve kaydetmeler boyunca devam eder"
+            },
+            "Loot Respawn Time": {
+                "name": "Ganimet Yeniden Doğma Süresi",
+                "description": "Boşaltılmış bir konteynerin yeni ganimetlerle yeniden doğmasından önceki oyun içi dakikalar\n1440 = bir tam oyun içi gün\nYalnızca Günlük Başına devre dışı bırakıldığında kullanılır"
+            },
+            "Loot Respawn Per Day": {
+                "name": "Günlük Yeniden Doğma Sayısı",
+                "description": "Etkinleştirildiğinde, boşaltılan konteynerler zamanlayıcı yerine günde bir kez (yeni günün başlangıcında) yeniden doğar\nYeniden Doğma Süresi ayarını geçersiz kılar"
+            }
+        },
+        "Defenses": {
+            "Enable Section": {
+                "name": "Bölümü Etkinleştir",
+                "description": "Modun bu bölümünü etkinleştirin, barikatları (pencereler ve kapılar) ve tuzakları etkiler\nBuradaki seçeneklerin çoğu, kaydetme işleminin yeniden yüklenmesini gerektirmez; istisnalar açıklamalarında belirtilmiştir"
+            },
+            "Enable Debug Logs": {
+                "name": "Hata Ayıklama Günlüklerini Etkinleştir",
+                "description": "Barikatlar ve tuzaklar için orijinal ve değiştirilmiş değerleri günlüğe kaydeder; bölümün çalıştığını doğrulamak için faydalıdır"
+            },
+            "BearTrap Recovery": {
+                "name": "BearTrap Kurtarma",
+                "description": "Aşağıdaki seçeneği etkinleştirir"
+            },
+            "BearTrap Recover Items": {
+                "name": "BearTrap Öğeleri Kurtar",
+                "description": "false = ayı tuzağı etkisiz hale getirilmesi ayı tuzağı verir\ntrue = Ayı tuzağı etkisiz hale getirilmesi 3 hurda metal verir"
+            },
+            "ChainTrap Recovery": {
+                "name": "ChainTrap Kurtarma",
+                "description": "Aşağıdaki seçeneği etkinleştirir"
+            },
+            "ChainTrap Recover Items": {
+                "name": "ChainTrap Öğeleri Kurtar",
+                "description": "false = zincir tuzağının devre dışı bırakılması zincir tuzağı sağlar\ntrue = zincir tuzağı devre dışı bırakma 2 hurda metal verir"
+            },
+            "Barricade Health Modification": {
+                "name": "Barikat Sağlık Değişikliği",
+                "description": "Aşağıdaki barikat sağlık çarpanını etkinleştirir\nBir sonraki kaydetme yükünde yeni barikatlar ve mevcut barikatlar için geçerlidir"
+            },
+            "Barricade Health Multiplier": {
+                "name": "Barikat Sağlık Çarpanı",
+                "description": "Barikatların (pencereler ve kapılar) barikatla kapatıldığında maksimum sağlığını çarpar\n1 = varsayılan, 2 = çift sağlık, 0,5 = yarı sağlık\nYalnızca yeni barikatlar veya bir sonraki kayıtlı yükteki mevcut barikatlar için geçerlidir"
+            },
+            "Enable Barricade Healing": {
+                "name": "Barikat İyileştirmesini Etkinleştir",
+                "description": "Zamanla hasar gören barikatları (pencereler ve kapılar) iyileştirir, barikatlı tüm pencere ve kapılar için geçerlidir"
+            },
+            "Barricade Heal Interval": {
+                "name": "Barikat İyileşme Aralığı",
+                "description": "Her barikat iyileştirme işareti arasındaki saniyeler"
+            },
+            "Barricade Heal Percent": {
+                "name": "Barikat İyileştirme Yüzdesi",
+                "description": "Maksimum barikat sağlığının yüzde kaçı tıklama başına iyileşir"
+            },
+            "Only Player Can Damage Barricades": {
+                "name": "Sadece Oyuncu Barikatlara Hasar Verebilir",
+                "description": "Etkinleştirildiğinde, düşmanlar barikatlara (pencereler ve kapılar) zarar veremez\nYalnızca oyuncu onlara zarar verebilir, patlamalar da engellenir"
+            },
+            "Enable BearTrap Damage Modification": {
+                "name": "BearTrap Hasar Değişikliğini Etkinleştir",
+                "description": "Aşağıdaki ayı tuzağı hasarını geçersiz kılmayı etkinleştirir\nEtkinleştirildiğinde, hasar değeri ayı tuzaklarına (ve mutasyona uğramış tuzaklara) uygulanır, 0 = 0 hasar"
+            },
+            "BearTrap Damage": {
+                "name": "Ayı Tuzağı Hasarı",
+                "description": "Ayı tuzaklarının (ve mutasyona uğramış tuzakların) tetiklendiğinde verdiği hasar\nYalnızca yukarıda hasar değişikliği etkinleştirildiğinde geçerlidir"
+            },
+            "BearTrap Auto Recharge": {
+                "name": "BearTrap Otomatik Şarj",
+                "description": "Etkinleştirildiğinde, tetiklenen bir ayı tuzağı (veya mutasyona uğramış tuzak), yeniden tuzağa düşebilmek için yapılandırılan süre sonunda kendini sıfırlar\nTuzak, yeniden şarj olana kadar tetiklenmiş durumda dünyada kalır"
+            },
+            "BearTrap Recharge Time": {
+                "name": "BearTrap Şarj Süresi",
+                "description": "Tetiklenen bir ayı tuzağının kendini sıfırlamasından ve tekrar tuzağa düşmesinden saniyeler önce"
+            },
+            "Enable ChainTrap Damage Modification": {
+                "name": "ChainTrap Hasar Değişikliğini Etkinleştir",
+                "description": "Aşağıdaki zincir tuzağı hasarını geçersiz kılmayı etkinleştirir\nEtkinleştirildiğinde hasar değeri zincir tuzaklarına uygulanır, 0 = 0 hasar"
+            },
+            "ChainTrap Damage": {
+                "name": "ChainTrap Hasarı",
+                "description": "Zincirleme tuzakların tetiklendiğinde verdiği hasar\nYalnızca yukarıda hasar değişikliği etkinleştirildiğinde geçerlidir"
+            },
+            "ChainTrap Auto Recharge": {
+                "name": "ChainTrap Otomatik Şarj",
+                "description": "Etkinleştirildiğinde, tetiklenen bir zincirleme tuzağı, yapılandırılan süre sonunda aynı noktaya geri yerleştirilir, böylece tekrar tuzağa düşebilir\nTuzak, tetiklendiğinde vanilya gibi kaybolur, kurbanında yalnızca zincir kalır ve yeniden doğma, kaydetme ve yükleme boyunca çalışır"
+            },
+            "ChainTrap Recharge Time": {
+                "name": "ChainTrap Şarj Süresi",
+                "description": "Tetiklenen bir zincir tuzağının kendisini sıfırlamasından ve tekrar tuzağa düşmesinden saniyeler önce"
+            }
+        }
+    },
+    "strings": {
+        " Disable": " Devre dışı bırak",
+        " Re-apply on loss": " Kaybettiğinizde yeniden başvurun",
+        "!Mod": "!Mod",
+        "(empty)": "(boş)",
+        "+ Slot": "+ Yuva",
+        "- Slot": "- Yuva",
+        "Active": "Aktif",
+        "Add": "Ekle",
+        "Add Attack": "Saldırı Ekle",
+        "Add Item": "Öğe Ekle",
+        "Add Key": "Anahtar Ekle",
+        "Add List": "Liste Ekle",
+        "Add Object": "Nesne Ekle",
+        "Add Preset": "Ön Ayar Ekle",
+        "Add Requirement": "Gereksinim Ekle",
+        "Added key": "Anahtar eklendi",
+        "Added key {0}": "{0} tuşu eklendi",
+        "Added key, edit its value on the new row": "Anahtar eklendi, değerini yeni satırda düzenleyin",
+        "Added preset {0}, add items to it": "Ön ayar {0} eklendi, ona öğeler ekleyin",
+        "All windows reset to default": "Tüm pencereler varsayılana sıfırlandı",
+        "Amount": "Miktar",
+        "Amount must be a number": "Tutar bir sayı olmalıdır",
+        "Amount must be a positive number": "Tutar pozitif bir sayı olmalıdır",
+        "Amount must be at least 1": "Tutar en az 1 olmalıdır",
+        "Applied {0}": "Uygulandı {0}",
+        "Apply": "Uygula",
+        "Attack {0}": "Saldırı {0}",
+        "Attacks is not an array": "Saldırılar bir dizi değil",
+        "Available keys ({0}):": "Mevcut tuşlar ({0}):",
+        "Available keys: nothing left to add": "Kullanılabilir anahtarlar: eklenecek bir şey kalmadı",
+        "Back": "Geri",
+        "Barricade": "Barikat",
+        "Barricades": "Barikatlar",
+        "Beartraps": "Ayı tuzakları",
+        "Camera": "Kamera",
+        "Camera & UI": "Kamera ve Kullanıcı Arayüzü",
+        "Chaintraps": "Zincir tuzakları",
+        "Chance": "Şans",
+        "Change": "Değiştir",
+        "Change Time": "Zamanı Değiştir",
+        "Changes apply with the Save button in the editor": "Değişiklikler düzenleyicideki Kaydet düğmesiyle uygulanır",
+        "Character ID": "Karakter Kimliği",
+        "Character spawner not available": "Karakter oluşturucu mevcut değil",
+        "Cheats": "Hileler",
+        "Clear": "Temizle",
+        "Cleared slot": "Temizlenmiş yuva",
+        "Click an item to pick it": "Seçmek için bir öğeye tıklayın",
+        "Click the ? button next to any setting to see its description here.": "? Açıklamasını burada görmek için herhangi bir ayarın yanındaki düğmeye basın.",
+        "Close": "Kapat",
+        "Could not find a free spot for {0}": "{0} için boş yer bulunamadı",
+        "Could not spawn {0} at the saved position": "Kaydedilen konumda {0} oluşturulamadı",
+        "Crafting": "Üretim",
+        "Custom Character Effects": "Özel Karakter Efektleri",
+        "Custom Characters": "Özel Karakterler",
+        "Custom Crafting Recipes": "Özel Üretim Tarifleri",
+        "Custom Data": "Özel Veriler",
+        "Custom Data Editor": "Özel Veri Düzenleyici",
+        "Custom Data Files": "Özel Veri Dosyaları",
+        "Custom Items": "Özel Ürünler",
+        "Custom Loot": "Özel Yağma",
+        "Custom Random Inventories": "Özel Rastgele Envanterler",
+        "Customizer": "Özelleştirici",
+        "DarkwoodCustomizer": "DarkwoodCustomizer",
+        "Defenses": "Savunmalar",
+        "Delete Selected": "Seçileni Sil",
+        "Deleted selected key": "Seçilen anahtar silindi",
+        "Disabled {0} for {1}": "{1} için {0} devre dışı bırakıldı",
+        "Down": "Aşağı",
+        "Dur": "Süre",
+        "Durability": "Dayanıklılık",
+        "Duration": "Süre",
+        "Edit slot {0}": "Yuvayı düzenle {0}",
+        "Edit...": "Düzenle...",
+        "Editing {0} / {1}{2}": "Düzenleme {0} / {1}{2}",
+        "Editing: {0}": "Düzenleme: {0}",
+        "Effect Manager": "Efekt Yöneticisi",
+        "Effect Manager:\nApplies and removes effects on the player. Duration 0 keeps the effect forever, what the modifier does depends on the effect type, the interval is used by effects that tick over time. The ? buttons next to each field explain them, the game ID of the effect is the type name.\nDisable keeps an effect off the player, Re-apply on loss puts it back with the values from this row whenever the game drops it, for example on death or sleep. Both are saved in your custom character effects config under the effect type.\nEffects are saved to your custom config as you get them.": "Efekt Yöneticisi:\nOyuncuya efektleri uygular ve kaldırır. Süre 0, efekti sonsuza kadar korur; değiştiricinin ne yaptığı efekt türüne bağlıdır; aralık, zaman içinde ilerleyen efektler tarafından kullanılır. ? Her alanın yanındaki düğmeler bunları açıklar, efektin oyun kimliği tür adıdır.\nDevre dışı bırakma, bir etkiyi oyuncudan uzak tutar, Kaybedildiğinde yeniden uygula, oyun her bırakıldığında (örneğin ölüm veya uyku durumunda) bu satırdaki değerlere geri döner. Her ikisi de efekt türü altında özel karakter efektleri yapılandırmanıza kaydedilir.\nEfektler, siz onları alırken özel yapılandırmanıza kaydedilir.",
+        "Effects are applied to the player. Duration 0 means permanent. Active effects are marked in green.": "Efektler oynatıcıya uygulanır. Süre 0 kalıcı anlamına gelir. Aktif efektler yeşil renkle işaretlenmiştir.",
+        "Empty": "Boş",
+        "Enabled {0} for {1}": "{1} için {0} etkinleştirildi",
+        "Enemies": "Düşmanlar",
+        "Enemy Spawner": "Düşman Oluşturucu",
+        "Error applying effect: {0}": "Efekt uygulanırken hata oluştu: {0}",
+        "Error removing effect: {0}": "Efekt kaldırılırken hata oluştu: {0}",
+        "Error removing effects: {0}": "Efektler kaldırılırken hata oluştu: {0}",
+        "Error resetting {0}: {1}": "{0} sıfırlanırken hata oluştu: {1}",
+        "Error saving: {0}": "Kaydederken hata oluştu: {0}",
+        "Error: {0}": "Hata: {0}",
+        "Gave {0} of {1}x {2}, ran out of room": "{1}x {2}'den {0} verdi, odadan çıktı",
+        "Gave {0}x {1}": "{0}x {1} verdi",
+        "Gave {0}x {1} (unstackable, {2} slots)": "Gave {0}x {1} (istiflenebilir, {2} yuvalar)",
+        "General": "Genel",
+        "Generator": "Jeneratör",
+        "Give Item": "Eşya Ver",
+        "Health": "Sağlık",
+        "Hotbar": "Kısayol çubuğu",
+        "Hotkeys": "Kısayol tuşları",
+        "Int": "Aralık",
+        "Interval": "Aralık",
+        "Invalid numbers for {0}": "{0} için geçersiz numaralar",
+        "Inventories": "Envanterler",
+        "Inventory Editor: Container": "Envanter Düzenleyici: Konteyner",
+        "Inventory Editor: Hotbar": "Envanter Düzenleyicisi: Hotbar",
+        "Inventory Editor: Item Quickpick": "Envanter Düzenleyici: Öğe Hızlı Seçimi",
+        "Inventory Editor: Player": "Envanter Düzenleyici: Oyuncu",
+        "Item": "Eşya",
+        "Item ID": "Eşya Kimliği",
+        "Item Quickpick": "Hızlı Eşya Seçimi",
+        "Item Spawner": "Eşya Oluşturucu",
+        "Item {0}": "Öğe {0}",
+        "Items & Crafting": "Öğeler ve İşçilik",
+        "Items database not available yet": "Öğe veritabanı henüz mevcut değil",
+        "Key already exists": "Anahtar zaten mevcut",
+        "Loot": "Yağma",
+        "Max": "Maks.",
+        "Menus": "Menüler",
+        "Min": "Min.",
+        "Mod": "Değ.",
+        "Modifier": "Değiştirici",
+        "Mushrooms": "Mantarlar",
+        "No character ID given": "Karakter kimliği belirtilmedi",
+        "No config sections found": "Yapılandırma bölümü bulunamadı",
+        "No container is open. Open a drawer, cabinet, corpse or trader and press F8.": "Hiçbir konteyner açık değil. Bir çekmeceyi, dolabı, cesedi veya tüccarı açın ve F8 tuşuna basın.",
+        "No description available.": "Açıklama mevcut değil.",
+        "No item ID given": "Öğe kimliği belirtilmedi",
+        "No item ID matches the search.": "Aramayla eşleşen öğe kimliği yok.",
+        "No item IDs known yet. Load a save once so the mod can read the game's item list.": "Henüz hiçbir öğe kimliği bilinmiyor. Modun oyunun öğe listesini okuyabilmesi için bir kez kayıt yükleyin.",
+        "No room for {0}x {1} and it could not be dropped": "{0}x {1} için yer yok ve düşürülemez",
+        "No saved position yet": "Henüz kayıtlı konum yok",
+        "No saved position yet, press the Save Cursor Position key (default Shift + F4) or Save now first": "Henüz kayıtlı konum yok, İmleç Konumunu Kaydet tuşuna (varsayılan Shift + F4) veya önce Şimdi kaydet tuşuna basın",
+        "Open": "Aç",
+        "Open Container": "Konteyneri Aç",
+        "Pick": "Seç",
+        "Pick a sound for {0}": "{0} için bir ses seçin",
+        "Pick an item ID for {0}": "{0} için bir öğe kimliği seçin",
+        "Pick an item ID to add": "Eklemek için bir öğe kimliği seçin",
+        "Pick an item first": "Önce bir öğe seçin",
+        "Picked {0}": "{0} seçildi",
+        "Player": "Oyuncu",
+        "Player Effect Manager": "Oyuncu Efekt Yöneticisi",
+        "Player Inventory": "Oyuncu Envanteri",
+        "Player effects not available yet": "Oyuncu efektleri henüz kullanılamıyor",
+        "Player not available": "Oyuncu mevcut değil",
+        "Player not available yet": "Oyuncu henüz mevcut değil",
+        "Player or items database not available yet": "Oyuncu veya öğe veritabanı henüz mevcut değil",
+        "Plugin not loaded yet": "Eklenti henüz yüklenmedi",
+        "Position and size per window. Drag title bars to move, drag the bottom-right corner to resize.": "Pencere başına konum ve boyut. Taşımak için başlık çubuklarını sürükleyin, yeniden boyutlandırmak için sağ alt köşeyi sürükleyin.",
+        "Positioning": "Konumlandırma",
+        "Preset {0}": "Ön ayar {0}",
+        "Press keys...{0} (Esc cancels)": "Tuşlara basın...{0} (Esc iptal eder)",
+        "Quick spawn (click a name)": "Hızlı oluştur (bir isme tıklayın)",
+        "Reload": "Yeniden yükle",
+        "Remove": "Kaldır",
+        "Remove All": "Tümünü Kaldır",
+        "Removed all effects": "Tüm efektler kaldırıldı",
+        "Removed preset {0}": "{0} ön ayarı kaldırıldı",
+        "Removed {0}": "{0} kaldırıldı",
+        "Reset": "Sıfırla",
+        "Reset All": "Tümünü Sıfırla",
+        "Reset {0} to its default value": "{0}'yi varsayılan değerine sıfırlayın",
+        "Save": "Kaydet",
+        "Save Cursor Position": "İmleç Konumunu Kaydet",
+        "Save now": "Şimdi kaydet",
+        "Saved cursor position {0}, {1}": "Kaydedilen imleç konumu {0}, {1}",
+        "Saved position is outside the world": "Kaydedilen konum dünyanın dışında",
+        "Saved position: {0}, {1}": "Kaydedilen konum: {0}, {1}",
+        "Saved {0}": "Kaydedildi {0}",
+        "Search": "Ara",
+        "Select a file in the Custom Data window": "Özel Veriler penceresinde bir dosya seçin",
+        "Select a file to edit in the editor window": "Düzenleyici penceresinde düzenlenecek dosyayı seçin",
+        "Select a key on the left": "Soldan bir tuş seçin",
+        "Select a slot in one of the inventory windows first": "Önce envanter pencerelerinden birinde bir yuva seçin",
+        "Set": "Ayarla",
+        "Set slot to {0} x{1}": "Yuvayı {0} x{1} olarak ayarlayın",
+        "Set to quickpicked item": "Hızlı seçilen öğeye ayarla",
+        "Skills": "Beceriler",
+        "Slot {0}": "Yuva {0}",
+        "Slots": "Yuvalar",
+        "Slots: {0}": "Yuvalar: {0}",
+        "Sound set to {0}": "Ses {0} olarak ayarlandı",
+        "Spawn": "Oluştur",
+        "Spawn Chances": "Doğma Şansı",
+        "Spawn Multiplier": "Doğma Çarpanı",
+        "Spawn on saved position": "Kayıtlı konumda oluştur",
+        "Spawned {0}": "{0} doğdu",
+        "Spawned {0} at saved position": "Kaydedilmiş konumda {0} oluşturuldu",
+        "Speed": "Hız",
+        "Stack Sizes": "Yığın Boyutları",
+        "Stamina": "Dayanıklılık",
+        "Stats": "İstatistikler",
+        "The value was removed": "Değer kaldırıldı",
+        "This is a single value, edit it from the property list": "Bu tek bir değerdir, onu özellik listesinden düzenleyin",
+        "Time": "Zaman",
+        "Time Flow": "Zaman Akışı",
+        "Toggles": "Geçişler",
+        "UI": "Arayüz",
+        "UI Manager": "Kullanıcı Arayüzü Yöneticisi",
+        "Unknown character: {0}": "Bilinmeyen karakter: {0}",
+        "Unknown item: {0}": "Bilinmeyen öğe: {0}",
+        "Up": "Yukarı",
+        "items is not an array": "öğeler bir dizi değil",
+        "presets is not an object": "ön ayarlar bir nesne değil",
+        "requirements is not an object": "gereksinimler bir nesne değildir",
+        "{0} has no Character component, cannot spawn it this way": "{0}'nin Karakter bileşeni yok, bu şekilde oluşturulamaz",
+        "{0} items": "{0} öğeler",
+        "{0} settings": "{0} ayarları",
+        "{0}:\n{1}": "{0}:\n{1}",
+        "Detect from game": "Oyundan algıla"
+    },
+    "descriptions": {
+        "items": {
+            "name": "Öğenin oyundaki görünen adı.",
+            "description": "Öğenin ne olduğuna dair kısa bir açıklama.",
+            "iconType": "Öğenin simgesi bir öğe kimliği gerektirir.",
+            "fireMode": "Bir silahın ateş modu: semi, burst, fullauto/auto, or single.",
+            "hasAmmo": "Öğenin cephane gerektirip gerektirmediği.",
+            "canBeReloaded": "Öğenin yeniden yüklenip yüklenemeyeceği.",
+            "ammoReloadType": "Yeniden yükleme türü: magazine klibin tamamını yeniden yükler, single madde işareti başına bir öğe kullanır.",
+            "ammoType": "Öğenin kullandığı cephane türü bir öğe kimliği gerektirir.",
+            "hasDurability": "Öğenin dayanıklılığı olup olmadığı.",
+            "maxDurability": "Öğenin maksimum dayanıklılığı.",
+            "ignoreDurabilityInValue": "Ürünü satarken dayanıklılığın göz ardı edilip edilmediği.",
+            "repairable": "Öğenin tamir edilip edilemeyeceği.",
+            "flamethrowerdrag": "Alev püskürtücünün sert gövdesinin sürtünmesi yalnızca alev püskürtücüler için geçerlidir.",
+            "flamethrowercontactDamage": "Alev püskürtücünün alevinin temas hasarı yalnızca alev püskürtücüler için geçerlidir.",
+            "flamethrowerBurnDamage": "Alev püskürtücünün tik tak başına yanık hasarı yalnızca alev püskürtücüler için geçerlidir.",
+            "damage": "Öğenin hasar çıktısı.",
+            "clipSize": "Silahın maksimum cephane kapasitesi.",
+            "value": "Ürünün satış fiyatı.",
+            "maxAmount": "Öğenin maksimum yığın miktarı.",
+            "stackable": "Öğenin envanterde istiflenip istiflenemeyeceği.",
+            "isStackable": "Öğenin envanterde istiflenip istiflenemeyeceği.",
+            "ExpValue": "Öğe kullanıldığında kazanılan deneyim miktarı.",
+            "IsExpItem": "Öğenin yemek pişirmek için kullanılıp kullanılamayacağı.",
+            "InfiniteAmmo": "true olduğunda, öğenin cephanesi hiçbir zaman bitmez.",
+            "InfiniteDurability": "true olduğunda ürün dayanıklılığını asla kaybetmez.",
+            "drainDurabilityOnShot": "Ateşlemenin dayanıklılığı azaltıp azaltmadığı.",
+            "drainAmmoOnShot": "Ateş etmenin cephaneyi tüketip tüketmediği.",
+            "aimDontSlow": "Nişan almanın oyuncuyu yavaşlatıp yavaşlatmayacağı.",
+            "aimFOV": "Nişan alırken görüş alanı.",
+            "fireRate": "Silahın atış hızı.",
+            "requirements": "Öğeyi onarmak için gereken öğeler, biçim: { \"itemId\": amount }. Bu miktar, dayanıklılığa sahip öğelerin dayanıklılık miktarıdır, aksi takdirde öğe sayısıdır.",
+            "rottenItem": "Öğenin çürüyerek mantarlar tarafından kullanılan öğe kimliği.",
+            "rottenItemMaxAmount": "Çürümüş öğenin maksimum yığın miktarı.",
+            "rottenItemStackable": "Çürümüş eşyanın istiflenip istiflenemeyeceği.",
+            "rottenItemValue": "Çürümüş ürünün satış fiyatı.",
+            "rottenItemExpValue": "Çürük eşyanın kazandırdığı deneyim.",
+            "rottenItemIsExpItem": "Çürümüş eşyanın yemek pişirmek için kullanılıp kullanılamayacağı.",
+            "activateSound": "Öğe etkinleştirildiğinde çalınan ses.",
+            "addsHotbarSlot": "Öğenin bir hotbar yuvası ekleyip eklemediği.",
+            "addsInventorySlot": "Öğenin bir envanter yuvası ekleyip eklemediği.",
+            "addSlotAmount": "Öğe alındığında eklenen yuva sayısı.",
+            "addsPoisonImmunity": "Öğenin zehir bağışıklığı verip vermediği.",
+            "aimFinishedFrame": "Hedeflemenin tamamlandığı animasyon karesi.",
+            "aimReturnSound": "Oyuncu nişan almayı bıraktığında çalınan ses.",
+            "aimSound": "Oyuncu nişan almaya başladığında çalınan ses.",
+            "aniLibrary": "Öğe tarafından kullanılan animasyon kitaplığı.",
+            "armorValue": "Eşyanın zırh değeri.",
+            "attack2Sound": "İkinci saldırı için ses çalındı.",
+            "attackDoesNotInterrupt": "Saldırının oyuncuyu rahatsız edip etmediği.",
+            "attackSound": "Saldırı sırasında çalınan ses.",
+            "attackSoundRange": "Saldırı sesinin duyulduğu aralık.",
+            "barricadeDamageDurabilityDrain": "Barikat hasarı verirken dayanıklılık azaldı.",
+            "burstAmount": "Bir seri çekimdeki çekim sayısı.",
+            "canAttackFrame": "Saldırının gerçekleşebileceği animasyon karesi.",
+            "canBeAimed": "Öğenin hedef alınıp alınamayacağı.",
+            "canBePlaced": "Öğenin dünyaya yerleştirilip yerleştirilemeyeceği.",
+            "canCutInHalf": "Eşyanın düşmanları ikiye bölüp kesemeyeceği.",
+            "canResumeAim": "Nişan alma düğmesi bırakıldıktan sonra nişan almaya devam edilip edilemeyeceği.",
+            "damageDurabilityDrain": "Hasar verildiğinde dayanıklılık tükendi.",
+            "deactivateSound": "Öğe devre dışı bırakıldığında çalınan ses.",
+            "destroySound": "Öğe yok edildiğinde çalınan ses.",
+            "dontRemoveOnUse": "Öğenin kullanıldığında envanterden kaldırılıp kaldırılmayacağı.",
+            "dropOnReleaseAim": "Oyuncu nişan alma düğmesini bıraktığında öğenin düşüp düşmeyeceği.",
+            "durabilityDrain": "Dayanıklılık kullanım başına tükendi.",
+            "durabilityRegeneration": "Dayanıklılık zamanla yenilendi.",
+            "emptyClipSound": "Klip boş olduğunda çalınan ses.",
+            "examinable": "Öğenin incelenip incelenemeyeceği.",
+            "getSound": "Öğe alındığında çalınan ses.",
+            "givesLife": "Öğeyi kullanmanın sağlığı iyileştirip iyileştirmediği.",
+            "givesSkillSlot": "Öğenin bir beceri yuvası verip vermediği.",
+            "hideSound": "Öğe gizlendiğinde çalınan ses.",
+            "isAmmo": "Öğenin mühimmat olup olmadığı.",
+            "isArmor": "Öğenin zırh olup olmadığı.",
+            "isFirearm": "Öğenin ateşli silah olup olmadığı.",
+            "isFlashlight": "Öğenin bir el feneri olup olmadığı.",
+            "isImportantItem": "Kurtun eşyayı çalıp çalmayacağı.",
+            "isMap": "Öğenin bir harita olup olmadığı.",
+            "isMelee": "Eşyanın yakın dövüş silahı olup olmadığı.",
+            "isNaturalLight": "Öğenin doğal ışık yayıp yaymadığı.",
+            "isRepairKit": "Öğenin bir tamir seti olup olmadığı.",
+            "isThrowable": "Öğenin atılıp atılamayacağı.",
+            "isWorkbenchUpgrade": "Öğenin bir çalışma tezgahı yükseltmesi olup olmadığı.",
+            "maxAim": "Maksimum hedef mesafesi.",
+            "minAim": "Minimum hedef mesafesi.",
+            "needsToBeOnHotbar": "Öğenin kullanılması için sıcak çubukta olması gerekip gerekmediği.",
+            "nightVision": "Öğenin gece görüşü sağlayıp sağlamadığı.",
+            "noMuzzleFlash": "Silahın namlu flaşı olup olmadığı.",
+            "notUseableWhenAiming": "Nişan alırken eşyanın kullanılıp kullanılamayacağı.",
+            "onBrokenText": "Öğe kırıldığında gösterilen mesaj.",
+            "placeOnUse": "Öğenin kullanıldığında dünyaya yerleştirilip yerleştirilmediği.",
+            "projectileAmount": "Atış başına atılan mermi sayısı.",
+            "protectsFromShadows": "Öğenin oynatıcıyı gölgelerden koruyup korumadığı.",
+            "recoilAmount": "Silahın geri tepmesi.",
+            "recoverableAfterThrown": "Eşyanın atıldıktan sonra kurtarılıp kurtarılamayacağı.",
+            "regeneratesWhenInactive": "Öğe kullanılmadığında dayanıklılığın yenilenip yenilenmediği.",
+            "reloadSound": "Yeniden yükleme sırasında çalınan ses.",
+            "specialBarricadeDamage": "Özel saldırının barikat hasarı.",
+            "specialBarricadeDamageDurabilityDrain": "Özel barikat hasarı verildiğinde dayanıklılık tükendi.",
+            "specialDamage": "Özel saldırının hasarı.",
+            "specialDamageDurabilityDrain": "Özel hasar verildiğinde dayanıklılığı tükendi.",
+            "spillsLiquid": "Öğenin nişan alındığında sıvı döküp dökmediği.",
+            "stacksDurability": "Dayanıklılığın yığın miktarıyla birlikte istiflenip istiflenmediği.",
+            "staminaAttackDrain": "Saldırı başına dayanıklılık tükeniyordu.",
+            "staminaSpecialAttackDrain": "Özel saldırı başına dayanıklılık tükendi.",
+            "takesDamageOnPlayerHit": "Oyuncuya vurulduğunda eşyanın hasar alıp almayacağı.",
+            "zoom": "Nişan alırken yakınlaştırma düzeyi."
+        },
+        "characters": {
+            "Health": "Karakterin maksimum sağlığı.",
+            "WalkSpeed": "Karakterin yürüme hızı.",
+            "RunSpeed": "Karakterin koşma hızı.",
+            "Attacks": "Karakterin kullanabileceği saldırıların listesi."
+        },
+        "attacks": {
+            "AttackName(ReadOnly)": "Saldırının dahili adı salt okunurdur, oyunun kendi saldırı sensöründen gelir.",
+            "AttackIsRanged(ReadOnly)": "Saldırının menzilli bir saldırı olup olmadığı, salt okunurdur.",
+            "Damage": "Saldırının oyuncuya verdiği hasar.",
+            "BarricadeDamage": "Saldırının barikatlara ve kapılara verdiği hasar."
+        },
+        "effects": {
+            "duration": "Etki ne kadar sürerse 0 kalıcı demektir.",
+            "modifier": "Efektin gücü, çoğu efekt varsayılan olarak 1'i kullanır.",
+            "interval": "Etkinin ne sıklıkla uygulandığı, zamanla hasar etkileri tarafından kullanılır.",
+            "stopsBleeding": "Etkinin kanamayı durdurup durdurmadığı.",
+            "stopsPoison": "Etkinin zehiri durdurup durdurmadığı.",
+            "hasPoisonOverlay": "Efektin zehir kaplamasını gösterip göstermediği.",
+            "activateSound": "Efekt etkinleştirildiğinde çalınan ses.",
+            "startDelay": "Efekt başlamadan önceki gecikme."
+        },
+        "recipes": {
+            "enabled": "Bu girişin uygulanıp uygulanmadığı. Eksik anlamına gelir etkin.",
+            "replace": "Bu öğe için oyunun kendi tarifinin bu tarifle değiştirilip değiştirilmeyeceği. Eksik olan, değiştirildiği anlamına gelir; bu tarifi oyunun tarifinin yanına eklemek için false olarak ayarlayın.",
+            "requiredlevel": "Öğeyi üretmek için gereken üretim seviyesi.",
+            "resource": "Tarife göre üretilen ürün.",
+            "givesamount": "Üretilen kaynağın miktarı.",
+            "requirements": "Kaynağı oluşturmak için gereken öğeler ve miktarlar şu biçimdedir: { \"itemId\": amount }.",
+            "item": "İçerik olarak kullanılan öğe kimliği.",
+            "amount": "Ne kadar öğeye ihtiyaç var? Ondalık değerler, benzin gibi dayanıklı öğeler için işe yarar."
+        },
+        "randomInventories": {
+            "presets": "Rastgele envanter ön ayarlarının listesi.",
+            "type": "Ortaya çıkabilecek öğe türü.",
+            "amountMin": "Ortaya çıkabilecek minimum öğe miktarı.",
+            "amountMax": "Ortaya çıkabilecek maksimum öğe miktarı.",
+            "chance": "Öğenin ortaya çıkma şansı 0'dan 1'e kadardır."
+        },
+        "loot": {
+            "enabled": "Varlık için özel ganimetin etkin olup olmadığı.",
+            "replace": "Varlığın varsayılan ganimetinin değiştirilip değiştirilmeyeceği, aksi takdirde özel ganimet boş yuvaları doldurur.",
+            "items": "Varlığın bırakabileceği öğelerin listesi.",
+            "item": "Düşebilecek öğe kimliği.",
+            "minAmount": "Düşebilecek minimum öğe miktarı.",
+            "maxAmount": "Düşebilecek maksimum öğe miktarı.",
+            "chance": "Eşyanın düşme şansı 0'dan 1'e."
+        }
+    }
+}

@@ -1,0 +1,1185 @@
+{
+    "language": "English",
+    "sections": {
+        "!Mod": "!Mod",
+        "Items": "Items",
+        "CustomItems": "CustomItems",
+        "Inventories": "Inventories",
+        "Crafting": "Crafting",
+        "Characters": "Characters",
+        "Effects": "Effects",
+        "Player": "Player",
+        "Skills": "Skills",
+        "Skills - Tier 1 - Positive": "Skills - Tier 1 - Positive",
+        "Skills - Tier 2 - Positive": "Skills - Tier 2 - Positive",
+        "Skills - Tier 3 - Positive": "Skills - Tier 3 - Positive",
+        "Skills - Tier 4 - Positive": "Skills - Tier 4 - Positive",
+        "Skills - Tier 1 - Negative": "Skills - Tier 1 - Negative",
+        "Skills - Tier 2 - Negative": "Skills - Tier 2 - Negative",
+        "Skills - Tier 3 - Negative": "Skills - Tier 3 - Negative",
+        "Time": "Time",
+        "Generator": "Generator",
+        "Camera": "Camera",
+        "Cheats": "Cheats",
+        "UI": "UI",
+        "Enemies": "Enemies",
+        "Hotkeys": "Hotkeys",
+        "RandomInventories": "RandomInventories",
+        "Loot": "Loot",
+        "Defenses": "Defenses"
+    },
+    "config": {
+        "!Mod": {
+            "Thank you": {
+                "name": "Thank you",
+                "description": "Thank you for downloading my mod, every config is explained in it's description above it.\nIf a config doesn't have comments above it, it's probably an old config that was in a previous version.\nAdditionally the wiki can be found on the github for help using the custom x (json) features."
+            },
+            "Version": {
+                "name": "Version",
+                "description": "The mods' version, read only value for you"
+            },
+            "Language": {
+                "name": "Language",
+                "description": "Which language the mod UI and config descriptions use. The first option detects the language from the game."
+            },
+            "Enable Debug Logs": {
+                "name": "Enable Debug Logs",
+                "description": "Whether to log debug messages, includes player information on load/change for now."
+            },
+            "Enable Json Reload Messages": {
+                "name": "Enable Json Reload Messages",
+                "description": "Whether to log debug messages for when a json file is reloaded"
+            },
+            "Enable Debug Logs for Items": {
+                "name": "Enable Debug Logs for Items",
+                "description": "Whether to log every item, only called when the game is loading the specific item\nItems loaded by the game are saved to ItemLog.log and any items the mod changes are also logged to the bepinex log"
+            },
+            "Enable Debug Logs for Characters": {
+                "name": "Enable Debug Logs for Characters",
+                "description": "Whether to log every character, called when the game is load the specific character\nRS=Run Speed, WS=Walk Speed\nRead the extended documentation in the Characters config"
+            },
+            "Enable Debug Logs for Workbench": {
+                "name": "Enable Debug Logs for Workbench",
+                "description": "Whether to log every time a custom recipe is added to the workbench"
+            },
+            "Always Show Key Pickers": {
+                "name": "Always Show Key Pickers",
+                "description": "Debug, keeps the available keys pickers of the Custom Data editor visible even when there is nothing left to add to the selected entry"
+            }
+        },
+        "Items": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, This section does require save reloads"
+            },
+            "Enable Global Stack Size": {
+                "name": "Enable Global Stack Size",
+                "description": "Whether to use a global stack size for all items."
+            },
+            "Global Stack Resize": {
+                "name": "Global Stack Resize",
+                "description": "Number for all item stack sizes to be set to."
+            },
+            "Enable Global Max Durability": {
+                "name": "Enable Global Max Durability",
+                "description": "Whether to use a global max durability for all items."
+            },
+            "Global Max Durability": {
+                "name": "Global Max Durability",
+                "description": "Number for all item max durability to be set to."
+            },
+            "Load Mod Defaults First": {
+                "name": "Load Mod Defaults First",
+                "description": "Whether or not to load mod defaults first and then customs you have\nDon't worry about duplicates, they will be overwritten"
+            }
+        },
+        "CustomItems": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Whether the custom items from Customs/CustomItems.json are applied to the game\nDisable this to keep the game's own item values, the rest of the Items section still works"
+            },
+            "Note": {
+                "name": "Note",
+                "description": "Items are written into Customs/CustomItems.json as the game loads them, the in-game editor is the Custom Items window\nLoad Mod Defaults First decides whether the mod's own defaults in ModDefaults/CustomItems.json are applied before your file"
+            }
+        },
+        "Inventories": {
+            "Remove Excess Slots": {
+                "name": "Remove Excess Slots",
+                "description": "Whether or not to remove slots that are outside the inventory you set. For example, you set your inventory to 9x9 (81 slots) but you had a previous mod do something bigger and you have something like 128 slots extra enabling this option will remove those excess slots and bring it down to 9x9 (81)"
+            },
+            "Enable Workbench Modification": {
+                "name": "Enable Workbench Modification",
+                "description": "Enables Workbench Modification. Enable with Crafting modification to make space for the new workbench"
+            },
+            "Storage X Offset": {
+                "name": "Storage X Offset",
+                "description": "Pixels offset on the X axis (left negative/right positive) for the workbench storage"
+            },
+            "Storage Z Offset": {
+                "name": "Storage Z Offset",
+                "description": "Pixels offset on the Z axis (up positive/down negative) for the workbench storage"
+            },
+            "Workbench Right Slots": {
+                "name": "Workbench Right Slots",
+                "description": "Number that determines slots in workbench to the right"
+            },
+            "Workbench Down Slots": {
+                "name": "Workbench Down Slots",
+                "description": "Number that determines slots in workbench downward"
+            },
+            "Enable Inventory Modification": {
+                "name": "Enable Inventory Modification",
+                "description": "Enable Inventory Modification"
+            },
+            "Inventory Right Slots": {
+                "name": "Inventory Right Slots",
+                "description": "Number that determines slots in inventory to the right"
+            },
+            "Inventory Down Slots": {
+                "name": "Inventory Down Slots",
+                "description": "Number that determines slots in inventory downward"
+            },
+            "Enable Hotbar Modification": {
+                "name": "Enable Hotbar Modification",
+                "description": "Enable Hotbar Modification\nRequires reload of save to take effect (Return to Menu > Load Save)"
+            },
+            "Hotbar Right Slots": {
+                "name": "Hotbar Right Slots",
+                "description": "Number that determines slots in Hotbar to the right.\nRequires reload of save to take effect (Return to Menu > Load Save)"
+            },
+            "Hotbar Down Slots": {
+                "name": "Hotbar Down Slots",
+                "description": "Number that determines slots in Hotbar downward.\nRequires reload of save to take effect (Return to Menu > Load Save)"
+            },
+            "Enable Trader Modification": {
+                "name": "Enable Trader Modification",
+                "description": "Enable Traders Modification"
+            },
+            "Trader Right Slots": {
+                "name": "Trader Right Slots",
+                "description": "Number that determines slots in Traders to the right."
+            },
+            "Trader Down Slots": {
+                "name": "Trader Down Slots",
+                "description": "Number that determines slots in Traders downward."
+            },
+            "TraderInventory Window X Offset": {
+                "name": "TraderInventory Window X Offset",
+                "description": "Pixels offset on the X axis (left negative/right positive) for the trader inventory window"
+            },
+            "TraderInventory Window Z Offset": {
+                "name": "TraderInventory Window Z Offset",
+                "description": "Pixels offset on the Z axis (up positive/down negative) for the trader inventory window"
+            },
+            "TraderSell Window X Offset": {
+                "name": "TraderSell Window X Offset",
+                "description": "Pixels offset on the X axis (left negative/right positive) for the sell window"
+            },
+            "TraderSell Window Z Offset": {
+                "name": "TraderSell Window Z Offset",
+                "description": "Pixels offset on the Z axis (up positive/down negative) for the sell window"
+            },
+            "TraderBuy Window X Offset": {
+                "name": "TraderBuy Window X Offset",
+                "description": "Pixels offset on the X axis (left negative/right positive) for the buy window"
+            },
+            "TraderBuy Window Z Offset": {
+                "name": "TraderBuy Window Z Offset",
+                "description": "Pixels offset on the Z axis (up positive/down negative) for the buy window"
+            },
+            "TraderClose Button X Offset": {
+                "name": "TraderClose Button X Offset",
+                "description": "Pixels offset on the X axis (left negative/right positive) for the close button"
+            },
+            "TraderClose Button Z Offset": {
+                "name": "TraderClose Button Z Offset",
+                "description": "Pixels offset on the Z axis (up positive/down negative) for the close button"
+            },
+            "Enable Crafting Modification": {
+                "name": "Enable Crafting Modification",
+                "description": "Enable Crafting Modification"
+            },
+            "Crafting Window X Offset": {
+                "name": "Crafting Window X Offset",
+                "description": "Pixels offset on the X axis (left negative/right positive) for the workbench crafting window"
+            },
+            "Crafting Window Z Offset": {
+                "name": "Crafting Window Z Offset",
+                "description": "Pixels offset on the Z axis (up positive/down negative) for the workbench crafting window"
+            },
+            "Crafting Window Right Slots": {
+                "name": "Crafting Window Right Slots",
+                "description": "Number that determines slots in Crafting window to the right."
+            },
+            "Crafting Window Down Slots": {
+                "name": "Crafting Window Down Slots",
+                "description": "Number that determines slots in Crafting window downward."
+            }
+        },
+        "Crafting": {
+            "Enable Free Crafting": {
+                "name": "Enable Free Crafting",
+                "description": "All crafting recipes cost nothing when enabled."
+            },
+            "Enable Crafting Recipes Modification": {
+                "name": "Enable Crafting Recipes Modification",
+                "description": "Enable Crafting Modification"
+            },
+            "Load Mod Defaults First": {
+                "name": "Load Mod Defaults First",
+                "description": "Whether or not to load mod defaults first and then customs you have\nDon't worry about duplicates, they will be overwritten"
+            },
+            "Try to load unused items": {
+                "name": "Try to load unused items",
+                "description": "Try to load unused items anyway\nWARNING: This will most likely result in your workbench breaking, use at your own risk"
+            },
+            "Note1": {
+                "name": "Note1",
+                "description": "This section is responsible for custom recipes. If you're in chapter 2 keep in mind that some recipes might load on 2nd opening, it's because of how the game loads items"
+            },
+            "Note2": {
+                "name": "Note2",
+                "description": "givesamount only works for some items, not sure what dictates this."
+            }
+        },
+        "Characters": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, you can edit the characters in Customs/CustomCharacters.json"
+            },
+            "Note": {
+                "name": "Note",
+                "description": "Launch a save once to generate the config\nDo not add more attacks than what was added by default, it'll cancel the damage modification since it'll cause an indexing error\nBarricadeDamage is restricted from being loaded when the value is 0\nin the case of a character having barricadedamage but my plugin cant read it, it will assign 0\nso if anything goes wrong with barricadedamage this makes sure something like a dog will still be able to deal damage to barricades"
+            }
+        },
+        "Effects": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable Section"
+            },
+            "Note": {
+                "name": "Note",
+                "description": "Effects will be saved to your custom config as you get them"
+            },
+            "Effect Type": {
+                "name": "Effect Type",
+                "description": "Effect type to apply or remove with the buttons below. Any CharacterEffectType enum name works, e.g. speed, strength, nightVision, poison, bleeding, invulnerability"
+            },
+            "Effect Duration": {
+                "name": "Effect Duration",
+                "description": "Duration of the effect in seconds, 0 means permanent"
+            },
+            "Effect Modifier": {
+                "name": "Effect Modifier",
+                "description": "Modifier of the effect, what it does depends on the effect type, e.g. speed 2 means double speed"
+            },
+            "Effect Interval": {
+                "name": "Effect Interval",
+                "description": "Interval of the effect in seconds, used by effects like poison and bleed"
+            },
+            "Apply Effect": {
+                "name": "Apply Effect",
+                "description": "Set to true to apply the effect specified above to the player, resets back to false after applying"
+            },
+            "Remove Effect": {
+                "name": "Remove Effect",
+                "description": "Set to true to remove the effect type specified above from the player, resets back to false after removing"
+            },
+            "Remove All Effects": {
+                "name": "Remove All Effects",
+                "description": "Set to true to remove all effects from the player, resets back to false after removing"
+            }
+        },
+        "Player": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, This section does not require restarts"
+            },
+            "Player FoV": {
+                "name": "Player FoV",
+                "description": "Set your players' FoV (370 recommended, set to 720 if you want to always see everything)"
+            },
+            "Player FoV at Night Only": {
+                "name": "Player FoV at Night Only",
+                "description": "When enabled, the Player FoV above is only applied during the night\nThe game's default FoV is used during the day, so you get normal vision in daylight and the wide FoV only in the dark"
+            },
+            "Player Sight Distance": {
+                "name": "Player Sight Distance",
+                "description": "Set players' sight, affects normal sight only"
+            },
+            "Player Eagle Eye Distance": {
+                "name": "Player Eagle Eye Distance",
+                "description": "Set players' sight, affects farsight only"
+            },
+            "Cant Get Interrupted": {
+                "name": "Cant Get Interrupted",
+                "description": "If set to true you can't get stunned, your cursor will reset color but remember that you're still charged, it just doesn't show it"
+            },
+            "Max Stamina": {
+                "name": "Max Stamina",
+                "description": "Set your max stamina"
+            },
+            "Stamina Drain Value": {
+                "name": "Stamina Drain Value",
+                "description": "Amount of stamina drained per tick when running. Amount of stamina you will lose when running. Raising this value will make your stamina drain more per tick, lowering it will make your stamina drain less per tick."
+            },
+            "Stamina Regen Value": {
+                "name": "Stamina Regen Value",
+                "description": "Amount of stamina regenerated per tick. Amount of stamina you will gain each time your stamina regenerates. Raising this value will make your stamina regenerate more per tick, lowering it will make your stamina regenerate less per tick."
+            },
+            "Infinite Stamina": {
+                "name": "Infinite Stamina",
+                "description": "On every update makes your stamina maximized"
+            },
+            "Infinite Stamina Effect": {
+                "name": "Infinite Stamina Effect",
+                "description": "Whether to draw the infinite stamina effect"
+            },
+            "Max Health": {
+                "name": "Max Health",
+                "description": "Set your max health"
+            },
+            "Health Regen Interval": {
+                "name": "Health Regen Interval",
+                "description": "Interval in seconds between health regeneration ticks"
+            },
+            "Health Regen Value": {
+                "name": "Health Regen Value",
+                "description": "Amount of health regenerated per tick"
+            },
+            "Health Regen Modifier": {
+                "name": "Health Regen Modifier",
+                "description": "Multiplier for health regen value"
+            },
+            "Enable Godmode": {
+                "name": "Enable Godmode",
+                "description": "Makes you invulnerable and on every update makes your health maximized"
+            },
+            "Enable Noclip": {
+                "name": "Enable Noclip",
+                "description": "Lets you pass through walls"
+            },
+            "Invisible": {
+                "name": "Invisible",
+                "description": "Makes you invisible to creatures, they will stop attacking you and ignore you. Toggleable with the hotkey in the Hotkeys section"
+            },
+            "Can see behind walls": {
+                "name": "Can see behind walls",
+                "description": "Your vision no longer gets blocked by walls, you can see creatures and objects behind them"
+            },
+            "Walk Speed": {
+                "name": "Walk Speed",
+                "description": "Set your walk speed"
+            },
+            "Run Speed": {
+                "name": "Run Speed",
+                "description": "Set your run speed"
+            },
+            "Run Speed Modifier": {
+                "name": "Run Speed Modifier",
+                "description": "Multiplies your run speed by this value"
+            }
+        },
+        "Skills": {
+            "Enable modification of skills": {
+                "name": "Enable modification of skills",
+                "description": "Enables this section of the mod"
+            },
+            "README": {
+                "name": "README",
+                "description": "This section is responsible for skills, by enabling the above you also disable all skills in the game, you need to enable the ones you want"
+            }
+        },
+        "Skills - Tier 1 - Positive": {
+            "Enable Eagle Eye": {
+                "name": "Enable Eagle Eye",
+                "description": "Enables the skill that lets you see farther"
+            },
+            "Enable Moth": {
+                "name": "Enable Moth",
+                "description": "Enables the skill that lets you heal by standing next to electric light"
+            },
+            "Enable Navigator": {
+                "name": "Enable Navigator",
+                "description": "Enables the skill that lets you learn your current location on the map"
+            },
+            "Enable Mushroom Healing": {
+                "name": "Enable Mushroom Healing",
+                "description": "Enables the skill that lets you heal by eating mushrooms"
+            }
+        },
+        "Skills - Tier 2 - Positive": {
+            "Enable Acid Blood": {
+                "name": "Enable Acid Blood",
+                "description": "Enables the skill that makes your blood hurt enemies"
+            },
+            "Enable Third Eye": {
+                "name": "Enable Third Eye",
+                "description": "Enables the skill that lets you see all around you for about a minute"
+            },
+            "Enable Runner": {
+                "name": "Enable Runner",
+                "description": "Enables the skill that lets you run without losing stamina for a short time"
+            }
+        },
+        "Skills - Tier 3 - Positive": {
+            "Enable Careful Step": {
+                "name": "Enable Careful Step",
+                "description": "Enables the skill that prevents you from triggering traps once a day"
+            },
+            "Enable Appetite": {
+                "name": "Enable Appetite",
+                "description": "Enables the skill that lets you restore health by eating wood"
+            },
+            "Enable Scream": {
+                "name": "Enable Scream",
+                "description": "Enables the skill that lets you scare off nearby enemies once a day"
+            }
+        },
+        "Skills - Tier 4 - Positive": {
+            "Enable Adrenaline": {
+                "name": "Enable Adrenaline",
+                "description": "Enables the skill that makes you deal double melee damage when close to death"
+            },
+            "Enable Vitality": {
+                "name": "Enable Vitality",
+                "description": "Enables the skill that increases your vitality"
+            },
+            "Enable Chameleon": {
+                "name": "Enable Chameleon",
+                "description": "Enables the skill that lets you become invisible to enemies when staying still"
+            }
+        },
+        "Skills - Tier 1 - Negative": {
+            "Enable Shadows": {
+                "name": "Enable Shadows",
+                "description": "Enables the negative trait: Staying in dark areas at night can be dangerous"
+            }
+        },
+        "Skills - Tier 2 - Negative": {
+            "Enable Poison Vulnerability": {
+                "name": "Enable Poison Vulnerability",
+                "description": "Enables the negative trait: Increased vulnerability to poison"
+            },
+            "Enable Fearful": {
+                "name": "Enable Fearful",
+                "description": "Enables the negative trait: Sight gets worse when receiving damage"
+            },
+            "Enable Weak Lungs": {
+                "name": "Enable Weak Lungs",
+                "description": "Enables the negative trait: Longer recovery after exhausting yourself"
+            },
+            "Enable Weakness": {
+                "name": "Enable Weakness",
+                "description": "Enables the negative trait: Deal less damage when stamina is low"
+            }
+        },
+        "Skills - Tier 3 - Negative": {
+            "Enable Weak Regeneration": {
+                "name": "Enable Weak Regeneration",
+                "description": "Enables the negative trait: Healing items are less effective"
+            },
+            "Enable Shaky Hands": {
+                "name": "Enable Shaky Hands",
+                "description": "Enables the negative trait: Decreased accuracy"
+            }
+        },
+        "Time": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, This section does not require restarts"
+            },
+            "Daytime Flow": {
+                "name": "Daytime Flow",
+                "description": "Set the day time interval in seconds, aka how many seconds to wait before updating the time.\nLower values make time pass faster, higher values make time pass slower.\nBe cautious: very high values make this option update very slowly, higher values make time update slower."
+            },
+            "Nighttime Flow": {
+                "name": "Nighttime Flow",
+                "description": "Set the night time interval in seconds, aka how many seconds to wait before updating the time.\nLower values make time pass faster, higher values make time pass slower.\nBe cautious: very high values make this option update very slowly, higher values make time update slower, which includes calculating when the night starts."
+            },
+            "Set Time": {
+                "name": "Set Time",
+                "description": "Enable this to use the config for time of day below"
+            },
+            "Set Current Time": {
+                "name": "Set Current Time",
+                "description": "(1) is day (8:01), (900) is (18:00), (1440) is end of night (set it to 1439 and then disable set time)"
+            },
+            "Stop Time": {
+                "name": "Stop Time",
+                "description": "Doesn't let time get any higher"
+            },
+            "Reset Well": {
+                "name": "Reset Well",
+                "description": "Whether or not to reset well constantly"
+            }
+        },
+        "Generator": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, This section does not require restarts"
+            },
+            "Generator Modifier": {
+                "name": "Generator Modifier",
+                "description": "2x is twice as fast drainage, 1x is as fast as normal, 0.5x is half as fast"
+            },
+            "Generator Infinite Fuel": {
+                "name": "Generator Infinite Fuel",
+                "description": "Enable this to make the generator have infinite fuel"
+            }
+        },
+        "Camera": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, This section does not require restarts"
+            },
+            "Camera Zoom Factor": {
+                "name": "Camera Zoom Factor",
+                "description": "Changes the zoom factor of the camera, lower values is zoomed out, higher values is zoomed in"
+            },
+            "Disable Post FX": {
+                "name": "Disable Post FX",
+                "description": "Disables Postprocess FX for the camera"
+            },
+            "Disable Vignette": {
+                "name": "Disable Vignette",
+                "description": "Disables the vignette around your vision"
+            }
+        },
+        "Cheats": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, This section does not require restarts"
+            },
+            "Give Item with Name": {
+                "name": "Give Item with Name",
+                "description": "Gives this item ID when enabling the below toggle"
+            },
+            "Give Item Amount": {
+                "name": "Give Item Amount",
+                "description": "Gives the above item with this specified amount"
+            },
+            "Give Item Button": {
+                "name": "Give Item Button",
+                "description": ""
+            },
+            "Spawn Character with Name": {
+                "name": "Spawn Character with Name",
+                "description": "Spawns this character (enemy) type around the player when enabling the below toggle"
+            },
+            "Spawn Character": {
+                "name": "Spawn Character",
+                "description": "Set to true to spawn the character specified above, resets back to false after spawning"
+            }
+        },
+        "UI": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, This section does not require restarts"
+            },
+            "Disable UI/HUD": {
+                "name": "Disable UI/HUD",
+                "description": "Disables all HUD/UI"
+            },
+            "Disable Healthbar": {
+                "name": "Disable Healthbar",
+                "description": "Disables the healthbar for immersion"
+            },
+            "Disable Lives": {
+                "name": "Disable Lives",
+                "description": "Disables the lives for immersion"
+            },
+            "Disable Staminabar": {
+                "name": "Disable Staminabar",
+                "description": "Disables the stamina bar for immersion"
+            },
+            "Disable Skillbar (current effects)": {
+                "name": "Disable Skillbar (current effects)",
+                "description": "Disables the skill bar (current effects) for immersion"
+            }
+        },
+        "Enemies": {
+            "Disable Night Floor Gore (Requires Save Reload)": {
+                "name": "Disable Night Floor Gore (Requires Save Reload)",
+                "description": "Disables the floor gore that spawns and kills you at night if not in a shelter. Requires Save Reload"
+            },
+            "Creature Spawn Chance During Nighttime": {
+                "name": "Creature Spawn Chance During Nighttime",
+                "description": "Multiplier for how often the night creature spawner ticks. 2 ticks twice as often, 0.5 half as often. 1 is the default"
+            },
+            "Creature Spawn Chance During Daytime": {
+                "name": "Creature Spawn Chance During Daytime",
+                "description": "Multiplier for the day creature spawn chance roll. 2 makes each day spawn point twice as likely to spawn, 0.5 half as likely. 1 is the default"
+            },
+            "Creature Enemy Multiplier During Nighttime": {
+                "name": "Creature Enemy Multiplier During Nighttime",
+                "description": "Multiplies the amount of enemies in each night scenario. 2 doubles the enemies that can spawn during the night, 0.5 halves it. 1 is the default"
+            },
+            "Creature Enemy Multiplier During Daytime": {
+                "name": "Creature Enemy Multiplier During Daytime",
+                "description": "Multiplies the amount of creatures each day biome spawns. 2 doubles the day creatures, 0.5 halves it. 1 is the default"
+            },
+            "Creatures always know where player is": {
+                "name": "Creatures always know where player is",
+                "description": "When enabled, every creature always knows exactly where the player is and relentlessly hunts them down, even through walls"
+            }
+        },
+        "Hotkeys": {
+            "Toggle Godmode": {
+                "name": "Toggle Godmode",
+                "description": ""
+            },
+            "Toggle Noclip": {
+                "name": "Toggle Noclip",
+                "description": ""
+            },
+            "Toggle Infinite Stamina": {
+                "name": "Toggle Infinite Stamina",
+                "description": ""
+            },
+            "Toggle Time Stop": {
+                "name": "Toggle Time Stop",
+                "description": ""
+            },
+            "Toggle HUD/UI": {
+                "name": "Toggle HUD/UI",
+                "description": ""
+            },
+            "Toggle Free Crafting": {
+                "name": "Toggle Free Crafting",
+                "description": ""
+            },
+            "Open Customizer UI": {
+                "name": "Open Customizer UI",
+                "description": ""
+            },
+            "Open Item Spawner": {
+                "name": "Open Item Spawner",
+                "description": ""
+            },
+            "Open Enemy Spawner": {
+                "name": "Open Enemy Spawner",
+                "description": ""
+            },
+            "Open Effect Manager": {
+                "name": "Open Effect Manager",
+                "description": ""
+            },
+            "Open Custom Data": {
+                "name": "Open Custom Data",
+                "description": ""
+            },
+            "Open UI Manager": {
+                "name": "Open UI Manager",
+                "description": ""
+            },
+            "Save Cursor Position": {
+                "name": "Save Cursor Position",
+                "description": ""
+            },
+            "Open Inventory Editor": {
+                "name": "Open Inventory Editor",
+                "description": ""
+            },
+            "Toggle Invisible": {
+                "name": "Toggle Invisible",
+                "description": ""
+            }
+        },
+        "RandomInventories": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, you can edit the RandomInventories in Customs/CustomRandomInventories.json"
+            },
+            "Note": {
+                "name": "Note",
+                "description": "Launch a save once to generate the config\nThis section also dictates the items traders have\nNew objects will be added when they load, ex. wolfman wont be added until the game loads their randominventory\nAdditional Note: You won't see changes until the next appearance of that type of inventory, I recommend starting a new save with 0.01 time scaling to generate NightTrader and WolfMan trades"
+            }
+        },
+        "Loot": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, you can edit the Loot in Customs/CustomLoot.json"
+            },
+            "Note": {
+                "name": "Note",
+                "description": "Launch a save once to generate the config\nThis section dictates which items will be added to the loot tables of inventories, set replace to true to remove the base game items."
+            },
+            "Enable Mushroom Respawn": {
+                "name": "Enable Mushroom Respawn",
+                "description": "When enabled, mushrooms respawn after being consumed or harvested\nThe timer is in in-game minutes and persists across saves"
+            },
+            "Mushroom Respawn Time": {
+                "name": "Mushroom Respawn Time",
+                "description": "In-game minutes before a consumed mushroom respawns at its original position\n1440 = one full in-game day\nOnly used when Per Day is disabled"
+            },
+            "Mushroom Respawn Per Day": {
+                "name": "Mushroom Respawn Per Day",
+                "description": "When enabled, mushrooms respawn once per day (at the start of the new day) instead of on a timer\nOverrides the Respawn Time setting"
+            },
+            "Enable Loot Respawn": {
+                "name": "Enable Loot Respawn",
+                "description": "When enabled, emptied containers (drawers, cabinets, etc.) respawn with fresh loot\nThe timer is in in-game minutes and persists across saves"
+            },
+            "Loot Respawn Time": {
+                "name": "Loot Respawn Time",
+                "description": "In-game minutes before an emptied container respawns with fresh loot\n1440 = one full in-game day\nOnly used when Per Day is disabled"
+            },
+            "Loot Respawn Per Day": {
+                "name": "Loot Respawn Per Day",
+                "description": "When enabled, emptied containers respawn once per day (at the start of the new day) instead of on a timer\nOverrides the Respawn Time setting"
+            }
+        },
+        "Defenses": {
+            "Enable Section": {
+                "name": "Enable Section",
+                "description": "Enable this section of the mod, affects barricades (windows and doors) and traps\nMost options here do not require a save reload, exceptions are noted in their descriptions"
+            },
+            "Enable Debug Logs": {
+                "name": "Enable Debug Logs",
+                "description": "Logs original and modified values for barricades and traps, useful to verify the section works"
+            },
+            "BearTrap Recovery": {
+                "name": "BearTrap Recovery",
+                "description": "Enables the option below"
+            },
+            "BearTrap Recover Items": {
+                "name": "BearTrap Recover Items",
+                "description": "false = beartrap disarm gives a beartrap\ntrue = beartrap disarm gives 3 scrap metal"
+            },
+            "ChainTrap Recovery": {
+                "name": "ChainTrap Recovery",
+                "description": "Enables the option below"
+            },
+            "ChainTrap Recover Items": {
+                "name": "ChainTrap Recover Items",
+                "description": "false = chaintrap disarm gives a chaintrap\ntrue = chaintrap disarm gives 2 scrap metal"
+            },
+            "Barricade Health Modification": {
+                "name": "Barricade Health Modification",
+                "description": "Enables the barricade health multiplier below\nApplies to new barricades and existing ones on the next save load"
+            },
+            "Barricade Health Multiplier": {
+                "name": "Barricade Health Multiplier",
+                "description": "Multiplies the max health of barricades (windows and doors) when they are barricaded\n1 = default, 2 = double health, 0.5 = half health\nOnly applies to new barricades or existing ones on the next save load"
+            },
+            "Enable Barricade Healing": {
+                "name": "Enable Barricade Healing",
+                "description": "Heals damaged barricades (windows and doors) over time, applies to all barricaded windows and doors"
+            },
+            "Barricade Heal Interval": {
+                "name": "Barricade Heal Interval",
+                "description": "Seconds between each barricade heal tick"
+            },
+            "Barricade Heal Percent": {
+                "name": "Barricade Heal Percent",
+                "description": "How many percent of the max barricade health is healed per tick"
+            },
+            "Only Player Can Damage Barricades": {
+                "name": "Only Player Can Damage Barricades",
+                "description": "When enabled, enemies cannot damage barricades (windows and doors)\nOnly the player can damage them, explosions are also blocked"
+            },
+            "Enable BearTrap Damage Modification": {
+                "name": "Enable BearTrap Damage Modification",
+                "description": "Enables the beartrap damage override below\nWhen enabled, the damage value is applied to beartraps (and mutated traps), 0 = 0 damage"
+            },
+            "BearTrap Damage": {
+                "name": "BearTrap Damage",
+                "description": "Damage dealt by beartraps (and mutated traps) when they trigger\nOnly applies when the damage modification is enabled above"
+            },
+            "BearTrap Auto Recharge": {
+                "name": "BearTrap Auto Recharge",
+                "description": "When enabled, a triggered beartrap (or mutated trap) resets itself after the configured time so it can trap again\nThe trap stays in the world in its triggered state until it recharges"
+            },
+            "BearTrap Recharge Time": {
+                "name": "BearTrap Recharge Time",
+                "description": "Seconds before a triggered beartrap resets itself and can trap again"
+            },
+            "Enable ChainTrap Damage Modification": {
+                "name": "Enable ChainTrap Damage Modification",
+                "description": "Enables the chaintrap damage override below\nWhen enabled, the damage value is applied to chaintraps, 0 = 0 damage"
+            },
+            "ChainTrap Damage": {
+                "name": "ChainTrap Damage",
+                "description": "Damage dealt by chaintraps when they trigger\nOnly applies when the damage modification is enabled above"
+            },
+            "ChainTrap Auto Recharge": {
+                "name": "ChainTrap Auto Recharge",
+                "description": "When enabled, a triggered chaintrap is placed back at the same spot after the configured time so it can trap again\nThe trap disappears like vanilla when it triggers, leaving only the chain on its victim, and the respawn works across saving and loading"
+            },
+            "ChainTrap Recharge Time": {
+                "name": "ChainTrap Recharge Time",
+                "description": "Seconds before a triggered chaintrap resets itself and can trap again"
+            }
+        }
+    },
+    "strings": {
+        " Disable": " Disable",
+        " Re-apply on loss": " Re-apply on loss",
+        "!Mod": "!Mod",
+        "(empty)": "(empty)",
+        "+ Slot": "+ Slot",
+        "- Slot": "- Slot",
+        "Active": "Active",
+        "Add": "Add",
+        "Add Attack": "Add Attack",
+        "Add Item": "Add Item",
+        "Add Key": "Add Key",
+        "Add List": "Add List",
+        "Add Object": "Add Object",
+        "Add Preset": "Add Preset",
+        "Add Requirement": "Add Requirement",
+        "Added key": "Added key",
+        "Added key {0}": "Added key {0}",
+        "Added key, edit its value on the new row": "Added key, edit its value on the new row",
+        "Added preset {0}, add items to it": "Added preset {0}, add items to it",
+        "All windows reset to default": "All windows reset to default",
+        "Amount": "Amount",
+        "Amount must be a number": "Amount must be a number",
+        "Amount must be a positive number": "Amount must be a positive number",
+        "Amount must be at least 1": "Amount must be at least 1",
+        "Applied {0}": "Applied {0}",
+        "Apply": "Apply",
+        "Attack {0}": "Attack {0}",
+        "Attacks is not an array": "Attacks is not an array",
+        "Available keys ({0}):": "Available keys ({0}):",
+        "Available keys: nothing left to add": "Available keys: nothing left to add",
+        "Back": "Back",
+        "Barricade": "Barricade",
+        "Barricades": "Barricades",
+        "Beartraps": "Beartraps",
+        "Camera": "Camera",
+        "Camera & UI": "Camera & UI",
+        "Chaintraps": "Chaintraps",
+        "Chance": "Chance",
+        "Change": "Change",
+        "Change Time": "Change Time",
+        "Changes apply with the Save button in the editor": "Changes apply with the Save button in the editor",
+        "Character ID": "Character ID",
+        "Character spawner not available": "Character spawner not available",
+        "Cheats": "Cheats",
+        "Clear": "Clear",
+        "Cleared slot": "Cleared slot",
+        "Click an item to pick it": "Click an item to pick it",
+        "Click the ? button next to any setting to see its description here.": "Click the ? button next to any setting to see its description here.",
+        "Close": "Close",
+        "Could not find a free spot for {0}": "Could not find a free spot for {0}",
+        "Could not spawn {0} at the saved position": "Could not spawn {0} at the saved position",
+        "Crafting": "Crafting",
+        "Custom Character Effects": "Custom Character Effects",
+        "Custom Characters": "Custom Characters",
+        "Custom Crafting Recipes": "Custom Crafting Recipes",
+        "Custom Data": "Custom Data",
+        "Custom Data Editor": "Custom Data Editor",
+        "Custom Data Files": "Custom Data Files",
+        "Custom Items": "Custom Items",
+        "Custom Loot": "Custom Loot",
+        "Custom Random Inventories": "Custom Random Inventories",
+        "Customizer": "Customizer",
+        "DarkwoodCustomizer": "DarkwoodCustomizer",
+        "Defenses": "Defenses",
+        "Delete Selected": "Delete Selected",
+        "Deleted selected key": "Deleted selected key",
+        "Disabled {0} for {1}": "Disabled {0} for {1}",
+        "Down": "Down",
+        "Dur": "Dur",
+        "Durability": "Durability",
+        "Duration": "Duration",
+        "Edit slot {0}": "Edit slot {0}",
+        "Edit...": "Edit...",
+        "Editing {0} / {1}{2}": "Editing {0} / {1}{2}",
+        "Editing: {0}": "Editing: {0}",
+        "Effect Manager": "Effect Manager",
+        "Effect Manager:\nApplies and removes effects on the player. Duration 0 keeps the effect forever, what the modifier does depends on the effect type, the interval is used by effects that tick over time. The ? buttons next to each field explain them, the game ID of the effect is the type name.\nDisable keeps an effect off the player, Re-apply on loss puts it back with the values from this row whenever the game drops it, for example on death or sleep. Both are saved in your custom character effects config under the effect type.\nEffects are saved to your custom config as you get them.": "Effect Manager:\nApplies and removes effects on the player. Duration 0 keeps the effect forever, what the modifier does depends on the effect type, the interval is used by effects that tick over time. The ? buttons next to each field explain them, the game ID of the effect is the type name.\nDisable keeps an effect off the player, Re-apply on loss puts it back with the values from this row whenever the game drops it, for example on death or sleep. Both are saved in your custom character effects config under the effect type.\nEffects are saved to your custom config as you get them.",
+        "Effects are applied to the player. Duration 0 means permanent. Active effects are marked in green.": "Effects are applied to the player. Duration 0 means permanent. Active effects are marked in green.",
+        "Empty": "Empty",
+        "Enabled {0} for {1}": "Enabled {0} for {1}",
+        "Enemies": "Enemies",
+        "Enemy Spawner": "Enemy Spawner",
+        "Error applying effect: {0}": "Error applying effect: {0}",
+        "Error removing effect: {0}": "Error removing effect: {0}",
+        "Error removing effects: {0}": "Error removing effects: {0}",
+        "Error resetting {0}: {1}": "Error resetting {0}: {1}",
+        "Error saving: {0}": "Error saving: {0}",
+        "Error: {0}": "Error: {0}",
+        "Gave {0} of {1}x {2}, ran out of room": "Gave {0} of {1}x {2}, ran out of room",
+        "Gave {0}x {1}": "Gave {0}x {1}",
+        "Gave {0}x {1} (unstackable, {2} slots)": "Gave {0}x {1} (unstackable, {2} slots)",
+        "General": "General",
+        "Generator": "Generator",
+        "Give Item": "Give Item",
+        "Health": "Health",
+        "Hotbar": "Hotbar",
+        "Hotkeys": "Hotkeys",
+        "Int": "Int",
+        "Interval": "Interval",
+        "Invalid numbers for {0}": "Invalid numbers for {0}",
+        "Inventories": "Inventories",
+        "Inventory Editor: Container": "Inventory Editor: Container",
+        "Inventory Editor: Hotbar": "Inventory Editor: Hotbar",
+        "Inventory Editor: Item Quickpick": "Inventory Editor: Item Quickpick",
+        "Inventory Editor: Player": "Inventory Editor: Player",
+        "Item": "Item",
+        "Item ID": "Item ID",
+        "Item Quickpick": "Item Quickpick",
+        "Item Spawner": "Item Spawner",
+        "Item {0}": "Item {0}",
+        "Items & Crafting": "Items & Crafting",
+        "Items database not available yet": "Items database not available yet",
+        "Key already exists": "Key already exists",
+        "Loot": "Loot",
+        "Max": "Max",
+        "Menus": "Menus",
+        "Min": "Min",
+        "Mod": "Mod",
+        "Modifier": "Modifier",
+        "Mushrooms": "Mushrooms",
+        "No character ID given": "No character ID given",
+        "No config sections found": "No config sections found",
+        "No container is open. Open a drawer, cabinet, corpse or trader and press F8.": "No container is open. Open a drawer, cabinet, corpse or trader and press F8.",
+        "No description available.": "No description available.",
+        "No item ID given": "No item ID given",
+        "No item ID matches the search.": "No item ID matches the search.",
+        "No item IDs known yet. Load a save once so the mod can read the game's item list.": "No item IDs known yet. Load a save once so the mod can read the game's item list.",
+        "No room for {0}x {1} and it could not be dropped": "No room for {0}x {1} and it could not be dropped",
+        "No saved position yet": "No saved position yet",
+        "No saved position yet, press the Save Cursor Position key (default Shift + F4) or Save now first": "No saved position yet, press the Save Cursor Position key (default Shift + F4) or Save now first",
+        "Open": "Open",
+        "Open Container": "Open Container",
+        "Pick": "Pick",
+        "Pick a sound for {0}": "Pick a sound for {0}",
+        "Pick an item ID for {0}": "Pick an item ID for {0}",
+        "Pick an item ID to add": "Pick an item ID to add",
+        "Pick an item first": "Pick an item first",
+        "Picked {0}": "Picked {0}",
+        "Player": "Player",
+        "Player Effect Manager": "Player Effect Manager",
+        "Player Inventory": "Player Inventory",
+        "Player effects not available yet": "Player effects not available yet",
+        "Player not available": "Player not available",
+        "Player not available yet": "Player not available yet",
+        "Player or items database not available yet": "Player or items database not available yet",
+        "Plugin not loaded yet": "Plugin not loaded yet",
+        "Position and size per window. Drag title bars to move, drag the bottom-right corner to resize.": "Position and size per window. Drag title bars to move, drag the bottom-right corner to resize.",
+        "Positioning": "Positioning",
+        "Preset {0}": "Preset {0}",
+        "Press keys...{0} (Esc cancels)": "Press keys...{0} (Esc cancels)",
+        "Quick spawn (click a name)": "Quick spawn (click a name)",
+        "Reload": "Reload",
+        "Remove": "Remove",
+        "Remove All": "Remove All",
+        "Removed all effects": "Removed all effects",
+        "Removed preset {0}": "Removed preset {0}",
+        "Removed {0}": "Removed {0}",
+        "Reset": "Reset",
+        "Reset All": "Reset All",
+        "Reset {0} to its default value": "Reset {0} to its default value",
+        "Save": "Save",
+        "Save Cursor Position": "Save Cursor Position",
+        "Save now": "Save now",
+        "Saved cursor position {0}, {1}": "Saved cursor position {0}, {1}",
+        "Saved position is outside the world": "Saved position is outside the world",
+        "Saved position: {0}, {1}": "Saved position: {0}, {1}",
+        "Saved {0}": "Saved {0}",
+        "Search": "Search",
+        "Select a file in the Custom Data window": "Select a file in the Custom Data window",
+        "Select a file to edit in the editor window": "Select a file to edit in the editor window",
+        "Select a key on the left": "Select a key on the left",
+        "Select a slot in one of the inventory windows first": "Select a slot in one of the inventory windows first",
+        "Set": "Set",
+        "Set slot to {0} x{1}": "Set slot to {0} x{1}",
+        "Set to quickpicked item": "Set to quickpicked item",
+        "Skills": "Skills",
+        "Slot {0}": "Slot {0}",
+        "Slots": "Slots",
+        "Slots: {0}": "Slots: {0}",
+        "Sound set to {0}": "Sound set to {0}",
+        "Spawn": "Spawn",
+        "Spawn Chances": "Spawn Chances",
+        "Spawn Multiplier": "Spawn Multiplier",
+        "Spawn on saved position": "Spawn on saved position",
+        "Spawned {0}": "Spawned {0}",
+        "Spawned {0} at saved position": "Spawned {0} at saved position",
+        "Speed": "Speed",
+        "Stack Sizes": "Stack Sizes",
+        "Stamina": "Stamina",
+        "Stats": "Stats",
+        "The value was removed": "The value was removed",
+        "This is a single value, edit it from the property list": "This is a single value, edit it from the property list",
+        "Time": "Time",
+        "Time Flow": "Time Flow",
+        "Toggles": "Toggles",
+        "UI": "UI",
+        "UI Manager": "UI Manager",
+        "Unknown character: {0}": "Unknown character: {0}",
+        "Unknown item: {0}": "Unknown item: {0}",
+        "Up": "Up",
+        "items is not an array": "items is not an array",
+        "presets is not an object": "presets is not an object",
+        "requirements is not an object": "requirements is not an object",
+        "{0} has no Character component, cannot spawn it this way": "{0} has no Character component, cannot spawn it this way",
+        "{0} items": "{0} items",
+        "{0} settings": "{0} settings",
+        "{0}:\n{1}": "{0}:\n{1}",
+        "Detect from game": "Detect from game"
+    },
+    "descriptions": {
+        "items": {
+            "name": "The display name of the item in the game.",
+            "description": "A brief description of what the item is.",
+            "iconType": "The item's icon, requires an item ID.",
+            "fireMode": "The fire mode of a weapon: semi, burst, fullauto/auto, or single.",
+            "hasAmmo": "Whether the item requires ammunition.",
+            "canBeReloaded": "Whether the item can be reloaded.",
+            "ammoReloadType": "The reload type: magazine reloads the whole clip, single uses one item per bullet.",
+            "ammoType": "The type of ammo the item uses, requires an item ID.",
+            "hasDurability": "Whether the item has durability.",
+            "maxDurability": "The maximum durability of the item.",
+            "ignoreDurabilityInValue": "Whether durability is ignored when selling the item.",
+            "repairable": "Whether the item can be repaired.",
+            "flamethrowerdrag": "The drag of the flamethrower's rigidbody, only applies to flamethrowers.",
+            "flamethrowercontactDamage": "The contact damage of the flamethrower's flame, only applies to flamethrowers.",
+            "flamethrowerBurnDamage": "The burn damage per tick of the flamethrower, only applies to flamethrowers.",
+            "damage": "The damage output of the item.",
+            "clipSize": "The maximum ammo capacity of the weapon.",
+            "value": "The item's selling price.",
+            "maxAmount": "The maximum stack amount of the item.",
+            "stackable": "Whether the item can be stacked in inventory.",
+            "isStackable": "Whether the item can be stacked in inventory.",
+            "ExpValue": "The amount of experience gained when the item is used.",
+            "IsExpItem": "Whether the item can be used for cooking.",
+            "InfiniteAmmo": "When true, the item never runs out of ammo.",
+            "InfiniteDurability": "When true, the item never loses durability.",
+            "drainDurabilityOnShot": "Whether firing drains durability.",
+            "drainAmmoOnShot": "Whether firing drains ammo.",
+            "aimDontSlow": "Whether aiming does not slow the player down.",
+            "aimFOV": "The field of view while aiming.",
+            "fireRate": "The firing rate of the weapon.",
+            "requirements": "The items required to repair the item, format: { \"itemId\": amount }. The amount is the durability amount for items with durability, otherwise the item count.",
+            "rottenItem": "The item ID the item rots into, used by mushrooms.",
+            "rottenItemMaxAmount": "The max stack amount of the rotten item.",
+            "rottenItemStackable": "Whether the rotten item can be stacked.",
+            "rottenItemValue": "The selling price of the rotten item.",
+            "rottenItemExpValue": "The experience awarded by the rotten item.",
+            "rottenItemIsExpItem": "Whether the rotten item can be used for cooking.",
+            "activateSound": "The sound played when the item is activated.",
+            "addsHotbarSlot": "Whether the item adds a hotbar slot.",
+            "addsInventorySlot": "Whether the item adds an inventory slot.",
+            "addSlotAmount": "The number of slots added when the item is picked up.",
+            "addsPoisonImmunity": "Whether the item grants poison immunity.",
+            "aimFinishedFrame": "The animation frame at which aiming finishes.",
+            "aimReturnSound": "The sound played when the player stops aiming.",
+            "aimSound": "The sound played when the player starts aiming.",
+            "aniLibrary": "The animation library used by the item.",
+            "armorValue": "The armor value of the item.",
+            "attack2Sound": "The sound played for the second attack.",
+            "attackDoesNotInterrupt": "Whether the attack does not interrupt the player.",
+            "attackSound": "The sound played when attacking.",
+            "attackSoundRange": "The range at which the attack sound is heard.",
+            "barricadeDamageDurabilityDrain": "The durability drained when dealing barricade damage.",
+            "burstAmount": "The number of shots in a burst.",
+            "canAttackFrame": "The animation frame at which the attack can happen.",
+            "canBeAimed": "Whether the item can be aimed.",
+            "canBePlaced": "Whether the item can be placed in the world.",
+            "canCutInHalf": "Whether the item can cut enemies in half.",
+            "canResumeAim": "Whether aiming can be resumed after releasing the aim button.",
+            "damageDurabilityDrain": "The durability drained when dealing damage.",
+            "deactivateSound": "The sound played when the item is deactivated.",
+            "destroySound": "The sound played when the item is destroyed.",
+            "dontRemoveOnUse": "Whether the item is not removed from inventory when used.",
+            "dropOnReleaseAim": "Whether the item is dropped when the player releases the aim button.",
+            "durabilityDrain": "The durability drained per use.",
+            "durabilityRegeneration": "The durability regenerated over time.",
+            "emptyClipSound": "The sound played when the clip is empty.",
+            "examinable": "Whether the item can be examined.",
+            "getSound": "The sound played when the item is picked up.",
+            "givesLife": "Whether using the item restores health.",
+            "givesSkillSlot": "Whether the item gives a skill slot.",
+            "hideSound": "The sound played when the item is hidden.",
+            "isAmmo": "Whether the item is ammunition.",
+            "isArmor": "Whether the item is armor.",
+            "isFirearm": "Whether the item is a firearm.",
+            "isFlashlight": "Whether the item is a flashlight.",
+            "isImportantItem": "Whether the wolf will not steal the item.",
+            "isMap": "Whether the item is a map.",
+            "isMelee": "Whether the item is a melee weapon.",
+            "isNaturalLight": "Whether the item emits natural light.",
+            "isRepairKit": "Whether the item is a repair kit.",
+            "isThrowable": "Whether the item can be thrown.",
+            "isWorkbenchUpgrade": "Whether the item is a workbench upgrade.",
+            "maxAim": "The maximum aim distance.",
+            "minAim": "The minimum aim distance.",
+            "needsToBeOnHotbar": "Whether the item needs to be on the hotbar to be used.",
+            "nightVision": "Whether the item grants night vision.",
+            "noMuzzleFlash": "Whether the weapon has no muzzle flash.",
+            "notUseableWhenAiming": "Whether the item cannot be used while aiming.",
+            "onBrokenText": "The message shown when the item breaks.",
+            "placeOnUse": "Whether the item is placed in the world when used.",
+            "projectileAmount": "The number of projectiles fired per shot.",
+            "protectsFromShadows": "Whether the item protects the player from shadows.",
+            "recoilAmount": "The recoil of the weapon.",
+            "recoverableAfterThrown": "Whether the item can be recovered after being thrown.",
+            "regeneratesWhenInactive": "Whether durability regenerates while the item is not in use.",
+            "reloadSound": "The sound played when reloading.",
+            "specialBarricadeDamage": "The barricade damage of the special attack.",
+            "specialBarricadeDamageDurabilityDrain": "The durability drained when dealing special barricade damage.",
+            "specialDamage": "The damage of the special attack.",
+            "specialDamageDurabilityDrain": "The durability drained when dealing special damage.",
+            "spillsLiquid": "Whether the item spills liquid when aimed.",
+            "stacksDurability": "Whether durability stacks with the stack amount.",
+            "staminaAttackDrain": "The stamina drained per attack.",
+            "staminaSpecialAttackDrain": "The stamina drained per special attack.",
+            "takesDamageOnPlayerHit": "Whether the item takes damage when the player is hit.",
+            "zoom": "The zoom level while aiming."
+        },
+        "characters": {
+            "Health": "The maximum health of the character.",
+            "WalkSpeed": "The walking speed of the character.",
+            "RunSpeed": "The running speed of the character.",
+            "Attacks": "The list of attacks the character can use."
+        },
+        "attacks": {
+            "AttackName(ReadOnly)": "The internal name of the attack, read only, it comes from the game's own attack sensor.",
+            "AttackIsRanged(ReadOnly)": "Whether the attack is a ranged attack, read only.",
+            "Damage": "The damage the attack deals to the player.",
+            "BarricadeDamage": "The damage the attack deals to barricades and doors."
+        },
+        "effects": {
+            "duration": "How long the effect lasts, 0 means permanent.",
+            "modifier": "The strength of the effect, most effects use 1 as the default.",
+            "interval": "How often the effect applies, used by damage over time effects.",
+            "stopsBleeding": "Whether the effect stops bleeding.",
+            "stopsPoison": "Whether the effect stops poison.",
+            "hasPoisonOverlay": "Whether the effect shows the poison overlay.",
+            "activateSound": "The sound played when the effect activates.",
+            "startDelay": "The delay before the effect starts."
+        },
+        "recipes": {
+            "enabled": "Whether this entry is applied at all. Missing means enabled.",
+            "replace": "Whether the game's own recipe for this item is replaced by this one. Missing means replaced, set it to false to add this recipe next to the game's one instead.",
+            "requiredlevel": "The crafting level required to craft the item.",
+            "resource": "The item produced by the recipe.",
+            "givesamount": "The quantity of the resource produced.",
+            "requirements": "The items and amounts needed to craft the resource, format: { \"itemId\": amount }.",
+            "item": "The item ID used as an ingredient.",
+            "amount": "How many of the item are needed. Decimal values work for items with durability, like gasoline."
+        },
+        "randomInventories": {
+            "presets": "The list of random inventory presets.",
+            "type": "The item type that can spawn.",
+            "amountMin": "The minimum amount of the item that can spawn.",
+            "amountMax": "The maximum amount of the item that can spawn.",
+            "chance": "The chance the item spawns, from 0 to 1."
+        },
+        "loot": {
+            "enabled": "Whether custom loot is active for the entity.",
+            "replace": "Whether the entity's default loot is replaced, otherwise custom loot fills the empty slots.",
+            "items": "The list of items the entity can drop.",
+            "item": "The item ID that can drop.",
+            "minAmount": "The minimum amount of the item that can drop.",
+            "maxAmount": "The maximum amount of the item that can drop.",
+            "chance": "The chance the item drops, from 0 to 1."
+        }
+    }
+}
